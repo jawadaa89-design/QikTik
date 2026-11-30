@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QikTik · Guest walkthrough</title>
+  <style>
+    :root {
+      --bg: #070708;
+      --panel: #141416;
+      --ink: #f2efe8;
+      --muted: #9a968c;
+      --brass: #c4a35a;
+      --line: rgba(255, 255, 255, 0.12);
+      --step-ms: 3000;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 480px at 12% -10%, rgba(196, 163, 90, 0.12), transparent 55%),
+        radial-gradient(700px 420px at 90% 10%, rgba(58, 61, 69, 0.45), transparent 50%),
+        linear-gradient(180deg, #0e0e10 0%, #060607 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 40px;
+    }
+    header {
+      width: min(920px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid rgba(196, 163, 90, 0.45);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .live {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      transition: border-color 160ms ease, color 160ms ease;
+    }
+    .live:hover { color: var(--brass); border-color: rgba(196, 163, 90, 0.5); }
+
+    .stage {
+      width: min(920px, 100%);
+      display: grid;
+      grid-template-columns: minmax(260px, 360px) 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 780px) {
+      .stage { grid-template-columns: 1fr; justify-items: center; }
+      .copy { text-align: center; }
+      .controls { justify-content: center; }
+    }
+
+    .phone {
+      width: 290px;
+      padding: 12px;
+      border-radius: 36px;
+      background: linear-gradient(160deg, #2a2a2e, #121214 55%, #0a0a0c);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .phone-notch {
+      width: 96px;
+      height: 18px;
+      margin: 0 auto 10px;
+      border-radius: 999px;
+      background: #050505;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 390 / 844;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0c110f;
+    }
+    .phone-screen img {
+      position: absolute;
+      inset: 0 auto 0 0;
+      height: 100%;
+      width: auto;
+      max-width: none;
+      display: block;
+      opacity: 0;
+      transition: opacity 280ms ease;
+    }
+    .phone-screen img.active { opacity: 1; }
+
+    .copy h2 {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+      font-weight: 650;
+    }
+    .caption {
+      margin: 0;
+      min-height: 3.2em;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 0.98rem;
+    }
+    .step-label {
+      margin: 0 0 10px;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+    .dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 16px;
+    }
+    .dots button {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 0;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+    }
+    .dots button.active { background: var(--brass); width: 22px; }
+    .progress {
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brass), #e8d3a0);
+      transition: width 80ms linear;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .controls button {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .controls button:hover {
+      background: rgba(196, 163, 90, 0.12);
+      border-color: rgba(196, 163, 90, 0.4);
+    }
+    .controls button.primary {
+      background: linear-gradient(135deg, var(--brass), #8f6f2f);
+      color: #0c100e;
+      border-color: transparent;
+    }
+    footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="QikTik" />
+      <div>
+        <h1>QikTik guest walkthrough</h1>
+        <p>Coffee Up · real production screens</p>
+      </div>
+    </div>
+    <a class="live" href="https://app.qiktik.tech/r/coffee-up/en/main" target="_blank" rel="noopener">
+      Open live demo
+    </a>
+  </header>
+
+  <div class="stage">
+    <div class="phone" aria-hidden="true">
+      <div class="phone-notch"></div>
+      <div class="phone-screen" id="screen"></div>
+    </div>
+
+    <div class="copy">
+      <p class="step-label" id="stepLabel">Step 1 / 8</p>
+      <h2 id="title">Restaurant home</h2>
+      <p class="caption" id="caption">Guest lands on the cafe home with menu, pickup, call waiter, and ask for the bill.</p>
+      <div class="dots" id="dots" role="tablist" aria-label="Walkthrough steps"></div>
+      <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+      <div class="controls">
+        <button type="button" class="primary" id="playBtn">Pause</button>
+        <button type="button" id="prevBtn">Previous</button>
+        <button type="button" id="nextBtn">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Auto-advances every 3 seconds · Screen-record this page if you need an MP4
+  </footer>
+
+  <script>
+    const STEPS = [
+      {
+        src: "demo-walkthrough/01-main.png",
+        title: "Restaurant home",
+        caption: "Guest lands on the cafe home with menu, pickup, call waiter, and ask for the bill."
+      },
+      {
+        src: "demo-walkthrough/02-menu.png",
+        title: "Browse the menu",
+        caption: "Open the digital menu, search, and browse categories and items."
+      },
+      {
+        src: "demo-walkthrough/03-item-detail.png",
+        title: "Item detail",
+        caption: "Tap an item for a large photo, description, price, and extras."
+      },
+      {
+        src: "demo-walkthrough/04-call-waiter.png",
+        title: "Call waiter",
+        caption: "Guests enter their name (and optional note) so staff can find them."
+      },
+      {
+        src: "demo-walkthrough/05-call-waiter-sent.png",
+        title: "Waiter notified",
+        caption: "Confirmation shows for a few seconds, then returns to home."
+      },
+      {
+        src: "demo-walkthrough/06-ask-bill.png",
+        title: "Ask for the bill",
+        caption: "Separate flow for requesting the check from the home screen."
+      },
+      {
+        src: "demo-walkthrough/07-ask-bill-confirm.png",
+        title: "Confirm before sending",
+        caption: "A confirm step prevents accidental bill requests."
+      },
+      {
+        src: "demo-walkthrough/08-ask-bill-sent.png",
+        title: "Bill requested",
+        caption: "Staff are notified; guests see confirmation, then auto-return home."
+      }
+    ];
+
+    const screen = document.getElementById("screen");
+    const dots = document.getElementById("dots");
+    const title = document.getElementById("title");
+    const caption = document.getElementById("caption");
+    const stepLabel = document.getElementById("stepLabel");
+    const bar = document.getElementById("bar");
+    const playBtn = document.getElementById("playBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    let index = 0;
+    let playing = true;
+    let startedAt = performance.now();
+    let raf = 0;
+    const images = STEPS.map((step, i) => {
+      const img = document.createElement("img");
+      img.src = step.src;
+      img.alt = step.title;
+      if (i === 0) img.classList.add("active");
+      screen.appendChild(img);
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.setAttribute("aria-label", "Go to step " + (i + 1));
+      if (i === 0) dot.classList.add("active");
+      dot.addEventListener("click", () => go(i, true));
+      dots.appendChild(dot);
+      return img;
+    });
+
+    function render() {
+      STEPS.forEach((step, i) => {
+        images[i].classList.toggle("active", i === index);
+        dots.children[i].classList.toggle("active", i === index);
+      });
+      title.textContent = STEPS[index].title;
+      caption.textContent = STEPS[index].caption;
+      stepLabel.textContent = "Step " + (index + 1) + " / " + STEPS.length;
+      playBtn.textContent = playing ? "Pause" : "Play";
+    }
+
+    function go(i, user) {
+      index = (i + STEPS.length) % STEPS.length;
+      startedAt = performance.now();
+      if (user) bar.style.width = "0%";
+      render();
+    }
+
+    function tick(now) {
+      if (playing) {
+        const elapsed = now - startedAt;
+        const p = Math.min(1, elapsed / 3000);
+        bar.style.width = (p * 100).toFixed(1) + "%";
+        if (elapsed >= 3000) go(index + 1, false);
+      }
+      raf = requestAnimationFrame(tick);
+    }
+
+    playBtn.addEventListener("click", () => {
+      playing = !playing;
+      startedAt = performance.now();
+      bar.style.width = "0%";
+      render();
+    });
+    prevBtn.addEventListener("click", () => go(index - 1, true));
+    nextBtn.addEventListener("click", () => go(index + 1, true));
+
+    render();
+    raf = requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
