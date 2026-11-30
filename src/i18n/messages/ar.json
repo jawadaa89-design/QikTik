@@ -35,7 +35,7 @@
     "removeFromCalculation": "إزالة",
     "estimatedBill": "الفاتورة المتوقعة",
     "calculationCount": "{count} أصناف",
-    "clearCalculation": "مسح الكل",
+    "clearCalculation": "حذف الكل",
     "calculationHint": "تقدير فقط — ليس طلباً.",
     "extras": "إضافات",
     "extrasAvailable": "{count} إضافات متاحة",
