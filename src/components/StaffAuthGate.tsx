@@ -4,7 +4,10 @@ import { Suspense, useEffect, useLayoutEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { MobilePullToRefresh } from "@/components/MobilePullToRefresh";
 import { primeStaffAlertAudio } from "@/components/PickupCallWaiterAlert";
-import { useStaffLocale } from "@/components/StaffLanguageSwitcher";
+import {
+  StaffLanguageSwitcher,
+  useStaffLocale,
+} from "@/components/StaffLanguageSwitcher";
 import { staffGateMessages } from "@/i18n/staff";
 import {
   clearStaffGateOk,
@@ -30,7 +33,7 @@ function staffTokenStillValid(token: string | null | undefined): boolean {
 function StaffAuthGateInner({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const { locale } = useStaffLocale();
+  const { locale, setStaffLocale } = useStaffLocale();
   const venueSlug = useVenueSlug();
   const t = staffGateMessages[locale] ?? staffGateMessages.en;
 
@@ -192,21 +195,35 @@ function StaffAuthGateInner({ children }: { children: React.ReactNode }) {
             background: "#1a1f18",
           }}
         >
-          <p
+          <div
             style={{
-              margin: 0,
-              fontSize: 11,
-              fontWeight: 600,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              color: "#f97316",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 12,
             }}
           >
-            {t.badge}
-          </p>
+            <p
+              style={{
+                margin: 0,
+                fontSize: 11,
+                fontWeight: 600,
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: "#f97316",
+              }}
+            >
+              {t.badge}
+            </p>
+            <StaffLanguageSwitcher
+              locale={locale}
+              onChange={setStaffLocale}
+              label={t.language}
+            />
+          </div>
           <h1
             style={{
-              margin: "8px 0 0",
+              margin: "12px 0 0",
               fontSize: 24,
               fontWeight: 600,
               color: "#f2efe8",
@@ -235,13 +252,7 @@ function StaffAuthGateInner({ children }: { children: React.ReactNode }) {
                 textDecoration: "none",
               }}
             >
-              {locale === "ar"
-                ? "ضيف؟ افتح القائمة بدون كلمة مرور"
-                : locale === "he"
-                  ? "אורח? לפתיחת התפריט בלי סיסמה"
-                  : locale === "ru"
-                    ? "Гость? Открыть меню без пароля"
-                    : "Guest? Open menu — no password"}
+              {t.guestEscape}
             </a>
           )}
 

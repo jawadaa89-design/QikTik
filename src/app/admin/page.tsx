@@ -51,6 +51,7 @@ type Dashboard = {
     section: string;
     subtotal: string;
     status: string;
+    createdAt: string;
   }[];
   recentPickup: {
     id: string;
@@ -348,6 +349,18 @@ export default function AdminPage() {
     } finally {
       setPackageBusy(false);
     }
+  }
+
+  function formatFeedAt(iso: string) {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    return new Intl.DateTimeFormat(locale, {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(d);
   }
 
   function packageLabel(id: PackageId) {
@@ -1115,13 +1128,18 @@ export default function AdminPage() {
                     {dash.recent.map((o) => (
                       <div
                         key={o.id}
-                        className="guest-panel flex justify-between rounded-2xl px-4 py-3 text-sm text-ink"
+                        className="guest-panel flex justify-between gap-3 rounded-2xl px-4 py-3 text-sm text-ink"
                       >
-                        <span className="text-ink-soft">
-                          T{o.tableNumber} · #{o.orderNumber} ·{" "}
-                          {sectionLabel(o.section)}
-                        </span>
-                        <span className="font-semibold text-brass">
+                        <div className="min-w-0">
+                          <span className="text-ink-soft">
+                            T{o.tableNumber} · #{o.orderNumber} ·{" "}
+                            {sectionLabel(o.section)}
+                          </span>
+                          <p className="mt-0.5 text-xs text-ink-soft/45">
+                            {formatFeedAt(o.createdAt)}
+                          </p>
+                        </div>
+                        <span className="shrink-0 font-semibold text-brass">
                           {formatPrice(o.subtotal)}
                         </span>
                       </div>
@@ -1142,13 +1160,20 @@ export default function AdminPage() {
                     {(dash.recentPickup ?? []).map((p) => (
                       <div
                         key={p.id}
-                        className="guest-panel flex justify-between rounded-2xl px-4 py-3 text-sm text-ink"
+                        className="guest-panel flex justify-between gap-3 rounded-2xl px-4 py-3 text-sm text-ink"
                       >
-                        <span className="text-ink-soft">
-                          {p.orderRef ? `#${p.orderRef}` : p.id.slice(0, 8)} ·{" "}
-                          {p.customerName}
+                        <div className="min-w-0">
+                          <span className="text-ink-soft">
+                            {p.orderRef ? `#${p.orderRef}` : p.id.slice(0, 8)} ·{" "}
+                            {p.customerName}
+                          </span>
+                          <p className="mt-0.5 text-xs text-ink-soft/45">
+                            {formatFeedAt(p.createdAt)}
+                          </p>
+                        </div>
+                        <span className="shrink-0 font-semibold text-brass">
+                          {p.status}
                         </span>
-                        <span className="font-semibold text-brass">{p.status}</span>
                       </div>
                     ))}
                     {(dash.recentPickup ?? []).length === 0 && (

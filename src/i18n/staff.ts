@@ -1813,6 +1813,9 @@ export type StaffGateMessages = {
   password: string;
   unlock: string;
   wrongPassword: string;
+  dbError: string;
+  sessionExpired: string;
+  guestEscape: string;
   language: string;
 };
 
@@ -1824,6 +1827,9 @@ export const staffGateMessages: Record<Locale, StaffGateMessages> = {
     password: "Staff password",
     unlock: "Unlock",
     wrongPassword: "Wrong staff password",
+    dbError: "Database error — try unlock again",
+    sessionExpired: "Session expired",
+    guestEscape: "Guest? Open menu — no password",
     language: "Language",
   },
   ar: {
@@ -1833,6 +1839,9 @@ export const staffGateMessages: Record<Locale, StaffGateMessages> = {
     password: "كلمة مرور الموظفين",
     unlock: "فتح",
     wrongPassword: "كلمة مرور الموظفين غير صحيحة",
+    dbError: "خطأ في قاعدة البيانات — حاول الفتح مرة أخرى",
+    sessionExpired: "انتهت الجلسة",
+    guestEscape: "ضيف؟ افتح القائمة بدون كلمة مرور",
     language: "اللغة",
   },
   he: {
@@ -1842,6 +1851,9 @@ export const staffGateMessages: Record<Locale, StaffGateMessages> = {
     password: "סיסמת צוות",
     unlock: "פתיחה",
     wrongPassword: "סיסמת צוות שגויה",
+    dbError: "שגיאת מסד נתונים — נסו לפתוח שוב",
+    sessionExpired: "פג תוקף ההפעלה",
+    guestEscape: "אורח? לפתיחת התפריט בלי סיסמה",
     language: "שפה",
   },
   ru: {
@@ -1851,6 +1863,9 @@ export const staffGateMessages: Record<Locale, StaffGateMessages> = {
     password: "Пароль персонала",
     unlock: "Открыть",
     wrongPassword: "Неверный пароль персонала",
+    dbError: "Ошибка базы данных — попробуйте снова",
+    sessionExpired: "Сессия истекла",
+    guestEscape: "Гость? Открыть меню без пароля",
     language: "Язык",
   },
 };

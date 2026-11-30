@@ -240,13 +240,17 @@ async function loadBoard(venueSlug: string) {
   };
 }
 
+type StaffLoginErrorKey = "wrongPassword" | "dbError" | "sessionExpired";
+
 function renderLogin(
   venueSlug: string,
-  error?: string,
+  errorKey?: StaffLoginErrorKey,
   logoSrc = "/logo.png",
   venueName = "Staff"
 ) {
   const boardPath = `/r/${esc(venueSlug)}/pickup`;
+  const errFallback =
+    (errorKey && staffGateMessages.en[errorKey]) || "";
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -262,6 +266,7 @@ function renderLogin(
     .brand img{width:56px;height:56px;border-radius:999px;object-fit:cover;border:2px solid rgba(249,115,22,.4);background:#f6f3ee;flex-shrink:0}
     h1{margin:0;font-size:24px}
     p{color:#c8c4bb;font-size:14px}
+    .venue{margin:8px 0 0;color:#c8c4bb;font-size:14px;font-weight:600}
     label.field{display:block;font-size:12px;font-weight:600;color:#c8c4bb;margin-top:16px}
     input{width:100%;box-sizing:border-box;margin-top:8px;padding:14px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#f2efe8;font-size:16px}
     button{width:100%;margin-top:16px;min-height:52px;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:700;background:linear-gradient(135deg,#f97316,#c2410c);color:#0c100e}
@@ -285,8 +290,13 @@ function renderLogin(
       <img src="${esc(logoSrc)}" alt="" width="56" height="56" />
       <h1 data-i18n="title">Staff login</h1>
     </div>
-    <p>${esc(venueName)} — enter this restaurant’s staff password.</p>
-    ${error ? `<div class="err">${esc(error)}</div>` : ""}
+    <p class="venue">${esc(venueName)}</p>
+    <p data-i18n="hint">Enter the staff password to open this board.</p>
+    ${
+      errorKey
+        ? `<div class="err" data-i18n="${errorKey}">${esc(errFallback)}</div>`
+        : ""
+    }
     <label class="field" for="password" data-i18n="password">Staff password</label>
     <input id="password" name="password" type="password" required autocomplete="off" />
     <button type="submit" data-i18n="unlock">Unlock</button>
@@ -1000,7 +1010,7 @@ export async function GET(req: NextRequest) {
     });
   } catch (e) {
     const res = new NextResponse(
-      renderLogin(slug, "Database error — try unlock again", logoSrc, venueName),
+      renderLogin(slug, "dbError", logoSrc, venueName),
       {
         status: 500,
         headers: { "Content-Type": "text/html; charset=utf-8" },
@@ -1044,7 +1054,7 @@ export async function POST(req: NextRequest) {
     }
     if (!ok) {
       const res = new NextResponse(
-        renderLogin(slug, "Wrong staff password", logoSrc, venueName),
+        renderLogin(slug, "wrongPassword", logoSrc, venueName),
         {
           headers: { "Content-Type": "text/html; charset=utf-8" },
         }
@@ -1080,7 +1090,7 @@ export async function POST(req: NextRequest) {
   const token = tokenFromQueryOrForm(req, accessToken, venue?.id);
   if (!token) {
     const res = new NextResponse(
-      renderLogin(slug, "Session expired", logoSrc, venueName),
+      renderLogin(slug, "sessionExpired", logoSrc, venueName),
       {
         headers: { "Content-Type": "text/html; charset=utf-8" },
       }
