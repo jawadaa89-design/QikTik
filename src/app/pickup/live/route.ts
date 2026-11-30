@@ -160,10 +160,10 @@ function ageLabel(d: Date) {
 }
 
 /**
- * Board session from URL/form token, or an existing staff cookie (e.g. already
- * unlocked on /admin — no second password).
+ * Explicit board session: form field or `?access_token=` only.
+ * Cold opens must not unlock from leftover admin/staff cookies.
  */
-function tokenFromQueryOrForm(
+function tokenFromExplicit(
   req: NextRequest,
   formToken: string | undefined,
   venueId: string | undefined
@@ -172,10 +172,30 @@ function tokenFromQueryOrForm(
   const candidates = [
     formToken,
     req.nextUrl.searchParams.get("access_token"),
-    req.cookies.get("qiktik_staff")?.value,
-    req.cookies.get("qiktik_staff_token")?.value,
   ];
   for (const raw of candidates) {
+    const session = parseStaffSession(raw);
+    if (session && session.venueId === venueId) return raw!;
+  }
+  return null;
+}
+
+/**
+ * Board actions (POST): accept form/query token, then staff cookies for the
+ * same venue so in-board buttons keep working after unlock.
+ */
+function tokenFromQueryOrForm(
+  req: NextRequest,
+  formToken: string | undefined,
+  venueId: string | undefined
+): string | null {
+  const explicit = tokenFromExplicit(req, formToken, venueId);
+  if (explicit) return explicit;
+  if (!venueId) return null;
+  for (const raw of [
+    req.cookies.get("qiktik_staff")?.value,
+    req.cookies.get("qiktik_staff_token")?.value,
+  ]) {
     const session = parseStaffSession(raw);
     if (session && session.venueId === venueId) return raw!;
   }
@@ -985,9 +1005,10 @@ export async function GET(req: NextRequest) {
   const venue =
     (await prisma.venue.findUnique({ where: { slug } })) ||
     (await prisma.venue.findFirst({ orderBy: { createdAt: "asc" } }));
+  // From scratch / Lock: require password. Do not auto-open from leftover cookies.
   const token = wantLock
     ? null
-    : tokenFromQueryOrForm(req, undefined, venue?.id);
+    : tokenFromExplicit(req, undefined, venue?.id);
   const logoSrc = venueLogoSrc(brandFromVenue(venue));
   const venueName = venue?.name || "Staff";
 
@@ -1000,7 +1021,8 @@ export async function GET(req: NextRequest) {
       sameSite: "lax",
       maxAge: 60 * 60 * 24 * 365,
     });
-    return clearStaffCookies(res);
+    // Explicit lock clears the session; a plain cold open only asks for password.
+    return wantLock ? clearStaffCookies(res) : res;
   }
 
   try {

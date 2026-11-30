@@ -84,10 +84,10 @@ function ageLabel(d: Date) {
 }
 
 /**
- * Board session from URL/form token, or an existing staff cookie (e.g. already
- * unlocked on /admin — no second password).
+ * Explicit board session: form field or `?access_token=` only.
+ * Cold opens must not unlock from leftover admin/staff cookies.
  */
-function tokenFromQueryOrForm(
+function tokenFromExplicit(
   req: NextRequest,
   formToken: string | undefined,
   venueId: string | undefined
@@ -96,10 +96,30 @@ function tokenFromQueryOrForm(
   const candidates = [
     formToken,
     req.nextUrl.searchParams.get("access_token"),
-    req.cookies.get("qiktik_staff")?.value,
-    req.cookies.get("qiktik_staff_token")?.value,
   ];
   for (const raw of candidates) {
+    const session = parseStaffSession(raw);
+    if (session && session.venueId === venueId) return raw!;
+  }
+  return null;
+}
+
+/**
+ * Board actions (POST): accept form/query token, then staff cookies for the
+ * same venue so in-board buttons keep working after unlock.
+ */
+function tokenFromQueryOrForm(
+  req: NextRequest,
+  formToken: string | undefined,
+  venueId: string | undefined
+): string | null {
+  const explicit = tokenFromExplicit(req, formToken, venueId);
+  if (explicit) return explicit;
+  if (!venueId) return null;
+  for (const raw of [
+    req.cookies.get("qiktik_staff")?.value,
+    req.cookies.get("qiktik_staff_token")?.value,
+  ]) {
     const session = parseStaffSession(raw);
     if (session && session.venueId === venueId) return raw!;
   }
@@ -670,18 +690,18 @@ export async function GET(req: NextRequest) {
   const venue =
     (await prisma.venue.findUnique({ where: { slug } })) ||
     (await prisma.venue.findFirst({ orderBy: { createdAt: "asc" } }));
+  // From scratch / Lock: require password. Do not auto-open from leftover cookies.
   const token = wantLock
     ? null
-    : tokenFromQueryOrForm(req, undefined, venue?.id);
+    : tokenFromExplicit(req, undefined, venue?.id);
   const logoSrc = venueLogoSrc(brandFromVenue(venue));
   const venueName = venue?.name || "Staff";
 
   if (!token) {
-    const res = clearStaffCookies(
-      new NextResponse(renderLogin(slug, undefined, logoSrc, venueName), {
-        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
-      })
-    );
+    const login = new NextResponse(renderLogin(slug, undefined, logoSrc, venueName), {
+      headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+    });
+    const res = wantLock ? clearStaffCookies(login) : login;
     res.cookies.set(VENUE_SLUG_COOKIE, slug, {
       path: "/",
       sameSite: "lax",

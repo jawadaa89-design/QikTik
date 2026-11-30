@@ -72,41 +72,20 @@ function StaffAuthGateInner({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    const board = boardFromPath(
-      (() => {
-        try {
-          return window.location.pathname;
-        } catch {
-          return pathname;
-        }
-      })()
-    );
     const existing = getStaffToken(venueSlug);
     const tokenOk = staffTokenStillValid(existing);
     const gateOk = getStaffGateOk(venueSlug);
 
     // Same browser tab after unlock (or React remount) — keep session.
+    // Cold open / new tab / PWA launch: sessionStorage gate is empty → ask password
+    // even if a leftover localStorage token still looks valid.
     if (gateOk && tokenOk) {
       setUnlocked(true);
       setReady(true);
       return;
     }
 
-    /**
-     * Admin is sensitive: do NOT unlock from a leftover localStorage token alone.
-     * Phones / Add-to-Home-Screen keep localStorage across launches, which previously
-     * skipped the password. Admin requires a fresh unlock this tab (gateOk).
-     * Kitchen / waiter / pickup may reuse a valid venue token for the shift.
-     */
-    if (board !== "admin" && tokenOk) {
-      setStaffToken(existing!, venueSlug);
-      setStaffGateOk(venueSlug);
-      setUnlocked(true);
-      setReady(true);
-      return;
-    }
-
-    // No valid session for this venue — require password (do not clear other venues).
+    // No in-tab unlock for this venue — require password (do not clear other venues).
     if (!tokenOk) {
       clearStaffToken(venueSlug);
     }
