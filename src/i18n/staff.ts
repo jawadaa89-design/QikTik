@@ -703,6 +703,8 @@ export type AdminMessages = {
   brandingText: string;
   brandingGuestLinks: string;
   brandingGuestLinksHint: string;
+  brandingBillEstimate: string;
+  brandingBillEstimateHint: string;
   brandingPhone: string;
   brandingPhonePlaceholder: string;
   brandingWaze: string;
@@ -865,6 +867,9 @@ const adminEn: AdminMessages = {
   brandingGuestLinks: "Guest menu icons",
   brandingGuestLinksHint:
     "Each filled field shows an icon on the guest menu. Leave blank to hide.",
+  brandingBillEstimate: "Add to bill (estimate)",
+  brandingBillEstimateHint:
+    "Let guests tap items to build an estimated total on the menu (not an order).",
   brandingPhone: "Venue phone number",
   brandingPhonePlaceholder: "+972 …",
   brandingWaze: "Waze location",
@@ -1051,6 +1056,9 @@ const adminAr: AdminMessages = {
   brandingGuestLinks: "أيقونات قائمة الضيوف",
   brandingGuestLinksHint:
     "كل حقل مملوء يظهر كأيقونة في قائمة الضيوف. اتركه فارغًا للإخفاء.",
+  brandingBillEstimate: "أضف للحساب (تقدير)",
+  brandingBillEstimateHint:
+    "يسمح للضيوف باختيار أصناف لرؤية مجموع تقديري في القائمة (ليس طلباً).",
   brandingPhone: "رقم هاتف المطعم",
   brandingPhonePlaceholder: "+972 …",
   brandingWaze: "موقع Waze",
@@ -1237,6 +1245,9 @@ const adminHe: AdminMessages = {
   brandingGuestLinks: "אייקונים בתפריט האורחים",
   brandingGuestLinksHint:
     "כל שדה שמולא מוצג כאייקון בתפריט האורחים. השאירו ריק להסתרה.",
+  brandingBillEstimate: "הוסף לחשבון (הערכה)",
+  brandingBillEstimateHint:
+    "מאפשר לאורחים לבחור פריטים ולראות סכום משוער בתפריט (לא הזמנה).",
   brandingPhone: "טלפון המקום",
   brandingPhonePlaceholder: "+972 …",
   brandingWaze: "מיקום Waze",
@@ -1423,6 +1434,9 @@ const adminRu: AdminMessages = {
   brandingGuestLinks: "Иконки гостевого меню",
   brandingGuestLinksHint:
     "Каждое заполненное поле показывается иконкой в гостевом меню. Оставьте пустым, чтобы скрыть.",
+  brandingBillEstimate: "В расчёт (оценка)",
+  brandingBillEstimateHint:
+    "Гости могут отмечать позиции и видеть ориентировочную сумму в меню (это не заказ).",
   brandingPhone: "Телефон заведения",
   brandingPhonePlaceholder: "+972 …",
   brandingWaze: "Локация Waze",

@@ -283,6 +283,7 @@ export default function AdminPage() {
           backgroundColor: brand.backgroundColor,
           surfaceColor: brand.surfaceColor,
           textColor: brand.textColor,
+          billEstimateEnabled: brand.billEstimateEnabled !== false,
           phone: brand.phone?.trim() || null,
           wazeUrl: brand.wazeUrl?.trim() || null,
           instagramUrl: brand.instagramUrl?.trim() || null,
@@ -2157,7 +2158,29 @@ export default function AdminPage() {
                   ))}
                 </div>
 
-                <div className="space-y-3 border-t border-white/8 pt-4">
+                <label className="mt-4 flex items-start justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-ink">
+                      {t.brandingBillEstimate}
+                    </p>
+                    <p className="mt-0.5 text-xs text-ink-soft/50">
+                      {t.brandingBillEstimateHint}
+                    </p>
+                  </div>
+                  <input
+                    type="checkbox"
+                    className="mt-1 h-5 w-5 shrink-0 accent-[var(--brand-accent,#c4a35a)]"
+                    checked={brand.billEstimateEnabled !== false}
+                    onChange={(e) =>
+                      setBrand((prev) => ({
+                        ...prev,
+                        billEstimateEnabled: e.target.checked,
+                      }))
+                    }
+                  />
+                </label>
+
+                <div className="mt-4 space-y-3 border-t border-white/8 pt-4">
                   <div>
                     <p className="text-xs font-semibold text-ink-soft">
                       {t.brandingGuestLinks}

@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import { formatPrice } from "@/lib/utils";
 import type { BillEstimateLine } from "@/hooks/useBillEstimate";
@@ -10,8 +12,8 @@ type Props = {
   count: number;
   onClear: () => void;
   onSetQuantity: (itemId: string, quantity: number) => void;
-  /** Extra bottom offset when another fixed footer sits below (e.g. call waiter). */
-  bottomOffsetClassName?: string;
+  /** Extra bottom offset in px when another fixed footer sits below (e.g. call waiter). */
+  bottomOffsetPx?: number;
 };
 
 /** Sticky guest bill estimate — selected menu items + running total + clear all. */
@@ -21,18 +23,27 @@ export function BillEstimateBar({
   count,
   onClear,
   onSetQuantity,
-  bottomOffsetClassName = "bottom-0",
+  bottomOffsetPx = 0,
 }: Props) {
   const t = useTranslations("menu");
   const tCommon = useTranslations("common");
+  const [mounted, setMounted] = useState(false);
 
-  if (count <= 0) return null;
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
-  return (
+  if (count <= 0 || !mounted) return null;
+
+  return createPortal(
     <div
       data-bill-estimate
       data-portal
-      className={`fixed inset-x-0 z-40 border-t border-brass/25 bg-[#0c110f]/96 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md ${bottomOffsetClassName}`}
+      className="fixed inset-x-0 z-[180] border-t border-brass/25 bg-[#0c110f]/98 px-4 pt-3 shadow-[0_-12px_40px_rgba(0,0,0,0.45)] backdrop-blur-md"
+      style={{
+        bottom: bottomOffsetPx,
+        paddingBottom: "max(0.75rem, env(safe-area-inset-bottom, 0px))",
+      }}
     >
       <div className="mx-auto flex w-full max-w-lg flex-col">
         <div className="flex shrink-0 items-center justify-between gap-3">
@@ -57,7 +68,7 @@ export function BillEstimateBar({
         </div>
 
         <ul
-          className="mt-2 max-h-[min(40vh,16rem)] min-h-0 space-y-1.5 overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch] [touch-action:pan-y]"
+          className="mt-2 max-h-[min(38dvh,14rem)] min-h-0 space-y-1.5 overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch] [touch-action:pan-y]"
           onWheel={(e) => e.stopPropagation()}
           onTouchMove={(e) => e.stopPropagation()}
         >
@@ -101,6 +112,7 @@ export function BillEstimateBar({
         </p>
         <span className="sr-only">{tCommon("total")}</span>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

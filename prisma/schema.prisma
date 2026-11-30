@@ -133,6 +133,8 @@ model Venue {
   logoUrl           String?  @map("logo_url")
   /** Guest home hero / atmosphere photo — Blob URL or /uploads path */
   heroImageUrl      String?  @map("hero_image_url")
+  /** Guest menu “add to bill” estimate controls */
+  billEstimateEnabled Boolean @default(true) @map("bill_estimate_enabled")
   /** Brand accent (buttons, highlights) */
   accentColor       String   @default("#c4a35a") @map("accent_color")
   /** Page / shell background */

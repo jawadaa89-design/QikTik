@@ -4,6 +4,8 @@ export type VenueBrand = {
   logoUrl: string | null;
   /** Full-bleed guest home atmosphere photo */
   heroImageUrl: string | null;
+  /** Guest menu bill-estimate (“add to bill”) controls */
+  billEstimateEnabled: boolean;
   accentColor: string;
   backgroundColor: string;
   surfaceColor: string;
@@ -20,6 +22,7 @@ export type VenueBrand = {
 export const DEFAULT_VENUE_BRAND: VenueBrand = {
   logoUrl: null,
   heroImageUrl: null,
+  billEstimateEnabled: true,
   accentColor: "#c4a35a",
   backgroundColor: "#0c110f",
   surfaceColor: "#141a17",
@@ -108,13 +111,14 @@ export function brandFromVenue(
     | "facebookUrl"
     | "tiktokUrl"
     | "googleUrl"
-  > | null
+  > & { billEstimateEnabled?: boolean } | null
     | undefined
 ): VenueBrand {
   if (!venue) return { ...DEFAULT_VENUE_BRAND };
   return {
     logoUrl: venue.logoUrl?.trim() || null,
     heroImageUrl: venue.heroImageUrl?.trim() || null,
+    billEstimateEnabled: venue.billEstimateEnabled !== false,
     accentColor: normalizeHexColor(
       venue.accentColor,
       DEFAULT_VENUE_BRAND.accentColor

@@ -14,6 +14,7 @@ import { useFeatures } from "@/components/FeaturesProvider";
 import { QikTikLogo } from "@/components/QikTikLogo";
 import { VenueLogo } from "@/components/VenueLogo";
 import { useVenueSlug } from "@/components/VenueProvider";
+import { useVenueBrand } from "@/components/VenueThemeProvider";
 import { useBillEstimate } from "@/hooks/useBillEstimate";
 import type { MenuCategory, MenuItem } from "@/lib/demo-data";
 
@@ -40,9 +41,11 @@ export function GuestMenuClient({
   const { guestName } = useGuestAuth();
   const { hasFeature } = useFeatures();
   const venueSlug = useVenueSlug();
+  const { billEstimateEnabled } = useVenueBrand();
   const ordering = hasFeature("ordering") && !browseOnly;
   const alertsOnly =
     hasFeature("alerts") && !hasFeature("ordering") && !browseOnly;
+  const estimateOn = !ordering && billEstimateEnabled !== false;
   const {
     lines: estimateLines,
     total: estimateTotal,
@@ -239,9 +242,9 @@ export function GuestMenuClient({
                 onAdd={addItem}
                 index={i}
                 calculationSelected={
-                  !ordering ? isEstimateSelected(item.id) : false
+                  estimateOn ? isEstimateSelected(item.id) : false
                 }
-                onToggleCalculation={!ordering ? toggleEstimate : undefined}
+                onToggleCalculation={estimateOn ? toggleEstimate : undefined}
               />
             ))}
           </div>
@@ -251,18 +254,18 @@ export function GuestMenuClient({
         )}
       </section>
 
-      {!ordering && estimateCount > 0 ? (
+      {estimateOn && estimateCount > 0 ? (
         <div className={alertsOnly ? "h-72" : "h-64"} aria-hidden />
       ) : null}
 
-      {!ordering ? (
+      {estimateOn ? (
         <BillEstimateBar
           lines={estimateLines}
           total={estimateTotal}
           count={estimateCount}
           onClear={clearEstimate}
           onSetQuantity={setEstimateQuantity}
-          bottomOffsetClassName={alertsOnly ? "bottom-[4.5rem]" : "bottom-0"}
+          bottomOffsetPx={alertsOnly ? 72 : 0}
         />
       ) : null}
 

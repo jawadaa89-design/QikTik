@@ -14,7 +14,10 @@ import { VenueContactIcons } from "@/components/VenueContactIcons";
 import { useBillEstimate } from "@/hooks/useBillEstimate";
 import { formatPrice } from "@/lib/utils";
 import { useVenueSlug } from "@/components/VenueProvider";
-import { useVenueHeroSrc } from "@/components/VenueThemeProvider";
+import {
+  useVenueBrand,
+  useVenueHeroSrc,
+} from "@/components/VenueThemeProvider";
 import {
   venueAskBillPath,
   venueCallWaiterPath,
@@ -70,6 +73,8 @@ export function BrowseMenuClient({
   const locale = useLocale() as Locale;
   const venueSlug = useVenueSlug();
   const heroSrc = useVenueHeroSrc();
+  const { billEstimateEnabled } = useVenueBrand();
+  const estimateOn = billEstimateEnabled !== false;
   const {
     lines: estimateLines,
     total: estimateTotal,
@@ -559,7 +564,8 @@ export function BrowseMenuClient({
                     </h2>
                     {section.items.map((item) => {
                       const extrasCount = item.additionals?.length ?? 0;
-                      const selected = isEstimateSelected(item.id);
+                      const selected =
+                        estimateOn && isEstimateSelected(item.id);
                       return (
                         <article
                           key={item.id}
@@ -615,7 +621,7 @@ export function BrowseMenuClient({
                                 <span className="rounded-lg border border-alert/25 bg-alert/10 px-2.5 py-1.5 text-[11px] font-semibold text-alert">
                                   {tMenu("soldOut")}
                                 </span>
-                              ) : (
+                              ) : estimateOn ? (
                                 <button
                                   type="button"
                                   onClick={(e) => {
@@ -632,7 +638,7 @@ export function BrowseMenuClient({
                                     ? tMenu("removeFromCalculation")
                                     : tMenu("addToCalculation")}
                                 </button>
-                              )}
+                              ) : null}
                             </div>
                           </div>
                         </article>
@@ -645,26 +651,32 @@ export function BrowseMenuClient({
                   <p className="py-10 text-center text-sm text-ink-soft/50">—</p>
                 )}
               </section>
-              {estimateCount > 0 ? <div className="h-64" aria-hidden /> : null}
+              {estimateOn && estimateCount > 0 ? (
+                <div className="h-64" aria-hidden />
+              ) : null}
             </>
           )}
         </div>
       ) : null}
 
-      <BillEstimateBar
-        lines={estimateLines}
-        total={estimateTotal}
-        count={estimateCount}
-        onClear={clearEstimate}
-        onSetQuantity={setEstimateQuantity}
-      />
+      {estimateOn ? (
+        <BillEstimateBar
+          lines={estimateLines}
+          total={estimateTotal}
+          count={estimateCount}
+          onClear={clearEstimate}
+          onSetQuantity={setEstimateQuantity}
+        />
+      ) : null}
 
       {detailItem ? (
         <MenuItemDetailSheet
           item={detailItem}
           onClose={() => setDetailItem(null)}
-          calculationSelected={isEstimateSelected(detailItem.id)}
-          onToggleCalculation={toggleEstimate}
+          calculationSelected={
+            estimateOn ? isEstimateSelected(detailItem.id) : false
+          }
+          onToggleCalculation={estimateOn ? toggleEstimate : undefined}
         />
       ) : null}
     </div>

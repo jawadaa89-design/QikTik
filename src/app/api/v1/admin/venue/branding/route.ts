@@ -30,6 +30,7 @@ const brandingSchema = z.object({
   backgroundColor: hex.optional(),
   surfaceColor: hex.optional(),
   textColor: hex.optional(),
+  billEstimateEnabled: z.boolean().optional(),
   phone: z
     .string()
     .trim()
@@ -111,6 +112,7 @@ export async function PATCH(req: NextRequest) {
     backgroundColor?: string;
     surfaceColor?: string;
     textColor?: string;
+    billEstimateEnabled?: boolean;
     phone?: string | null;
     wazeUrl?: string | null;
     instagramUrl?: string | null;
@@ -176,6 +178,9 @@ export async function PATCH(req: NextRequest) {
   }
   if (parsed.data.googleUrl !== undefined) {
     data.googleUrl = parsed.data.googleUrl;
+  }
+  if (parsed.data.billEstimateEnabled !== undefined) {
+    data.billEstimateEnabled = parsed.data.billEstimateEnabled;
   }
 
   const updated = await prisma.venue.update({
