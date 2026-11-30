@@ -47,13 +47,13 @@ export function BillEstimateBar({
     >
       <div className="mx-auto flex w-full max-w-lg flex-col">
         <div className="flex shrink-0 items-center justify-between gap-3">
-          <div className="min-w-0 flex-1 rounded-2xl border border-orange-400/45 bg-gradient-to-br from-orange-500 to-orange-600 px-3.5 py-2.5 shadow-[0_8px_24px_rgba(249,115,22,0.35)]">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-white/85">
+          <div className="min-w-0 flex-1 rounded-2xl border border-brass/50 bg-brass px-3.5 py-2.5 shadow-[0_8px_24px_rgba(196,163,90,0.35)]">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-[#0c100e]/75">
               {t("estimatedBill")}
             </p>
-            <p className="font-display text-xl font-bold text-white">
+            <p className="font-display text-xl font-bold text-[#0c100e]">
               {formatPrice(total)}
-              <span className="ms-2 text-sm font-medium text-white/80">
+              <span className="ms-2 text-sm font-medium text-[#0c100e]/75">
                 · {t("calculationCount", { count })}
               </span>
             </p>
@@ -107,7 +107,7 @@ export function BillEstimateBar({
             </li>
           ))}
         </ul>
-        <p className="mt-1.5 shrink-0 text-[10px] font-semibold text-orange-400">
+        <p className="mt-1.5 shrink-0 text-[10px] font-semibold text-brass">
           {t("calculationHint")}
         </p>
         <span className="sr-only">{tCommon("total")}</span>
