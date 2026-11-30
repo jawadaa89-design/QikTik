@@ -262,8 +262,13 @@ export function venueLinkLabelsForPackage(
     { key: "admin", label: "Admin" },
   ];
 
-  if (packageId === "menu_alerts_pickup" || packageId === "menu_ordering") {
+  if (
+    packageId === "menu_alerts_pickup" ||
+    packageId === "menu_ordering"
+  ) {
     links.push({ key: "staffPickup", label: "Alerts + pickup board" });
+  } else if (packageId === "menu_pickup") {
+    links.push({ key: "staffPickup", label: "Pickup board" });
   } else if (packageId === "menu_alerts") {
     links.push({ key: "alerts", label: "Alerts board" });
   }

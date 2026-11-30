@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { CallWaiterBellIcon } from "@/components/CallWaiterBellIcon";
+import { useFeatures } from "@/components/FeaturesProvider";
 import { GuestBackHome } from "@/components/GuestBackHome";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { QikTikLogo } from "@/components/QikTikLogo";
@@ -96,6 +97,8 @@ function vibratePing() {
 
 export default function PickupWaitingPage() {
   const venueName = useVenueName();
+  const { hasFeature } = useFeatures();
+  const alertsOn = hasFeature("alerts");
   const t = useTranslations("pickup");
   const tCommon = useTranslations("common");
   const locale = useLocale();
@@ -869,7 +872,7 @@ export default function PickupWaitingPage() {
               </div>
             </dl>
 
-            {!isDone && (
+            {!isDone && alertsOn && (
               <div className="mt-5 space-y-3">
                 {callWaiterState === "seen" ? (
                   <p className="rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-3 text-center text-sm font-semibold text-emerald-300">

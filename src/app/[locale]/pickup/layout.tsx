@@ -1,7 +1,8 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DigitalMenuLink } from "@/components/DigitalMenuLink";
+import { FeaturesProvider } from "@/components/FeaturesProvider";
 import { QikTikLogo } from "@/components/QikTikLogo";
-import { hasFeature } from "@/lib/features";
+import { getActivePackage, hasFeature } from "@/lib/features";
 import { resolveVenue } from "@/lib/venue";
 import { venueSlugForLayout } from "@/lib/venue-request.server";
 
@@ -16,7 +17,16 @@ export default async function PickupGuestLayout({ children, params }: Props) {
 
   const venue = await resolveVenue({ slug: await venueSlugForLayout() });
   if (await hasFeature("pickup", venue?.id)) {
-    return children;
+    const pkg = await getActivePackage(venue?.id);
+    return (
+      <FeaturesProvider
+        initial={pkg.features}
+        initialPackageId={pkg.id}
+        venueSlug={venue?.slug}
+      >
+        {children}
+      </FeaturesProvider>
+    );
   }
 
   const t = await getTranslations("pickup");

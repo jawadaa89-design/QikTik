@@ -9,7 +9,8 @@ export type FeatureKey = "digitalMenu" | "alerts" | "ordering" | "pickup";
  * Packages (admin):
  * - Menu only → guest home = digital menu
  * - Menu + alerts → menu + call waiter on the menu
- * - Menu + alerts + pickup → menu + pickup register CTA on the menu + alerts
+ * - Menu + pickup → menu + pickup register CTA (no waiter alerts)
+ * - Menu + alerts + pickup → menu + pickup + alerts
  * - Menu + ordering + alerts + pickup → table ordering + alerts + pickup (one staff board)
  *
  * Guest entry is always the /main home. Pickup is not a separate guest link.
@@ -17,6 +18,7 @@ export type FeatureKey = "digitalMenu" | "alerts" | "ordering" | "pickup";
 export type PackageId =
   | "menu_only"
   | "menu_alerts"
+  | "menu_pickup"
   | "menu_alerts_pickup"
   | "menu_ordering";
 
@@ -55,6 +57,15 @@ export const PACKAGE_PRESETS: Record<
       pickup: false,
     },
   },
+  menu_pickup: {
+    labelKey: "packageMenuPickup",
+    features: {
+      digitalMenu: true,
+      alerts: false,
+      ordering: false,
+      pickup: true,
+    },
+  },
   menu_alerts_pickup: {
     labelKey: "packageMenuAlertsPickup",
     features: {
@@ -90,8 +101,8 @@ export function featuresFromFlags(
 ): FeatureFlags {
   return {
     digitalMenu: true,
-    // Ordering / pickup always imply waiter alerts.
-    alerts: alertsEnabled || orderingEnabled || pickupEnabled,
+    // Full ordering package always includes waiter alerts.
+    alerts: alertsEnabled || orderingEnabled,
     ordering: orderingEnabled,
     // Full package (ordering) always includes pickup.
     pickup: pickupEnabled || orderingEnabled,
@@ -100,7 +111,8 @@ export function featuresFromFlags(
 
 export function packageIdFromFeatures(features: FeatureFlags): PackageId {
   if (features.ordering) return "menu_ordering";
-  if (features.pickup) return "menu_alerts_pickup";
+  if (features.pickup && features.alerts) return "menu_alerts_pickup";
+  if (features.pickup) return "menu_pickup";
   if (features.alerts) return "menu_alerts";
   return "menu_only";
 }

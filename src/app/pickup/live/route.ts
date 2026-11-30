@@ -17,6 +17,7 @@ import {
   pickupMessages,
   staffGateMessages,
 } from "@/i18n/staff";
+import { featuresFromFlags } from "@/lib/features";
 import { expireStaleStaffBoardItems } from "@/lib/pickup-expire";
 import { poweredByQikTikHtml } from "@/components/PoweredByQikTik";
 import {
@@ -198,7 +199,14 @@ async function loadBoard(venueSlug: string) {
       waiting: [],
       ready: [],
       assistance: [],
+      alertsOn: false,
     };
+
+  const alertsOn = featuresFromFlags(
+    venue.alertsEnabled,
+    venue.orderingEnabled,
+    venue.pickupEnabled
+  ).alerts;
 
   try {
     await expireStaleStaffBoardItems({ venueId: venue.id });
@@ -215,10 +223,12 @@ async function loadBoard(venueSlug: string) {
       where: { venueId: venue.id, status: "READY" },
       orderBy: { createdAt: "asc" },
     }),
-    prisma.pickupAssistanceCall.findMany({
-      where: { venueId: venue.id, status: { in: ["OPEN", "ACKNOWLEDGED"] } },
-      orderBy: [{ status: "asc" }, { createdAt: "asc" }],
-    }),
+    alertsOn
+      ? prisma.pickupAssistanceCall.findMany({
+          where: { venueId: venue.id, status: { in: ["OPEN", "ACKNOWLEDGED"] } },
+          orderBy: [{ status: "asc" }, { createdAt: "asc" }],
+        })
+      : Promise.resolve([]),
   ]);
   return {
     venue,
@@ -226,6 +236,7 @@ async function loadBoard(venueSlug: string) {
     waiting,
     ready,
     assistance,
+    alertsOn,
   };
 }
 
@@ -292,7 +303,7 @@ function renderBoard(
 ) {
   // Prefer same-document URL so soft-refresh / POSTs stay on /r/{slug}/pickup.
   const refreshUrl = `?access_token=${encodeURIComponent(token)}`;
-  const { waiting, ready, assistance, venue, brand } = data;
+  const { waiting, ready, assistance, venue, brand, alertsOn } = data;
   const logoSrc = venueLogoSrc(brand ?? brandFromVenue(venue));
   const venueSlug = venue?.slug || DEFAULT_VENUE_SLUG;
   const boardBase = `/r/${esc(venueSlug)}/pickup`;
@@ -523,7 +534,9 @@ function renderBoard(
   ${i18nBootScript("board")}
 </head>
 <body>
-  <div id="sound-banner" data-i18n="soundEnable">Tap here to enable call-waiter sound + alerts</div>
+  ${
+    alertsOn
+      ? `<div id="sound-banner" data-i18n="soundEnable">Tap here to enable call-waiter sound + alerts</div>
   <div id="call-alert" role="alertdialog" aria-modal="true">
     <button type="button" class="panel" id="call-alert-btn">
       <div class="badge" id="call-alert-badge" data-i18n="callWaiterTitle">Call waiter</div>
@@ -535,7 +548,9 @@ function renderBoard(
       </dl>
       <div class="tap" data-i18n="tapDismiss">Tap to dismiss</div>
     </button>
-  </div>
+  </div>`
+      : ""
+  }
   <header>
     <div class="header-top">
       <div class="header-brand">
@@ -593,7 +608,9 @@ function renderBoard(
         }
       </section>
     </div>
-    <section class="panel assist-panel">
+    ${
+      alertsOn
+        ? `<section class="panel assist-panel">
       <div class="panel-head">
         <h2 class="assist" data-i18n="assistanceSection">Waiter calls</h2>
         <span class="count">${assistance.length}</span>
@@ -625,7 +642,9 @@ function renderBoard(
               })
               .join("")}</ul>`
       }
-    </section>
+    </section>`
+        : ""
+    }
   </main>
   <div class="footer">
     <a href="${refreshUrl}" id="refresh-link" data-i18n="refresh">Refresh now</a>
@@ -635,7 +654,8 @@ function renderBoard(
   <script>
 (function () {
   var REFRESH_URL = ${JSON.stringify(refreshUrl)};
-  var OPEN_CALLS = ${openCallsJson};
+  var ALERTS_ON = ${alertsOn ? "true" : "false"};
+  var OPEN_CALLS = ${alertsOn ? openCallsJson : "[]"};
   var SEEN_KEY = "qiktik_assist_seen:${esc(venueSlug)}";
   var SOUND_KEY = "qiktik_sound_on:${esc(venueSlug)}";
   var audioCtx = null;
@@ -737,6 +757,7 @@ function renderBoard(
     } catch (e) { return null; }
   }
   function showAlert(call, force) {
+    if (!ALERTS_ON) return;
     if (!call || !call.id) return;
     if (!force && wasSeen(call.id)) return;
     markSeen(call.id);
@@ -911,24 +932,26 @@ function renderBoard(
   function connectSSE() {
     try {
       var es = new EventSource("/api/v1/events");
-      es.addEventListener("pickup:call-waiter", function (ev) {
-        try {
-          var data = JSON.parse(ev.data);
-          showAlert({
-            id: data.id,
-            customerName: data.customerName,
-            orderRef: data.orderRef,
-            comment: data.comment
-          }, true);
-        } catch (e) {}
-      });
-      es.addEventListener("pickup:assistance-updated", function (ev) {
-        try {
-          var data = JSON.parse(ev.data);
-          if (data && data.status === "OPEN") showAlert(data, true);
-          softRefresh();
-        } catch (e) {}
-      });
+      if (ALERTS_ON) {
+        es.addEventListener("pickup:call-waiter", function (ev) {
+          try {
+            var data = JSON.parse(ev.data);
+            showAlert({
+              id: data.id,
+              customerName: data.customerName,
+              orderRef: data.orderRef,
+              comment: data.comment
+            }, true);
+          } catch (e) {}
+        });
+        es.addEventListener("pickup:assistance-updated", function (ev) {
+          try {
+            var data = JSON.parse(ev.data);
+            if (data && data.status === "OPEN") showAlert(data, true);
+            softRefresh();
+          } catch (e) {}
+        });
+      }
       es.addEventListener("pickup:updated", function () { softRefresh(); });
       es.onerror = function () {
         es.close();

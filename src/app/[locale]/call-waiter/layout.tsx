@@ -16,8 +16,7 @@ export default async function CallWaiterGuestLayout({ children, params }: Props)
 
   const venue = await resolveVenue({ slug: await venueSlugForLayout() });
   const alertsOn = venue ? await hasFeature("alerts", venue.id) : false;
-  const pickupOn = venue ? await hasFeature("pickup", venue.id) : false;
-  if (alertsOn || pickupOn) {
+  if (alertsOn) {
     return children;
   }
 

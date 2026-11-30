@@ -38,7 +38,13 @@ const createVenueSchema = z.object({
     .min(2)
     .max(48),
   packageId: z
-    .enum(["menu_only", "menu_alerts", "menu_alerts_pickup", "menu_ordering"])
+    .enum([
+      "menu_only",
+      "menu_alerts",
+      "menu_pickup",
+      "menu_alerts_pickup",
+      "menu_ordering",
+    ])
     .default("menu_only"),
   password: z.string().min(1),
   /** Staff / admin unlock password for this restaurant only */

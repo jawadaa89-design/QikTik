@@ -33,7 +33,7 @@ export default async function VenueMainPage({ params }: Props) {
     : false;
   const enablePickup = venue ? await hasFeature("pickup", venue.id) : false;
   const enableCallWaiter = venue
-    ? (await hasFeature("alerts", venue.id)) || enablePickup
+    ? await hasFeature("alerts", venue.id)
     : false;
 
   return (

@@ -824,10 +824,12 @@ export type AdminMessages = {
   packageContactError: string;
   packageMenuOnly: string;
   packageMenuAlerts: string;
+  packageMenuPickup: string;
   packageMenuAlertsPickup: string;
   packageMenuOrdering: string;
   packageMenuOnlyDesc: string;
   packageMenuAlertsDesc: string;
+  packageMenuPickupDesc: string;
   packageMenuAlertsPickupDesc: string;
   packageMenuOrderingDesc: string;
   featureDigitalMenu: string;
@@ -1005,10 +1007,13 @@ const adminEn: AdminMessages = {
   packageContactError: "Could not open email — write to jawadaa@qiktik.tech",
   packageMenuOnly: "Menu only",
   packageMenuAlerts: "Menu + alerts system",
+  packageMenuPickup: "Menu + pickup",
   packageMenuAlertsPickup: "Menu + alerts + pickup",
   packageMenuOrdering: "Menu + ordering + alerts + pickup",
   packageMenuOnlyDesc: "Public menu link for guests",
   packageMenuAlertsDesc: "Public menu link + waiter call alerts (no table QR)",
+  packageMenuPickupDesc:
+    "Guest menu home with pickup registration (no waiter alerts)",
   packageMenuAlertsPickupDesc:
     "Guest menu home with pickup registration + waiter alerts",
   packageMenuOrderingDesc:
@@ -1188,10 +1193,13 @@ const adminAr: AdminMessages = {
   packageContactError: "تعذر فتح البريد — راسل jawadaa@qiktik.tech",
   packageMenuOnly: "القائمة فقط",
   packageMenuAlerts: "القائمة + نظام التنبيهات",
+  packageMenuPickup: "القائمة + الاستلام",
   packageMenuAlertsPickup: "القائمة + التنبيهات + الاستلام",
   packageMenuOrdering: "القائمة + الطلب + التنبيهات + الاستلام",
   packageMenuOnlyDesc: "رابط القائمة العامة للضيوف",
   packageMenuAlertsDesc: "رابط القائمة العامة + تنبيهات استدعاء النادل (بدون QR للطاولة)",
+  packageMenuPickupDesc:
+    "الصفحة الرئيسية للقائمة مع تسجيل الاستلام (بدون تنبيهات النادل)",
   packageMenuAlertsPickupDesc:
     "الصفحة الرئيسية للقائمة مع تسجيل الاستلام + تنبيهات النادل",
   packageMenuOrderingDesc:
@@ -1371,10 +1379,13 @@ const adminHe: AdminMessages = {
   packageContactError: "לא ניתן לפתוח מייל — כתבו ל-jawadaa@qiktik.tech",
   packageMenuOnly: "תפריט בלבד",
   packageMenuAlerts: "תפריט + מערכת התראות",
+  packageMenuPickup: "תפריט + איסוף",
   packageMenuAlertsPickup: "תפריט + התראות + איסוף",
   packageMenuOrdering: "תפריט + הזמנות + התראות + איסוף",
   packageMenuOnlyDesc: "קישור תפריט ציבורי לאורחים",
   packageMenuAlertsDesc: "קישור תפריט ציבורי + התראות קריאת מלצר (בלי QR לשולחן)",
+  packageMenuPickupDesc:
+    "דף בית התפריט עם הרשמה לאיסוף (בלי התראות מלצר)",
   packageMenuAlertsPickupDesc:
     "דף בית התפריט עם הרשמה לאיסוף + התראות מלצר",
   packageMenuOrderingDesc:
@@ -1555,10 +1566,13 @@ const adminRu: AdminMessages = {
   packageContactError: "Не удалось открыть почту — напишите на jawadaa@qiktik.tech",
   packageMenuOnly: "Только меню",
   packageMenuAlerts: "Меню + система оповещений",
+  packageMenuPickup: "Меню + самовывоз",
   packageMenuAlertsPickup: "Меню + оповещения + самовывоз",
   packageMenuOrdering: "Меню + заказы + оповещения + самовывоз",
   packageMenuOnlyDesc: "Публичная ссылка на меню для гостей",
   packageMenuAlertsDesc: "Публичное меню + вызов официанта (без QR стола)",
+  packageMenuPickupDesc:
+    "Главная страница меню с регистрацией на самовывоз (без оповещений)",
   packageMenuAlertsPickupDesc:
     "Главная страница меню с регистрацией на самовывоз + оповещения",
   packageMenuOrderingDesc:

@@ -78,10 +78,9 @@ export async function POST(req: NextRequest) {
   if ("error" in resolved) return resolved.error;
   const { venue } = resolved;
 
-  // Menu+alerts (no pickup) and pickup packages both allow venue-wide waiter calls.
+  // Call waiter / ask bill require the alerts feature (menu+pickup alone does not).
   const alertsOn = await hasFeature("alerts", venue.id);
-  const pickupOn = await hasFeature("pickup", venue.id);
-  if (!alertsOn && !pickupOn) {
+  if (!alertsOn) {
     return apiError(
       "FEATURE_DISABLED",
       "Waiter alerts are not enabled for this venue",

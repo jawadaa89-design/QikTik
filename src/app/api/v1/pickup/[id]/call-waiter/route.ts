@@ -46,8 +46,10 @@ export async function POST(
   const ticket = await prisma.pickupTicket.findUnique({ where: { id } });
   if (!ticket) return apiError("NOT_FOUND", "Pickup ticket not found", 404);
 
-  const blocked = await requireFeature("pickup", ticket.venueId);
-  if (blocked) return blocked;
+  const blockedPickup = await requireFeature("pickup", ticket.venueId);
+  if (blockedPickup) return blockedPickup;
+  const blockedAlerts = await requireFeature("alerts", ticket.venueId);
+  if (blockedAlerts) return blockedAlerts;
 
   if (ticket.status === "COMPLETED" || ticket.status === "CANCELLED") {
     return apiError("INVALID_STATUS", "Cannot call waiter for a closed pickup ticket", 400);

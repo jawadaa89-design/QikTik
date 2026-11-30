@@ -27,6 +27,7 @@ type Tab = "dashboard" | "menu" | "tables" | "package" | "branding";
 const PACKAGE_OPTIONS: PackageId[] = [
   "menu_only",
   "menu_alerts",
+  "menu_pickup",
   "menu_alerts_pickup",
   "menu_ordering",
 ];
@@ -355,6 +356,8 @@ export default function AdminPage() {
         return t.packageMenuOnly;
       case "menu_alerts":
         return t.packageMenuAlerts;
+      case "menu_pickup":
+        return t.packageMenuPickup;
       case "menu_alerts_pickup":
         return t.packageMenuAlertsPickup;
       case "menu_ordering":
@@ -368,6 +371,8 @@ export default function AdminPage() {
         return t.packageMenuOnlyDesc;
       case "menu_alerts":
         return t.packageMenuAlertsDesc;
+      case "menu_pickup":
+        return t.packageMenuPickupDesc;
       case "menu_alerts_pickup":
         return t.packageMenuAlertsPickupDesc;
       case "menu_ordering":
