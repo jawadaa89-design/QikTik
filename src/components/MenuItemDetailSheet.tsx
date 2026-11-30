@@ -10,10 +10,18 @@ import type { MenuItem } from "@/lib/demo-data";
 type Props = {
   item: MenuItem;
   onClose: () => void;
+  /** When set, show add/remove for the guest bill estimate. */
+  calculationSelected?: boolean;
+  onToggleCalculation?: (item: MenuItem) => void;
 };
 
 /** View-only item detail — large photo, full description, allergens, extras. */
-export function MenuItemDetailSheet({ item, onClose }: Props) {
+export function MenuItemDetailSheet({
+  item,
+  onClose,
+  calculationSelected = false,
+  onToggleCalculation,
+}: Props) {
   const t = useTranslations("menu");
   const tCommon = useTranslations("common");
   const additionals = item.additionals ?? [];
@@ -145,10 +153,28 @@ export function MenuItemDetailSheet({ item, onClose }: Props) {
               </div>
             ) : null}
 
+            {item.available && onToggleCalculation ? (
+              <button
+                type="button"
+                onClick={() => onToggleCalculation(item)}
+                className={`mt-6 w-full rounded-2xl px-4 py-3 text-sm font-bold transition ${
+                  calculationSelected
+                    ? "border border-white/15 bg-white/[0.06] text-ink-soft"
+                    : "border border-brass/40 bg-brass/15 text-brass"
+                }`}
+              >
+                {calculationSelected
+                  ? t("removeFromCalculation")
+                  : t("addToCalculation")}
+              </button>
+            ) : null}
+
             <button
               type="button"
               onClick={onClose}
-              className="mt-6 w-full rounded-2xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-ink-soft"
+              className={`w-full rounded-2xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-ink-soft ${
+                item.available && onToggleCalculation ? "mt-2" : "mt-6"
+              }`}
             >
               {tCommon("close")}
             </button>

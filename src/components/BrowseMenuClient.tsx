@@ -4,12 +4,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { BillEstimateBar } from "@/components/BillEstimateBar";
 import { CallWaiterBellIcon } from "@/components/CallWaiterBellIcon";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { MenuItemDetailSheet } from "@/components/MenuItemDetailSheet";
 import { QikTikLogo } from "@/components/QikTikLogo";
 import { VenueLogo } from "@/components/VenueLogo";
 import { VenueContactIcons } from "@/components/VenueContactIcons";
+import { useBillEstimate } from "@/hooks/useBillEstimate";
 import { formatPrice } from "@/lib/utils";
 import { useVenueSlug } from "@/components/VenueProvider";
 import { useVenueHeroSrc } from "@/components/VenueThemeProvider";
@@ -68,6 +70,15 @@ export function BrowseMenuClient({
   const locale = useLocale() as Locale;
   const venueSlug = useVenueSlug();
   const heroSrc = useVenueHeroSrc();
+  const {
+    lines: estimateLines,
+    total: estimateTotal,
+    count: estimateCount,
+    isSelected: isEstimateSelected,
+    toggle: toggleEstimate,
+    setQuantity: setEstimateQuantity,
+    clear: clearEstimate,
+  } = useBillEstimate(venueSlug);
   const [activeCategory, setActiveCategory] = useState(categories[0]?.id ?? "");
   const [activeSubId, setActiveSubId] = useState<string | "all">("all");
   const [search, setSearch] = useState("");
@@ -548,12 +559,22 @@ export function BrowseMenuClient({
                     </h2>
                     {section.items.map((item) => {
                       const extrasCount = item.additionals?.length ?? 0;
+                      const selected = isEstimateSelected(item.id);
                       return (
-                        <button
+                        <article
                           key={item.id}
-                          type="button"
+                          role="button"
+                          tabIndex={0}
                           onClick={() => setDetailItem(item)}
-                          className="guest-panel flex w-full gap-3 rounded-2xl p-3 text-start transition hover:border-brass/30"
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              setDetailItem(item);
+                            }
+                          }}
+                          className={`guest-panel flex w-full cursor-pointer gap-3 rounded-2xl p-3 text-start transition hover:border-brass/30 ${
+                            selected ? "border-brass/35 bg-brass/[0.06]" : ""
+                          }`}
                         >
                           <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-white/5">
                             {item.imageUrl ? (
@@ -594,10 +615,27 @@ export function BrowseMenuClient({
                                 <span className="rounded-lg border border-alert/25 bg-alert/10 px-2.5 py-1.5 text-[11px] font-semibold text-alert">
                                   {tMenu("soldOut")}
                                 </span>
-                              ) : null}
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    toggleEstimate(item);
+                                  }}
+                                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                                    selected
+                                      ? "border border-white/20 bg-white/[0.06] text-ink-soft"
+                                      : "border border-brass/40 bg-brass/10 text-brass hover:bg-brass hover:text-[#0c100e]"
+                                  }`}
+                                >
+                                  {selected
+                                    ? tMenu("removeFromCalculation")
+                                    : tMenu("addToCalculation")}
+                                </button>
+                              )}
                             </div>
                           </div>
-                        </button>
+                        </article>
                       );
                     })}
                   </div>
@@ -607,15 +645,26 @@ export function BrowseMenuClient({
                   <p className="py-10 text-center text-sm text-ink-soft/50">—</p>
                 )}
               </section>
+              {estimateCount > 0 ? <div className="h-44" aria-hidden /> : null}
             </>
           )}
         </div>
       ) : null}
 
+      <BillEstimateBar
+        lines={estimateLines}
+        total={estimateTotal}
+        count={estimateCount}
+        onClear={clearEstimate}
+        onSetQuantity={setEstimateQuantity}
+      />
+
       {detailItem ? (
         <MenuItemDetailSheet
           item={detailItem}
           onClose={() => setDetailItem(null)}
+          calculationSelected={isEstimateSelected(detailItem.id)}
+          onToggleCalculation={toggleEstimate}
         />
       ) : null}
     </div>

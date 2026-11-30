@@ -23,9 +23,18 @@ type Props = {
     }
   ) => void;
   index?: number;
+  /** Guest bill estimate (browse / non-ordering menus). */
+  calculationSelected?: boolean;
+  onToggleCalculation?: (item: MenuItem) => void;
 };
 
-export function MenuItemCard({ item, onAdd, index = 0 }: Props) {
+export function MenuItemCard({
+  item,
+  onAdd,
+  index = 0,
+  calculationSelected = false,
+  onToggleCalculation,
+}: Props) {
   const t = useTranslations("menu");
   const tCommon = useTranslations("common");
   const { ensureUnlocked } = useGuestAuth();
@@ -106,7 +115,8 @@ export function MenuItemCard({ item, onAdd, index = 0 }: Props) {
         }}
         className={cn(
           "guest-panel group flex cursor-pointer gap-3 rounded-2xl p-3 transition animate-rise",
-          item.available ? "hover:border-brass/30" : "opacity-70"
+          item.available ? "hover:border-brass/30" : "opacity-70",
+          calculationSelected && "border-brass/35 bg-brass/[0.06]"
         )}
         style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}
       >
@@ -191,6 +201,23 @@ export function MenuItemCard({ item, onAdd, index = 0 }: Props) {
                 >
                   {tCommon("add")}
                 </button>
+              ) : onToggleCalculation ? (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onToggleCalculation(item);
+                  }}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                    calculationSelected
+                      ? "border border-white/20 bg-white/[0.06] text-ink-soft"
+                      : "border border-brass/40 bg-brass/10 text-brass hover:bg-brass hover:text-[#0c100e]"
+                  }`}
+                >
+                  {calculationSelected
+                    ? t("removeFromCalculation")
+                    : t("addToCalculation")}
+                </button>
               ) : null
             ) : (
               <span className="rounded-lg border border-alert/25 bg-alert/10 px-2.5 py-1.5 text-[11px] font-semibold text-alert">
@@ -205,6 +232,8 @@ export function MenuItemCard({ item, onAdd, index = 0 }: Props) {
         <MenuItemDetailSheet
           item={item}
           onClose={() => setBrowseOpen(false)}
+          calculationSelected={calculationSelected}
+          onToggleCalculation={onToggleCalculation}
         />
       ) : null}
 

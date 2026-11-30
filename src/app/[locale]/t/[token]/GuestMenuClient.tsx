@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
+import { BillEstimateBar } from "@/components/BillEstimateBar";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { MenuItemCard } from "@/components/MenuItemCard";
 import { BottomNav } from "@/components/BottomNav";
@@ -12,6 +13,8 @@ import { useGuestAuth } from "@/components/GuestAuthProvider";
 import { useFeatures } from "@/components/FeaturesProvider";
 import { QikTikLogo } from "@/components/QikTikLogo";
 import { VenueLogo } from "@/components/VenueLogo";
+import { useVenueSlug } from "@/components/VenueProvider";
+import { useBillEstimate } from "@/hooks/useBillEstimate";
 import type { MenuCategory, MenuItem } from "@/lib/demo-data";
 
 type Props = {
@@ -36,9 +39,19 @@ export function GuestMenuClient({
   const { addItem, count } = useCart();
   const { guestName } = useGuestAuth();
   const { hasFeature } = useFeatures();
+  const venueSlug = useVenueSlug();
   const ordering = hasFeature("ordering") && !browseOnly;
   const alertsOnly =
     hasFeature("alerts") && !hasFeature("ordering") && !browseOnly;
+  const {
+    lines: estimateLines,
+    total: estimateTotal,
+    count: estimateCount,
+    isSelected: isEstimateSelected,
+    toggle: toggleEstimate,
+    setQuantity: setEstimateQuantity,
+    clear: clearEstimate,
+  } = useBillEstimate(venueSlug);
   const [activeCategory, setActiveCategory] = useState(categories[0]?.id ?? "");
   const [activeSubId, setActiveSubId] = useState<string | "all">("all");
   const [search, setSearch] = useState("");
@@ -220,7 +233,16 @@ export function GuestMenuClient({
               {section.name}
             </h2>
             {section.items.map((item, i) => (
-              <MenuItemCard key={item.id} item={item} onAdd={addItem} index={i} />
+              <MenuItemCard
+                key={item.id}
+                item={item}
+                onAdd={addItem}
+                index={i}
+                calculationSelected={
+                  !ordering ? isEstimateSelected(item.id) : false
+                }
+                onToggleCalculation={!ordering ? toggleEstimate : undefined}
+              />
             ))}
           </div>
         ))}
@@ -228,6 +250,21 @@ export function GuestMenuClient({
           <p className="py-10 text-center text-sm text-ink-soft/50">—</p>
         )}
       </section>
+
+      {!ordering && estimateCount > 0 ? (
+        <div className={alertsOnly ? "h-56" : "h-44"} aria-hidden />
+      ) : null}
+
+      {!ordering ? (
+        <BillEstimateBar
+          lines={estimateLines}
+          total={estimateTotal}
+          count={estimateCount}
+          onClear={clearEstimate}
+          onSetQuantity={setEstimateQuantity}
+          bottomOffsetClassName={alertsOnly ? "bottom-[4.5rem]" : "bottom-0"}
+        />
+      ) : null}
 
       {alertsOnly ? (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0c110f]/95 px-4 py-3 backdrop-blur-md">
