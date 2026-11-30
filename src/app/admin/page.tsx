@@ -965,6 +965,8 @@ export default function AdminPage() {
                     exportSummary: t.exportSummary,
                     exportSummaryBusy: t.exportSummaryBusy,
                     exportSummaryError: t.exportSummaryError,
+                    exportSummaryDownload: t.exportSummaryDownload,
+                    exportSummaryClose: t.exportSummaryClose,
                     linkLabels: {
                       menu: t.menuGuestTitle,
                       admin: t.summaryLinkAdmin,

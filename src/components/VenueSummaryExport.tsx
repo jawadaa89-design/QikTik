@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import type { PackageId } from "@/lib/features";
 import {
   venueLinkLabelsForPackage,
@@ -17,6 +18,8 @@ export type VenueSummaryLabels = {
   exportSummary: string;
   exportSummaryBusy: string;
   exportSummaryError: string;
+  exportSummaryDownload: string;
+  exportSummaryClose: string;
   linkLabels: Partial<Record<VenueLinkKey, string>>;
 };
 
@@ -59,7 +62,7 @@ function withCacheBust(url: string): string {
 
 /**
  * Builds a fresh PNG on every click from live APIs (package, logo, links, QR).
- * Nothing is cached as a static summary file.
+ * Opens a preview first; download is available from the preview.
  */
 export function VenueSummaryExport({
   slug: fallbackSlug,
@@ -72,8 +75,44 @@ export function VenueSummaryExport({
 }: Props) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [fileName, setFileName] = useState("qiktik-venue-summary.png");
+  const [previewBlob, setPreviewBlob] = useState<Blob | null>(null);
+  const [mounted, setMounted] = useState(false);
 
-  const onExport = useCallback(async () => {
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
+
+  const closePreview = useCallback(() => {
+    setPreviewUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return null;
+    });
+    setPreviewBlob(null);
+  }, []);
+
+  useEffect(() => {
+    if (!previewUrl) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closePreview();
+    };
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [previewUrl, closePreview]);
+
+  const onView = useCallback(async () => {
     setBusy(true);
     setError(null);
     try {
@@ -144,7 +183,14 @@ export function VenueSummaryExport({
         .replace(/^-|-$/g, "")
         .slice(0, 40);
       const stamp = new Date().toISOString().slice(0, 10);
-      downloadBlob(blob, `qiktik-${safe || "venue"}-summary-${stamp}.png`);
+      const name = `qiktik-${safe || "venue"}-summary-${stamp}.png`;
+
+      setPreviewUrl((prev) => {
+        if (prev) URL.revokeObjectURL(prev);
+        return URL.createObjectURL(blob);
+      });
+      setPreviewBlob(blob);
+      setFileName(name);
     } catch (err) {
       console.error("[VenueSummaryExport]", err);
       setError(labels.exportSummaryError);
@@ -160,12 +206,17 @@ export function VenueSummaryExport({
     labels,
   ]);
 
+  function onDownload() {
+    if (!previewBlob) return;
+    downloadBlob(previewBlob, fileName);
+  }
+
   return (
     <div className={className}>
       <button
         type="button"
         disabled={busy}
-        onClick={() => void onExport()}
+        onClick={() => void onView()}
         className="rounded-xl border border-brass/40 bg-brass/15 px-4 py-2.5 text-sm font-bold text-brass disabled:opacity-60"
       >
         {busy ? labels.exportSummaryBusy : labels.exportSummary}
@@ -173,6 +224,69 @@ export function VenueSummaryExport({
       {error ? (
         <p className="mt-2 text-xs font-semibold text-red-300/90">{error}</p>
       ) : null}
+
+      {mounted && previewUrl
+        ? createPortal(
+            <div
+              data-portal
+              className="fixed inset-0 z-[200] flex items-end justify-center sm:items-center"
+            >
+              <button
+                type="button"
+                aria-label={labels.exportSummaryClose}
+                className="absolute inset-0 bg-black/75 backdrop-blur-sm"
+                onClick={closePreview}
+              />
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-label={labels.exportSummary}
+                className="relative flex max-h-[min(92dvh,var(--app-height,100svh))] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-[#121816] sm:rounded-3xl"
+              >
+                <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
+                  <p className="min-w-0 truncate text-sm font-semibold text-ink">
+                    {labels.exportSummary}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={closePreview}
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-xl leading-none text-ink-soft"
+                    aria-label={labels.exportSummaryClose}
+                  >
+                    ×
+                  </button>
+                </div>
+
+                <div className="min-h-0 flex-1 overflow-y-auto bg-[#0a0d0b] p-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={previewUrl}
+                    alt=""
+                    className="mx-auto h-auto w-full max-w-full rounded-xl border border-white/10"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2 border-t border-white/10 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:flex-row">
+                  <button
+                    type="button"
+                    onClick={onDownload}
+                    className="flex-1 rounded-xl border border-brass/40 bg-brass px-4 py-3 text-sm font-bold text-[#0c100e]"
+                  >
+                    {labels.exportSummaryDownload}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={closePreview}
+                    className="flex-1 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-ink-soft"
+                  >
+                    {labels.exportSummaryClose}
+                  </button>
+                </div>
+              </div>
+            </div>,
+            document.body
+          )
+        : null}
     </div>
   );
 }

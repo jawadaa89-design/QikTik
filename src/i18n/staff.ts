@@ -809,6 +809,8 @@ export type AdminMessages = {
   exportSummary: string;
   exportSummaryBusy: string;
   exportSummaryError: string;
+  exportSummaryDownload: string;
+  exportSummaryClose: string;
   summaryLinkAdmin: string;
   colNumber: string;
   colSection: string;
@@ -982,9 +984,11 @@ const adminEn: AdminMessages = {
     "One staff screen for waiter calls and the pickup queue.",
   copyLink: "Copy link",
   linkCopied: "Copied",
-  exportSummary: "Download venue summary image",
+  exportSummary: "View venue summary image",
   exportSummaryBusy: "Preparing image…",
   exportSummaryError: "Could not create the summary image. Try again.",
+  exportSummaryDownload: "Download image",
+  exportSummaryClose: "Close",
   summaryLinkAdmin: "Admin",
   colNumber: "#",
   colSection: "Section",
@@ -1171,9 +1175,11 @@ const adminAr: AdminMessages = {
   alertsPickupBoardHint: "شاشة واحدة لاستدعاءات النادل وطابور الاستلام.",
   copyLink: "نسخ الرابط",
   linkCopied: "تم النسخ",
-  exportSummary: "تنزيل صورة ملخص المطعم",
+  exportSummary: "عرض صورة ملخص المطعم",
   exportSummaryBusy: "جارٍ تجهيز الصورة…",
   exportSummaryError: "تعذر إنشاء صورة الملخص. حاول مرة أخرى.",
+  exportSummaryDownload: "تنزيل الصورة",
+  exportSummaryClose: "إغلاق",
   summaryLinkAdmin: "الإدارة",
   colNumber: "#",
   colSection: "القسم",
@@ -1360,9 +1366,11 @@ const adminHe: AdminMessages = {
   alertsPickupBoardHint: "מסך אחד לקריאות מלצר ותור האיסוף.",
   copyLink: "העתקת קישור",
   linkCopied: "הועתק",
-  exportSummary: "הורדת תמונת סיכום למקום",
+  exportSummary: "הצגת תמונת סיכום למקום",
   exportSummaryBusy: "מכין תמונה…",
   exportSummaryError: "לא ניתן ליצור את תמונת הסיכום. נסו שוב.",
+  exportSummaryDownload: "הורדת התמונה",
+  exportSummaryClose: "סגירה",
   summaryLinkAdmin: "ניהול",
   colNumber: "#",
   colSection: "אזור",
@@ -1550,9 +1558,11 @@ const adminRu: AdminMessages = {
     "Один экран для вызова официанта и очереди самовывоза.",
   copyLink: "Копировать",
   linkCopied: "Скопировано",
-  exportSummary: "Скачать сводное изображение",
+  exportSummary: "Просмотр сводного изображения",
   exportSummaryBusy: "Готовим изображение…",
   exportSummaryError: "Не удалось создать сводное изображение. Попробуйте ещё раз.",
+  exportSummaryDownload: "Скачать изображение",
+  exportSummaryClose: "Закрыть",
   summaryLinkAdmin: "Админ",
   colNumber: "#",
   colSection: "Зона",
