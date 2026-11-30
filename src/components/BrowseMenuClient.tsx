@@ -645,7 +645,7 @@ export function BrowseMenuClient({
                   <p className="py-10 text-center text-sm text-ink-soft/50">—</p>
                 )}
               </section>
-              {estimateCount > 0 ? <div className="h-44" aria-hidden /> : null}
+              {estimateCount > 0 ? <div className="h-64" aria-hidden /> : null}
             </>
           )}
         </div>

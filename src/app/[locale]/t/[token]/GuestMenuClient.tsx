@@ -252,7 +252,7 @@ export function GuestMenuClient({
       </section>
 
       {!ordering && estimateCount > 0 ? (
-        <div className={alertsOnly ? "h-56" : "h-44"} aria-hidden />
+        <div className={alertsOnly ? "h-72" : "h-64"} aria-hidden />
       ) : null}
 
       {!ordering ? (

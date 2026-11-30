@@ -21,6 +21,17 @@ function pageScrollTop(): number {
   return Math.max(themeTop, colTop, winTop);
 }
 
+/** True if the touch started inside a nested scroll panel (e.g. bill estimate). */
+function insideNestedScrollPanel(target: EventTarget | null): boolean {
+  const el =
+    target instanceof Element
+      ? target
+      : target instanceof Node
+        ? target.parentElement
+        : null;
+  return Boolean(el?.closest?.("[data-bill-estimate], [data-no-ptr]"));
+}
+
 /** Any scrollable ancestor of the touch target that still has room above. */
 function scrollParentNotAtTop(target: EventTarget | null): boolean {
   let el =
@@ -63,6 +74,11 @@ export function MobilePullToRefresh() {
 
     const onStart = (e: TouchEvent) => {
       if (refreshing) return;
+      // Never steal gestures from bill-estimate / nested scroll panels
+      if (insideNestedScrollPanel(e.target)) {
+        pulling.current = false;
+        return;
+      }
       // Only arm PTR when every scroll container is already at the top
       if (!atPageTop(e.target)) {
         pulling.current = false;
@@ -74,7 +90,7 @@ export function MobilePullToRefresh() {
 
     const onMove = (e: TouchEvent) => {
       if (!pulling.current || refreshing) return;
-      if (!atPageTop(e.target)) {
+      if (insideNestedScrollPanel(e.target) || !atPageTop(e.target)) {
         pulling.current = false;
         setPull(0);
         return;

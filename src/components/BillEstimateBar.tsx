@@ -30,10 +30,12 @@ export function BillEstimateBar({
 
   return (
     <div
+      data-bill-estimate
+      data-portal
       className={`fixed inset-x-0 z-40 border-t border-brass/25 bg-[#0c110f]/96 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md ${bottomOffsetClassName}`}
     >
-      <div className="mx-auto w-full max-w-lg">
-        <div className="flex items-center justify-between gap-3">
+      <div className="mx-auto flex w-full max-w-lg flex-col">
+        <div className="flex shrink-0 items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-brass/80">
               {t("estimatedBill")}
@@ -54,7 +56,11 @@ export function BillEstimateBar({
           </button>
         </div>
 
-        <ul className="mt-2 max-h-28 space-y-1.5 overflow-y-auto">
+        <ul
+          className="mt-2 max-h-[min(40vh,16rem)] min-h-0 space-y-1.5 overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch] [touch-action:pan-y]"
+          onWheel={(e) => e.stopPropagation()}
+          onTouchMove={(e) => e.stopPropagation()}
+        >
           {lines.map((line) => (
             <li
               key={line.item.id}
@@ -90,7 +96,9 @@ export function BillEstimateBar({
             </li>
           ))}
         </ul>
-        <p className="mt-1.5 text-[10px] text-ink-soft/40">{t("calculationHint")}</p>
+        <p className="mt-1.5 shrink-0 text-[10px] text-ink-soft/40">
+          {t("calculationHint")}
+        </p>
         <span className="sr-only">{tCommon("total")}</span>
       </div>
     </div>
