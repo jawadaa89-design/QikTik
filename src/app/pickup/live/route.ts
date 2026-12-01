@@ -272,14 +272,17 @@ function renderLogin(
   const errFallback =
     (errorKey && staffGateMessages.en[errorKey]) || "";
   return `<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" style="background:#101012;color-scheme:dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#101012" />
   <title>${esc(venueName)} · Pickup unlock</title>
   ${venueFaviconLinkTags(logoSrc)}
   <style>
-    body{margin:0;min-height:100vh;background:#101012;color:#eef2ef;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+    html,body{background-color:#101012;color-scheme:dark}
+    body{margin:0;min-height:100vh;min-height:100dvh;background:#101012;color:#eef2ef;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
     .card{width:100%;max-width:420px;background:#1a1f18;border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:24px;position:relative}
     .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
     .brand{display:flex;align-items:center;gap:12px;margin-top:12px}
@@ -395,16 +398,19 @@ function renderBoard(
 
   const venueName = venue?.name || "Restaurant";
 
+  const bg = brand?.backgroundColor ?? "#0e1210";
   return `<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" style="background:${esc(bg)};color-scheme:dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="${esc(bg)}" />
   <title>Pickup queue — ${esc(venue?.name || "QikTik")}</title>
   ${venueFaviconLinkTags(logoSrc)}
   <style>
     :root{
-      --bg:${esc(brand?.backgroundColor ?? "#0e1210")};
+      --bg:${esc(bg)};
       --panel:${esc(brand?.surfaceColor ?? "#161c18")};
       --line:rgba(255,255,255,.08);
       --ink:${esc(brand?.textColor ?? "#eef2ef")};
@@ -418,18 +424,25 @@ function renderBoard(
       --brand-text:var(--ink);
     }
     *{box-sizing:border-box}
+    /* Solid bg first — iPad Safari can drop the whole shorthand if color-mix() fails */
+    html,body{
+      background-color:var(--bg);
+      color-scheme:dark;
+    }
     body{
-      margin:0;min-height:100vh;color:var(--ink);
+      margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);
       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      background:
-        radial-gradient(ellipse 80% 50% at 10% -10%,color-mix(in srgb,var(--orange) 22%,transparent),transparent 55%),
-        radial-gradient(ellipse 60% 40% at 100% 0%,rgba(95,173,134,.1),transparent 50%),
-        var(--bg);
+      background-color:var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 10% -10%,rgba(249,115,22,.22),transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 0%,rgba(95,173,134,.1),transparent 50%);
+      background-attachment:scroll;
     }
     header{
       padding:18px 20px 16px;
       border-bottom:1px solid var(--line);
-      background:color-mix(in srgb,var(--bg) 78%,black);
+      background:rgba(8,10,9,.88);
+      -webkit-backdrop-filter:blur(10px);
       backdrop-filter:blur(10px);
     }
     .header-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -437,8 +450,8 @@ function renderBoard(
     .header-brand img{
       width:56px;height:56px;border-radius:999px;object-fit:cover;flex-shrink:0;
       margin-inline-end:8px;
-      border:2px solid color-mix(in srgb,var(--orange) 45%,transparent);background:#f6f3ee;
-      box-shadow:0 0 0 4px color-mix(in srgb,var(--orange) 12%,transparent);
+      border:2px solid rgba(249,115,22,.45);background:#f6f3ee;
+      box-shadow:0 0 0 4px rgba(249,115,22,.12);
     }
     .header-brand > div{padding-inline-start:4px}
     .eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);opacity:.95;font-weight:800}

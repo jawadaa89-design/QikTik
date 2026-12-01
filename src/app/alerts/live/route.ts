@@ -247,14 +247,17 @@ function renderLogin(
   const errFallback =
     (errorKey && staffGateMessages.en[errorKey]) || "";
   return `<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" style="background:#101012;color-scheme:dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#101012" />
   <title>${esc(venueName)} · Alerts unlock</title>
   ${venueFaviconLinkTags(logoSrc)}
   <style>
-    body{margin:0;min-height:100vh;background:#101012;color:#eef2ef;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+    html,body{background-color:#101012;color-scheme:dark}
+    body{margin:0;min-height:100vh;min-height:100dvh;background:#101012;color:#eef2ef;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
     .card{width:100%;max-width:420px;background:#1a1f18;border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:24px}
     .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
     .brand{display:flex;align-items:center;gap:12px;margin-top:12px}
@@ -332,20 +335,23 @@ function renderBoard(
   );
 
   return `<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" style="background:${esc(b.backgroundColor)};color-scheme:dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="${esc(b.backgroundColor)}" />
   <title>Alerts — ${esc(venueName)}</title>
   ${venueFaviconLinkTags(logoSrc)}
   <style>
     :root{--bg:${esc(b.backgroundColor)};--panel:${esc(b.surfaceColor)};--line:rgba(255,255,255,.08);--ink:${esc(b.textColor)};--muted:rgba(200,196,187,.55);--orange:${esc(b.accentColor)};--red:#d47272;--brand-accent:${esc(b.accentColor)};--brand-bg:${esc(b.backgroundColor)};--brand-surface:${esc(b.surfaceColor)};--brand-text:${esc(b.textColor)}}
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse 80% 50% at 10% -10%,color-mix(in srgb,var(--orange) 22%,transparent),transparent 55%),var(--bg)}
-    header{padding:18px 20px 16px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 78%,black)}
+    html,body{background-color:var(--bg);color-scheme:dark}
+    body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background-color:var(--bg);background-image:radial-gradient(ellipse 80% 50% at 10% -10%,rgba(249,115,22,.22),transparent 55%);background-attachment:scroll}
+    header{padding:18px 20px 16px;border-bottom:1px solid var(--line);background:rgba(8,10,9,.88)}
     .header-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
     .header-brand{display:flex;align-items:center;gap:22px;min-width:0}
-    .header-brand img{width:56px;height:56px;border-radius:999px;object-fit:cover;border:2px solid color-mix(in srgb,var(--orange) 45%,transparent);background:#f6f3ee}
+    .header-brand img{width:56px;height:56px;border-radius:999px;object-fit:cover;border:2px solid rgba(249,115,22,.45);background:#f6f3ee}
     .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);font-weight:700}
     h1{margin:4px 0 0;font-size:clamp(22px,4vw,30px);font-weight:750}
     .hint{margin:8px 0 0;color:var(--muted);font-size:13px}
