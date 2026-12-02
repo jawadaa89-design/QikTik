@@ -1,6 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { useTranslations } from "next-intl";
 import {
   externalHref,
   phoneTelHref,
@@ -28,6 +30,18 @@ type ContactLink = {
 export function VenueContactIcons({ brand: brandProp, className = "" }: Props) {
   const themeBrand = useVenueBrand();
   const brand = brandProp ?? themeBrand;
+  const t = useTranslations("wifi");
+  const [wifiOpen, setWifiOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [ios, setIos] = useState(false);
+
+  useEffect(() => {
+    setIos(isIos());
+  }, []);
+
+  const wifiSsid = brand.wifiSsid?.trim() || "";
+  const wifiPassword = brand.wifiPassword?.trim() || "";
+  const showWifi = wifiPassword.length > 0;
 
   const links: ContactLink[] = [];
 
@@ -102,9 +116,31 @@ export function VenueContactIcons({ brand: brandProp, className = "" }: Props) {
     });
   }
 
-  if (links.length === 0) return null;
+  if (links.length === 0 && !showWifi) return null;
+
+  function copyPassword() {
+    if (!wifiPassword || !navigator.clipboard) return;
+    void navigator.clipboard.writeText(wifiPassword).then(
+      () => {
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 2000);
+      },
+      () => {}
+    );
+  }
+
+  function joinWifi() {
+    copyPassword();
+    if (!wifiSsid || !wifiPassword || isIos()) return;
+    const anchor = document.createElement("a");
+    anchor.href = wifiJoinUri(wifiSsid, wifiPassword);
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+  }
 
   return (
+    <>
     <div
       className={`inline-flex items-center justify-center rounded-full border border-white/20 bg-black/35 px-1 py-0.5 backdrop-blur-sm ${className}`}
     >
@@ -129,7 +165,120 @@ export function VenueContactIcons({ brand: brandProp, className = "" }: Props) {
           </a>
         </div>
       ))}
+      {showWifi ? (
+        <div className="flex items-center">
+          {links.length > 0 ? (
+            <span
+              aria-hidden
+              className="mx-0.5 h-3.5 w-px shrink-0 bg-white/30"
+            />
+          ) : null}
+          <button
+            type="button"
+            aria-label={t("label")}
+            title={t("label")}
+            onClick={() => {
+              setWifiOpen(true);
+              joinWifi();
+            }}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-white/10"
+          >
+            <WifiIcon />
+            <span className="sr-only">{t("label")}</span>
+          </button>
+        </div>
+      ) : null}
     </div>
+    {wifiOpen
+      ? createPortal(
+          <div
+            className="fixed inset-0 z-[200] flex items-end justify-center bg-black/55 p-4 sm:items-center"
+            data-portal
+            onClick={() => setWifiOpen(false)}
+          >
+            <div
+              role="dialog"
+              aria-labelledby="guest-wifi-title"
+              className="w-full max-w-sm rounded-2xl border border-white/15 bg-[#141a17] p-5 text-[#f2efe8] shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <h2 id="guest-wifi-title" className="text-lg font-semibold">
+                {t("title")}
+              </h2>
+              {wifiSsid ? (
+                <p className="mt-3 text-sm text-white/70">
+                  {t("network")}
+                  <span className="mt-0.5 block font-semibold text-white">
+                    {wifiSsid}
+                  </span>
+                </p>
+              ) : null}
+              <p className="mt-3 text-sm text-white/70">
+                {t("password")}
+                <span className="mt-0.5 block break-all font-semibold text-[#c4a35a]">
+                  {wifiPassword}
+                </span>
+              </p>
+              <p className="mt-3 text-xs leading-relaxed text-white/55">
+                {ios ? t("iosHint") : t("hint")}
+              </p>
+              <div className="mt-4 flex gap-2">
+                {wifiSsid && !ios ? (
+                  <button
+                    type="button"
+                    onClick={joinWifi}
+                    className="flex-1 rounded-xl bg-[#c4a35a] px-3 py-2.5 text-sm font-semibold text-[#0c100e]"
+                  >
+                    {t("connect")}
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  onClick={copyPassword}
+                  className="flex-1 rounded-xl border border-white/15 px-3 py-2.5 text-sm font-semibold"
+                >
+                  {copied ? t("copied") : t("copy")}
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )
+      : null}
+    </>
+  );
+}
+
+function isIos() {
+  if (typeof navigator === "undefined") return false;
+  return (
+    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+  );
+}
+
+function wifiJoinUri(ssid: string, password: string) {
+  const esc = (value: string) => value.replace(/([\\;,:"])/g, "\\$1");
+  return `WIFI:T:WPA;S:${esc(ssid)};P:${esc(password)};;`;
+}
+
+function WifiIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M5 12.5a10 10 0 0 1 14 0"
+        stroke="#E4C57A"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M8.2 15.4a5.5 5.5 0 0 1 7.6 0"
+        stroke="#E4C57A"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <circle cx="12" cy="18.5" r="1.4" fill="#E4C57A" />
+    </svg>
   );
 }
 

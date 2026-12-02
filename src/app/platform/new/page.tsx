@@ -45,6 +45,7 @@ export default function PlatformNewVenuePage() {
 
   const [staffPassword, setStaffPassword] = useState("");
   const [name, setName] = useState("");
+  const [tagline, setTagline] = useState("");
   const [slug, setSlug] = useState("");
   const [packageId, setPackageId] = useState<PackageId>("menu_only");
   const [accentColor, setAccentColor] = useState(DEFAULT_VENUE_BRAND.accentColor);
@@ -119,6 +120,7 @@ export default function PlatformNewVenuePage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name,
+          tagline,
           slug,
           packageId,
           password,
@@ -252,6 +254,21 @@ export default function PlatformNewVenuePage() {
               />
             </label>
             <label className="block">
+              <span className="text-xs font-semibold text-ink-soft">
+                Title under restaurant name
+              </span>
+              <input
+                value={tagline}
+                maxLength={80}
+                onChange={(e) => setTagline(e.target.value)}
+                className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-[#f2efe8] outline-none focus:border-brass/40"
+                placeholder="Cafe & Coffee House"
+              />
+              <span className="mt-1 block text-xs text-ink-soft/45">
+                Shown on the guest home. Leave blank for the default.
+              </span>
+            </label>
+            <label className="block">
               <span className="text-xs font-semibold text-ink-soft">URL slug</span>
               <input
                 required
@@ -340,6 +357,9 @@ export default function PlatformNewVenuePage() {
                     </p>
                     <p className="truncate text-sm font-semibold">
                       {name || "Restaurant name"}
+                    </p>
+                    <p className="truncate text-xs opacity-70">
+                      {tagline || "Cafe & Coffee House"}
                     </p>
                   </div>
                 </div>

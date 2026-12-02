@@ -6,6 +6,8 @@ export type VenueBrand = {
   heroImageUrl: string | null;
   /** Guest menu bill-estimate (“add to bill”) controls */
   billEstimateEnabled: boolean;
+  /** Guest home line under the restaurant name. Empty = default translation. */
+  tagline: string;
   accentColor: string;
   backgroundColor: string;
   surfaceColor: string;
@@ -17,12 +19,15 @@ export type VenueBrand = {
   facebookUrl: string | null;
   tiktokUrl: string | null;
   googleUrl: string | null;
+  wifiSsid: string | null;
+  wifiPassword: string | null;
 };
 
 export const DEFAULT_VENUE_BRAND: VenueBrand = {
   logoUrl: null,
   heroImageUrl: null,
   billEstimateEnabled: true,
+  tagline: "",
   accentColor: "#c4a35a",
   backgroundColor: "#0c110f",
   surfaceColor: "#141a17",
@@ -33,6 +38,8 @@ export const DEFAULT_VENUE_BRAND: VenueBrand = {
   facebookUrl: null,
   tiktokUrl: null,
   googleUrl: null,
+  wifiSsid: null,
+  wifiPassword: null,
 };
 
 /** tel: href from a display phone string */
@@ -111,7 +118,12 @@ export function brandFromVenue(
     | "facebookUrl"
     | "tiktokUrl"
     | "googleUrl"
-  > & { billEstimateEnabled?: boolean } | null
+  > & {
+    billEstimateEnabled?: boolean;
+    tagline?: string | null;
+    wifiSsid?: string | null;
+    wifiPassword?: string | null;
+  } | null
     | undefined
 ): VenueBrand {
   if (!venue) return { ...DEFAULT_VENUE_BRAND };
@@ -119,6 +131,7 @@ export function brandFromVenue(
     logoUrl: venue.logoUrl?.trim() || null,
     heroImageUrl: venue.heroImageUrl?.trim() || null,
     billEstimateEnabled: venue.billEstimateEnabled !== false,
+    tagline: venue.tagline?.trim() || "",
     accentColor: normalizeHexColor(
       venue.accentColor,
       DEFAULT_VENUE_BRAND.accentColor
@@ -138,6 +151,8 @@ export function brandFromVenue(
     facebookUrl: trimOrNull(venue.facebookUrl),
     tiktokUrl: trimOrNull(venue.tiktokUrl),
     googleUrl: trimOrNull(venue.googleUrl),
+    wifiSsid: trimOrNull(venue.wifiSsid),
+    wifiPassword: trimOrNull(venue.wifiPassword),
   };
 }
 

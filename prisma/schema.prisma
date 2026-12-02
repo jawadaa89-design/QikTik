@@ -115,6 +115,8 @@ model Venue {
   id                String   @id @default(cuid())
   name              String
   slug              String   @unique
+  /** Guest home line under the restaurant name. Empty uses the default tagline. */
+  tagline           String   @default("")
   currency          String   @default("EUR")
   defaultLocale     String   @default("en") @map("default_locale")
   // SQLite: store locale list as JSON (e.g. ["ar","en","he","ru"])
@@ -155,6 +157,10 @@ model Venue {
   tiktokUrl         String?  @map("tiktok_url")
   /** Google Maps / Business profile URL — guest menu icon when set */
   googleUrl         String?  @map("google_url")
+  /** Guest Wi‑Fi network name — icon joins this network when set with a password */
+  wifiSsid          String?  @map("wifi_ssid")
+  /** Guest Wi‑Fi password — icon is shown when this is set */
+  wifiPassword      String?  @map("wifi_password")
   createdAt         DateTime @default(now()) @map("created_at")
   updatedAt         DateTime @updatedAt @map("updated_at")
 

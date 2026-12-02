@@ -30,6 +30,7 @@ const hex = z
 
 const createVenueSchema = z.object({
   name: z.string().trim().min(2).max(80),
+  tagline: z.string().trim().max(80).optional().default(""),
   slug: z
     .string()
     .trim()
@@ -75,7 +76,7 @@ export async function POST(req: NextRequest) {
     return apiError("UNAUTHORIZED", "Wrong platform password", 401);
   }
 
-  const { name, slug, packageId } = parsed.data;
+  const { name, slug, packageId, tagline } = parsed.data;
   const existing = await prisma.venue.findUnique({ where: { slug } });
   if (existing) {
     return apiError("SLUG_TAKEN", "That restaurant slug is already in use", 409);
@@ -92,6 +93,7 @@ export async function POST(req: NextRequest) {
     data: {
       name,
       slug,
+      tagline: tagline ?? "",
       currency: "ILS",
       defaultLocale: "ar",
       enabledLocales: ["ar", "en", "he", "ru"],

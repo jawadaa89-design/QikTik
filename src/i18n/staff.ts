@@ -692,6 +692,9 @@ export type AdminMessages = {
   navBranding: string;
   brandingTitle: string;
   brandingHint: string;
+  brandingTagline: string;
+  brandingTaglineHint: string;
+  brandingTaglinePlaceholder: string;
   brandingLogo: string;
   brandingHero: string;
   brandingHeroHint: string;
@@ -717,6 +720,11 @@ export type AdminMessages = {
   brandingTiktokPlaceholder: string;
   brandingGoogle: string;
   brandingGooglePlaceholder: string;
+  brandingWifiSsid: string;
+  brandingWifiSsidPlaceholder: string;
+  brandingWifiPassword: string;
+  brandingWifiPasswordPlaceholder: string;
+  brandingWifiHint: string;
   brandingSave: string;
   brandingSaved: string;
   brandingSaveError: string;
@@ -856,6 +864,9 @@ const adminEn: AdminMessages = {
   navBranding: "Branding",
   brandingTitle: "Branding",
   brandingHint: "Logo and colors for the guest and staff experience.",
+  brandingTagline: "Title under restaurant name",
+  brandingTaglineHint: "Shown on the guest home under the restaurant name. Leave blank for the default.",
+  brandingTaglinePlaceholder: "Cafe & Coffee House",
   brandingLogo: "Logo",
   brandingHero: "Guest home photo",
   brandingHeroHint:
@@ -884,6 +895,11 @@ const adminEn: AdminMessages = {
   brandingTiktokPlaceholder: "https://tiktok.com/@… or @handle",
   brandingGoogle: "Google Maps / Business",
   brandingGooglePlaceholder: "https://maps.google.com/… or https://g.page/…",
+  brandingWifiSsid: "Wi‑Fi network name",
+  brandingWifiSsidPlaceholder: "Guest network",
+  brandingWifiPassword: "Wi‑Fi password",
+  brandingWifiPasswordPlaceholder: "Shown as an icon on the guest menu",
+  brandingWifiHint: "When a password is set, guests get a Wi‑Fi icon. Tapping it asks the phone to join this network.",
   brandingSave: "Save branding",
   brandingSaved: "Branding saved",
   brandingSaveError: "Could not save branding",
@@ -1047,6 +1063,9 @@ const adminAr: AdminMessages = {
   navBranding: "الهوية",
   brandingTitle: "الهوية البصرية",
   brandingHint: "الشعار والألوان لواجهة الضيوف والطاقم.",
+  brandingTagline: "العنوان تحت اسم المطعم",
+  brandingTaglineHint: "يظهر في الصفحة الرئيسية للضيوف تحت اسم المطعم. اتركه فارغًا للافتراضي.",
+  brandingTaglinePlaceholder: "مقهى وبيت قهوة",
   brandingLogo: "الشعار",
   brandingHero: "صورة الصفحة الرئيسية للضيوف",
   brandingHeroHint:
@@ -1075,6 +1094,11 @@ const adminAr: AdminMessages = {
   brandingTiktokPlaceholder: "https://tiktok.com/@… أو @handle",
   brandingGoogle: "خرائط Google / نشاط تجاري",
   brandingGooglePlaceholder: "https://maps.google.com/… أو https://g.page/…",
+  brandingWifiSsid: "اسم شبكة الواي فاي",
+  brandingWifiSsidPlaceholder: "شبكة الضيوف",
+  brandingWifiPassword: "كلمة مرور الواي فاي",
+  brandingWifiPasswordPlaceholder: "تظهر أيقونة في قائمة الضيوف",
+  brandingWifiHint: "عند إدخال كلمة المرور تظهر أيقونة واي فاي. الضغط عليها يطلب من الهاتف الاتصال بهذه الشبكة.",
   brandingSave: "حفظ الهوية",
   brandingSaved: "تم حفظ الهوية",
   brandingSaveError: "تعذر حفظ الهوية",
@@ -1238,6 +1262,9 @@ const adminHe: AdminMessages = {
   navBranding: "מיתוג",
   brandingTitle: "מיתוג",
   brandingHint: "לוגו וצבעים לחוויית האורחים והצוות.",
+  brandingTagline: "כותרת מתחת לשם",
+  brandingTaglineHint: "מוצג בדף הבית לאורחים מתחת לשם המסעדה. השאירו ריק לברירת המחדל.",
+  brandingTaglinePlaceholder: "בית קפה",
   brandingLogo: "לוגו",
   brandingHero: "תמונת דף הבית לאורחים",
   brandingHeroHint:
@@ -1266,6 +1293,11 @@ const adminHe: AdminMessages = {
   brandingTiktokPlaceholder: "https://tiktok.com/@… או @handle",
   brandingGoogle: "Google Maps / עסק",
   brandingGooglePlaceholder: "https://maps.google.com/… או https://g.page/…",
+  brandingWifiSsid: "שם רשת ה‑Wi‑Fi",
+  brandingWifiSsidPlaceholder: "רשת אורחים",
+  brandingWifiPassword: "סיסמת Wi‑Fi",
+  brandingWifiPasswordPlaceholder: "מוצג כאייקון בתפריט האורחים",
+  brandingWifiHint: "כשיש סיסמה מופיע אייקון Wi‑Fi. לחיצה מבקשת מהטלפון להתחבר לרשת.",
   brandingSave: "שמירת מיתוג",
   brandingSaved: "המיתוג נשמר",
   brandingSaveError: "לא ניתן לשמור מיתוג",
@@ -1429,6 +1461,9 @@ const adminRu: AdminMessages = {
   navBranding: "Брендинг",
   brandingTitle: "Брендинг",
   brandingHint: "Логотип и цвета для гостевого и staff-интерфейса.",
+  brandingTagline: "Подпись под названием",
+  brandingTaglineHint: "Показывается на главной для гостей под названием. Оставьте пустым для значения по умолчанию.",
+  brandingTaglinePlaceholder: "Кафе",
   brandingLogo: "Логотип",
   brandingHero: "Фото главной для гостей",
   brandingHeroHint:
@@ -1457,6 +1492,11 @@ const adminRu: AdminMessages = {
   brandingTiktokPlaceholder: "https://tiktok.com/@… или @handle",
   brandingGoogle: "Google Maps / бизнес",
   brandingGooglePlaceholder: "https://maps.google.com/… или https://g.page/…",
+  brandingWifiSsid: "Имя сети Wi‑Fi",
+  brandingWifiSsidPlaceholder: "Гостевая сеть",
+  brandingWifiPassword: "Пароль Wi‑Fi",
+  brandingWifiPasswordPlaceholder: "Иконка в гостевом меню",
+  brandingWifiHint: "Если пароль задан, гости видят иконку Wi‑Fi. Нажатие просит телефон подключиться к этой сети.",
   brandingSave: "Сохранить брендинг",
   brandingSaved: "Брендинг сохранён",
   brandingSaveError: "Не удалось сохранить брендинг",

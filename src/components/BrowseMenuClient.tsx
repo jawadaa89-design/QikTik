@@ -73,7 +73,7 @@ export function BrowseMenuClient({
   const locale = useLocale() as Locale;
   const venueSlug = useVenueSlug();
   const heroSrc = useVenueHeroSrc();
-  const { billEstimateEnabled } = useVenueBrand();
+  const { billEstimateEnabled, tagline } = useVenueBrand();
   const estimateOn = billEstimateEnabled !== false;
   const {
     lines: estimateLines,
@@ -448,7 +448,7 @@ export function BrowseMenuClient({
                   {venueName}
                 </h1>
                 <p className="mt-0.5 text-sm font-medium text-ink-soft/70">
-                  {t("homeTagline")}
+                  {tagline?.trim() || t("homeTagline")}
                 </p>
                 <VenueContactIcons className="mt-2" />
               </div>

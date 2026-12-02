@@ -31,6 +31,7 @@ const brandingSchema = z.object({
   surfaceColor: hex.optional(),
   textColor: hex.optional(),
   billEstimateEnabled: z.boolean().optional(),
+  tagline: z.string().trim().max(80).optional(),
   phone: z
     .string()
     .trim()
@@ -43,6 +44,8 @@ const brandingSchema = z.object({
   facebookUrl: optionalContact,
   tiktokUrl: optionalContact,
   googleUrl: optionalContact,
+  wifiSsid: z.string().trim().max(64).nullable().optional(),
+  wifiPassword: z.string().trim().max(64).nullable().optional(),
   logoUrl: z
     .string()
     .trim()
@@ -113,12 +116,15 @@ export async function PATCH(req: NextRequest) {
     surfaceColor?: string;
     textColor?: string;
     billEstimateEnabled?: boolean;
+    tagline?: string;
     phone?: string | null;
     wazeUrl?: string | null;
     instagramUrl?: string | null;
     facebookUrl?: string | null;
     tiktokUrl?: string | null;
     googleUrl?: string | null;
+    wifiSsid?: string | null;
+    wifiPassword?: string | null;
     logoUrl?: string | null;
     heroImageUrl?: string | null;
   } = {};
@@ -179,8 +185,17 @@ export async function PATCH(req: NextRequest) {
   if (parsed.data.googleUrl !== undefined) {
     data.googleUrl = parsed.data.googleUrl;
   }
+  if (parsed.data.wifiSsid !== undefined) {
+    data.wifiSsid = parsed.data.wifiSsid?.trim() || null;
+  }
+  if (parsed.data.wifiPassword !== undefined) {
+    data.wifiPassword = parsed.data.wifiPassword?.trim() || null;
+  }
   if (parsed.data.billEstimateEnabled !== undefined) {
     data.billEstimateEnabled = parsed.data.billEstimateEnabled;
+  }
+  if (parsed.data.tagline !== undefined) {
+    data.tagline = parsed.data.tagline;
   }
 
   const updated = await prisma.venue.update({

@@ -284,12 +284,15 @@ export default function AdminPage() {
           surfaceColor: brand.surfaceColor,
           textColor: brand.textColor,
           billEstimateEnabled: brand.billEstimateEnabled !== false,
+          tagline: brand.tagline?.trim() || "",
           phone: brand.phone?.trim() || null,
           wazeUrl: brand.wazeUrl?.trim() || null,
           instagramUrl: brand.instagramUrl?.trim() || null,
           facebookUrl: brand.facebookUrl?.trim() || null,
           tiktokUrl: brand.tiktokUrl?.trim() || null,
           googleUrl: brand.googleUrl?.trim() || null,
+          wifiSsid: brand.wifiSsid?.trim() || null,
+          wifiPassword: brand.wifiPassword?.trim() || null,
         }),
       });
       if (!res.ok) {
@@ -2013,6 +2016,24 @@ export default function AdminPage() {
               </h2>
               <p className="mt-1 text-sm text-ink-soft/50">{t.brandingHint}</p>
 
+              <label className="guest-panel mt-5 block rounded-2xl p-5">
+                <span className="text-xs font-semibold text-ink-soft">
+                  {t.brandingTagline}
+                </span>
+                <p className="mt-0.5 text-xs text-ink-soft/50">
+                  {t.brandingTaglineHint}
+                </p>
+                <input
+                  value={brand.tagline ?? ""}
+                  maxLength={80}
+                  placeholder={t.brandingTaglinePlaceholder}
+                  onChange={(e) =>
+                    setBrand((prev) => ({ ...prev, tagline: e.target.value }))
+                  }
+                  className="mt-2 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-ink outline-none focus:border-brass/40"
+                />
+              </label>
+
               <div className="guest-panel mt-5 space-y-4 rounded-2xl p-5">
                 <label className="block">
                   <span className="text-xs font-semibold text-ink-soft">
@@ -2259,6 +2280,46 @@ export default function AdminPage() {
                       />
                     </label>
                   ))}
+
+                  <div className="border-t border-white/8 pt-3">
+                    <p className="text-xs text-ink-soft/50">{t.brandingWifiHint}</p>
+                    <label className="mt-3 block">
+                      <span className="text-xs text-ink-soft/70">
+                        {t.brandingWifiSsid}
+                      </span>
+                      <input
+                        value={brand.wifiSsid ?? ""}
+                        maxLength={64}
+                        autoComplete="off"
+                        placeholder={t.brandingWifiSsidPlaceholder}
+                        onChange={(e) =>
+                          setBrand((prev) => ({
+                            ...prev,
+                            wifiSsid: e.target.value || null,
+                          }))
+                        }
+                        className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-ink outline-none focus:border-brass/40"
+                      />
+                    </label>
+                    <label className="mt-3 block">
+                      <span className="text-xs text-ink-soft/70">
+                        {t.brandingWifiPassword}
+                      </span>
+                      <input
+                        value={brand.wifiPassword ?? ""}
+                        maxLength={64}
+                        autoComplete="off"
+                        placeholder={t.brandingWifiPasswordPlaceholder}
+                        onChange={(e) =>
+                          setBrand((prev) => ({
+                            ...prev,
+                            wifiPassword: e.target.value || null,
+                          }))
+                        }
+                        className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-ink outline-none focus:border-brass/40"
+                      />
+                    </label>
+                  </div>
                 </div>
 
                 <div
