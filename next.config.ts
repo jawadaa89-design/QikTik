@@ -20,6 +20,7 @@ function lanHosts(): string[] {
 }
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["sharp"],
   // Allow phone/LAN access in dev (hosts refresh when Next restarts)
   allowedDevOrigins: lanHosts(),
   images: {

@@ -193,27 +193,44 @@ export function venueStaffHomeScreenName(
   return `${name} ${label}`;
 }
 
+/**
+ * Opaque home-screen icon. Phones fill transparent corners of a circular logo
+ * with white; this URL serves the same logo on black.
+ */
+export function venueHomeIconSrc(venueSlug: string, logoSrc: string): string {
+  const slug = venueSlug.trim() || "myrestaurant";
+  const logo = logoSrc.trim() || "/logo.png";
+  return `/api/v1/home-icon?venue=${encodeURIComponent(slug)}&v=${encodeURIComponent(logo)}`;
+}
+
 /** Chrome tab / PWA icons for the active restaurant logo. */
-export function venueIconsMetadata(logoSrc: string): {
+export function venueIconsMetadata(
+  logoSrc: string,
+  venueSlug?: string
+): {
   icon: { url: string }[];
   apple: { url: string }[];
   shortcut: string;
 } {
   const url = logoSrc.trim() || "/logo.png";
+  const apple = venueSlug ? venueHomeIconSrc(venueSlug, url) : url;
   return {
     icon: [{ url }],
-    apple: [{ url }],
+    apple: [{ url: apple }],
     shortcut: url,
   };
 }
 
 /** Raw <link> tags for SSR HTML boards (pickup / alerts). */
-export function venueFaviconLinkTags(logoSrc: string): string {
+export function venueFaviconLinkTags(logoSrc: string, venueSlug?: string): string {
   const href = escapeAttr(logoSrc.trim() || "/logo.png");
+  const apple = escapeAttr(
+    venueSlug ? venueHomeIconSrc(venueSlug, logoSrc) : href
+  );
   return [
     `<link rel="icon" href="${href}" sizes="32x32" />`,
     `<link rel="icon" href="${href}" sizes="192x192" />`,
-    `<link rel="apple-touch-icon" href="${href}" />`,
+    `<link rel="apple-touch-icon" href="${apple}" />`,
     `<link rel="shortcut icon" href="${href}" />`,
   ].join("\n  ");
 }

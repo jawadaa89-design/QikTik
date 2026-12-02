@@ -8,6 +8,7 @@ import { PoweredByQikTik } from "@/components/PoweredByQikTik";
 import { resolveVenue } from "@/lib/venue";
 import {
   brandFromVenue,
+  venueHomeIconSrc,
   venueIconsMetadata,
   venueLogoSrc,
   venueStaffHomeScreenName,
@@ -32,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: homeName,
       statusBarStyle: "black-translucent",
     },
-    icons: venueIconsMetadata(venueLogoSrc(brand)),
+    icons: venueIconsMetadata(venueLogoSrc(brand), venueSlug),
     other: {
       "mobile-web-app-capable": "yes",
       "apple-mobile-web-app-capable": "yes",
@@ -65,7 +66,10 @@ export default async function PickupLayout({
         <meta name="apple-mobile-web-app-title" content={homeName} />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="application-name" content={homeName} />
-        <VenueFaviconLinks href={logoHref} />
+        <VenueFaviconLinks
+          href={logoHref}
+          appleHref={venueHomeIconSrc(venueSlug, logoHref)}
+        />
         <link rel="manifest" href={manifestHref} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

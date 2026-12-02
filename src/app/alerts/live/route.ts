@@ -254,7 +254,7 @@ function renderLogin(
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#101012" />
   <title>${esc(venueName)} · Alerts unlock</title>
-  ${venueFaviconLinkTags(logoSrc)}
+  ${venueFaviconLinkTags(logoSrc, venueSlug)}
   <style>
     html,body{background-color:#101012;color-scheme:dark}
     body{margin:0;min-height:100vh;min-height:100dvh;background:#101012;color:#eef2ef;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
@@ -342,7 +342,7 @@ function renderBoard(
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="${esc(b.backgroundColor)}" />
   <title>Alerts — ${esc(venueName)}</title>
-  ${venueFaviconLinkTags(logoSrc)}
+  ${venueFaviconLinkTags(logoSrc, venueSlug)}
   <style>
     :root{--bg:${esc(b.backgroundColor)};--panel:${esc(b.surfaceColor)};--line:rgba(255,255,255,.08);--ink:${esc(b.textColor)};--muted:rgba(200,196,187,.55);--orange:${esc(b.accentColor)};--red:#d47272;--brand-accent:${esc(b.accentColor)};--brand-bg:${esc(b.backgroundColor)};--brand-surface:${esc(b.surfaceColor)};--brand-text:${esc(b.textColor)}}
     *{box-sizing:border-box}

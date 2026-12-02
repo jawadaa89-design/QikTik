@@ -8,6 +8,7 @@ import {
 import { resolveVenueFromRequest } from "@/lib/venue";
 import {
   brandFromVenue,
+  venueHomeIconSrc,
   venueHomeScreenName,
   venueLogoSrc,
   venueStaffHomeScreenName,
@@ -33,6 +34,7 @@ export async function GET(req: NextRequest) {
   const brand = brandFromVenue(venue);
   const slug = venue?.slug || "myrestaurant";
   const logo = venueLogoSrc(brand);
+  const homeIcon = venueHomeIconSrc(slug, logo);
   const localeParam = req.nextUrl.searchParams.get("locale")?.trim();
   const lang: Locale = locales.includes(localeParam as Locale)
     ? (localeParam as Locale)
@@ -67,9 +69,9 @@ export async function GET(req: NextRequest) {
     lang,
     dir: isRtl(lang) ? "rtl" : "ltr",
     icons: [
-      { src: logo, sizes: "192x192", type: "image/png", purpose: "any" },
-      { src: logo, sizes: "512x512", type: "image/png", purpose: "any" },
-      { src: logo, sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: homeIcon, sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: homeIcon, sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: homeIcon, sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   };
 

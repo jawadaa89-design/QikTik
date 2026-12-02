@@ -279,7 +279,7 @@ function renderLogin(
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#101012" />
   <title>${esc(venueName)} · Pickup unlock</title>
-  ${venueFaviconLinkTags(logoSrc)}
+  ${venueFaviconLinkTags(logoSrc, venueSlug)}
   <style>
     html,body{background-color:#101012;color-scheme:dark}
     body{margin:0;min-height:100vh;min-height:100dvh;background:#101012;color:#eef2ef;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
@@ -407,7 +407,7 @@ function renderBoard(
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="${esc(bg)}" />
   <title>Pickup queue — ${esc(venue?.name || "QikTik")}</title>
-  ${venueFaviconLinkTags(logoSrc)}
+  ${venueFaviconLinkTags(logoSrc, venueSlug)}
   <style>
     :root{
       --bg:${esc(bg)};
