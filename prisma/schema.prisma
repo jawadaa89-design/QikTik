@@ -169,6 +169,10 @@ model Venue {
   geofenceRadius    Int  @default(150) @map("geofence_radius")
   /** Comma-separated public IPs of the venue network (calls from these IPs always pass) */
   wifiIps           String?  @map("wifi_ips")
+  googlePlaceId         String?   @map("google_place_id")
+  googleRating          Float?    @map("google_rating")
+  googleReviewCount     Int?      @map("google_review_count")
+  googleRatingUpdatedAt DateTime? @map("google_rating_updated_at")
   createdAt         DateTime @default(now()) @map("created_at")
   updatedAt         DateTime @updatedAt @map("updated_at")
 

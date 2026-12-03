@@ -11,6 +11,7 @@ import { MenuItemDetailSheet } from "@/components/MenuItemDetailSheet";
 import { QikTikLogo } from "@/components/QikTikLogo";
 import { VenueLogo } from "@/components/VenueLogo";
 import { VenueContactIcons } from "@/components/VenueContactIcons";
+import { GoogleRatingBadge } from "@/components/GoogleRatingBadge";
 import { useBillEstimate } from "@/hooks/useBillEstimate";
 import { formatPrice } from "@/lib/utils";
 import { useVenueSlug } from "@/components/VenueProvider";
@@ -450,6 +451,7 @@ export function BrowseMenuClient({
                 <p className="mt-0.5 text-sm font-medium text-ink-soft/70">
                   {tagline?.trim() || t("homeTagline")}
                 </p>
+                <GoogleRatingBadge className="mt-1.5" />
                 <VenueContactIcons className="mt-2" />
               </div>
 

@@ -17,6 +17,10 @@
     "homeTagline": "Cafe & Coffee House",
     "tapOrScan": "Tap NFC or scan QR on the stand"
   },
+  "googleRating": {
+    "reviews": "{count} Google reviews",
+    "aria": "Google rating {rating} out of 5"
+  },
   "wifi": {
     "label": "Wi‑Fi",
     "title": "Join Wi‑Fi",

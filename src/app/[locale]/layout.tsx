@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { after } from "next/server";
+import {
+  googlePlacesConfigured,
+  googleRatingIsStale,
+  refreshVenueGoogleRating,
+} from "@/lib/google-rating";
 import { VenueProvider } from "@/components/VenueProvider";
 import { VenueThemeProvider } from "@/components/VenueThemeProvider";
 import { locales, isRtl, type Locale } from "@/i18n/config";
@@ -73,6 +79,10 @@ export default async function LocaleLayout({ children, params }: Props) {
     headerSlug || (await venueSlugFromCookies()) || DEFAULT_VENUE_SLUG;
   const venue = await resolveVenue({ slug: venueSlug });
   const brand = brandFromVenue(venue);
+  // Keep the Google rating fresh (daily, after the response is sent).
+  if (venue && googlePlacesConfigured() && googleRatingIsStale(venue)) {
+    after(() => refreshVenueGoogleRating(venue).catch(() => null));
+  }
   const iconHref = venueLogoSrc(brand);
   const homeName = venueHomeScreenName(venue?.name);
   const manifestHref = `/api/v1/manifest?venue=${encodeURIComponent(venueSlug)}&locale=${encodeURIComponent(locale)}`;

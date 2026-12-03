@@ -17,6 +17,10 @@
     "homeTagline": "Кафе и кофейня",
     "tapOrScan": "Приложите NFC или отсканируйте QR на подставке"
   },
+  "googleRating": {
+    "reviews": "{count} отзывов в Google",
+    "aria": "Рейтинг Google {rating} из 5"
+  },
   "wifi": {
     "label": "Wi‑Fi",
     "title": "Подключение к Wi‑Fi",

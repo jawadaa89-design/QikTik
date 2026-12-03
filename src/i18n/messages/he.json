@@ -17,6 +17,10 @@
     "homeTagline": "בית קפה",
     "tapOrScan": "הצמד NFC או סרוק QR על המעמד"
   },
+  "googleRating": {
+    "reviews": "{count} ביקורות ב‑Google",
+    "aria": "דירוג Google {rating} מתוך 5"
+  },
   "wifi": {
     "label": "Wi‑Fi",
     "title": "התחברות ל‑Wi‑Fi",

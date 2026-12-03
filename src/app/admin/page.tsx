@@ -120,6 +120,7 @@ export default function AdminPage() {
   const [brandHeroPreview, setBrandHeroPreview] = useState<string | null>(null);
   const [brandBusy, setBrandBusy] = useState(false);
   const [brandMsg, setBrandMsg] = useState<string | null>(null);
+  const [googleBusy, setGoogleBusy] = useState(false);
   const [staffPw, setStaffPw] = useState("");
   const [staffPwBusy, setStaffPwBusy] = useState(false);
   const [staffPwMsg, setStaffPwMsg] = useState<string | null>(null);
@@ -298,6 +299,9 @@ export default function AdminPage() {
           longitude: brand.longitude ?? null,
           geofenceRadius: brand.geofenceRadius ?? 150,
           wifiIps: brand.wifiIps?.trim() || null,
+          googlePlaceId: brand.googlePlaceId?.trim() || null,
+          googleRating: brand.googleRating ?? null,
+          googleReviewCount: brand.googleReviewCount ?? null,
         }),
       });
       if (!res.ok) {
@@ -312,6 +316,35 @@ export default function AdminPage() {
       setBrandMsg(t.brandingSaveError);
     } finally {
       setBrandBusy(false);
+    }
+  }
+
+  async function fetchGoogleRating() {
+    setGoogleBusy(true);
+    setBrandMsg(null);
+    try {
+      const res = await fetch("/api/v1/admin/venue/google-rating", {
+        method: "POST",
+      });
+      if (!res.ok) {
+        setBrandMsg(t.brandingGoogleFetchError);
+        return;
+      }
+      const data = await res.json();
+      if (data.branding) {
+        setBrand((prev) => ({
+          ...prev,
+          googlePlaceId: data.branding.googlePlaceId ?? prev.googlePlaceId,
+          googleRating: data.branding.googleRating ?? null,
+          googleReviewCount: data.branding.googleReviewCount ?? null,
+        }));
+      }
+      setBrandMsg(t.brandingGoogleFetched);
+      window.setTimeout(() => setBrandMsg(null), 2000);
+    } catch {
+      setBrandMsg(t.brandingGoogleFetchError);
+    } finally {
+      setGoogleBusy(false);
     }
   }
 
@@ -2285,6 +2318,93 @@ export default function AdminPage() {
                       />
                     </label>
                   ))}
+
+                  <div className="border-t border-white/8 pt-3">
+                    <p className="text-sm font-semibold text-ink">
+                      {t.brandingGoogleRating}
+                    </p>
+                    <p className="mt-0.5 text-xs text-ink-soft/50">
+                      {t.brandingGoogleHint}
+                    </p>
+                    <label className="mt-3 block">
+                      <span className="text-xs text-ink-soft/70">
+                        {t.brandingGooglePlaceId}
+                      </span>
+                      <input
+                        value={brand.googlePlaceId ?? ""}
+                        maxLength={200}
+                        autoComplete="off"
+                        dir="ltr"
+                        placeholder={t.brandingGooglePlaceIdPlaceholder}
+                        onChange={(e) =>
+                          setBrand((prev) => ({
+                            ...prev,
+                            googlePlaceId: e.target.value || null,
+                          }))
+                        }
+                        className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-ink outline-none focus:border-brass/40"
+                      />
+                    </label>
+                    <div className="mt-3 grid grid-cols-2 gap-3">
+                      <label className="block">
+                        <span className="text-xs text-ink-soft/70">
+                          {t.brandingGoogleRatingValue}
+                        </span>
+                        <input
+                          type="number"
+                          step="0.1"
+                          min={0}
+                          max={5}
+                          inputMode="decimal"
+                          value={brand.googleRating ?? ""}
+                          placeholder="4.6"
+                          onChange={(e) =>
+                            setBrand((prev) => ({
+                              ...prev,
+                              googleRating:
+                                e.target.value === ""
+                                  ? null
+                                  : Number(e.target.value),
+                            }))
+                          }
+                          className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-ink outline-none focus:border-brass/40"
+                        />
+                      </label>
+                      <label className="block">
+                        <span className="text-xs text-ink-soft/70">
+                          {t.brandingGoogleReviewCount}
+                        </span>
+                        <input
+                          type="number"
+                          step="1"
+                          min={0}
+                          inputMode="numeric"
+                          value={brand.googleReviewCount ?? ""}
+                          placeholder="250"
+                          onChange={(e) =>
+                            setBrand((prev) => ({
+                              ...prev,
+                              googleReviewCount:
+                                e.target.value === ""
+                                  ? null
+                                  : Math.round(Number(e.target.value)),
+                            }))
+                          }
+                          className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-ink outline-none focus:border-brass/40"
+                        />
+                      </label>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={googleBusy}
+                      onClick={() => void fetchGoogleRating()}
+                      className="mt-3 rounded-xl border border-brass/40 px-4 py-2 text-sm font-semibold text-brass transition hover:bg-brass/10 disabled:opacity-50"
+                    >
+                      {googleBusy
+                        ? t.brandingGoogleFetching
+                        : t.brandingGoogleFetch}
+                    </button>
+                  </div>
 
                   <div className="border-t border-white/8 pt-3">
                     <p className="text-xs text-ink-soft/50">{t.brandingWifiHint}</p>

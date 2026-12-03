@@ -27,6 +27,10 @@ export type VenueBrand = {
   longitude: number | null;
   geofenceRadius: number;
   wifiIps: string | null;
+  /** Google reviews — shown on the guest home when a rating exists. */
+  googlePlaceId: string | null;
+  googleRating: number | null;
+  googleReviewCount: number | null;
 };
 
 export const DEFAULT_VENUE_BRAND: VenueBrand = {
@@ -51,6 +55,9 @@ export const DEFAULT_VENUE_BRAND: VenueBrand = {
   longitude: null,
   geofenceRadius: 150,
   wifiIps: null,
+  googlePlaceId: null,
+  googleRating: null,
+  googleReviewCount: null,
 };
 
 /** tel: href from a display phone string */
@@ -96,6 +103,15 @@ export function socialProfileHref(
   return `${base.replace(/\/$/, "")}/${handlePrefix}${handle}`;
 }
 
+/** Where the Google rating chip links: venue Google link, else its Maps place. */
+export function googleReviewsHref(brand: VenueBrand): string | null {
+  const direct = externalHref(brand.googleUrl);
+  if (direct) return direct;
+  const id = brand.googlePlaceId?.trim();
+  if (!id) return null;
+  return `https://www.google.com/maps/place/?q=place_id:${encodeURIComponent(id)}`;
+}
+
 const HEX = /^#([0-9a-fA-F]{6})$/;
 
 export function isHexColor(value: string): boolean {
@@ -139,6 +155,9 @@ export function brandFromVenue(
     longitude?: number | null;
     geofenceRadius?: number | null;
     wifiIps?: string | null;
+    googlePlaceId?: string | null;
+    googleRating?: number | null;
+    googleReviewCount?: number | null;
   } | null
     | undefined
 ): VenueBrand {
@@ -174,6 +193,15 @@ export function brandFromVenue(
     longitude: venue.longitude ?? null,
     geofenceRadius: venue.geofenceRadius ?? 150,
     wifiIps: trimOrNull(venue.wifiIps),
+    googlePlaceId: trimOrNull(venue.googlePlaceId),
+    googleRating:
+      typeof venue.googleRating === "number" && venue.googleRating > 0
+        ? Math.min(5, venue.googleRating)
+        : null,
+    googleReviewCount:
+      typeof venue.googleReviewCount === "number" && venue.googleReviewCount >= 0
+        ? venue.googleReviewCount
+        : null,
   };
 }
 

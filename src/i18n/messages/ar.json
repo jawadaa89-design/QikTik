@@ -17,6 +17,10 @@
     "homeTagline": "مقهى وبيت قهوة",
     "tapOrScan": "المس NFC أو امسح QR على الحامل"
   },
+  "googleRating": {
+    "reviews": "{count} تقييم على Google",
+    "aria": "تقييم Google {rating} من 5"
+  },
   "wifi": {
     "label": "واي فاي",
     "title": "الاتصال بالواي فاي",

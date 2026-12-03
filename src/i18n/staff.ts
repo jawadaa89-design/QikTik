@@ -733,6 +733,16 @@ export type AdminMessages = {
   brandingWifiIps: string;
   brandingWifiIpsPlaceholder: string;
   brandingWifiIpsHint: string;
+  brandingGoogleRating: string;
+  brandingGooglePlaceId: string;
+  brandingGooglePlaceIdPlaceholder: string;
+  brandingGoogleRatingValue: string;
+  brandingGoogleReviewCount: string;
+  brandingGoogleFetch: string;
+  brandingGoogleFetching: string;
+  brandingGoogleFetched: string;
+  brandingGoogleFetchError: string;
+  brandingGoogleHint: string;
   brandingSave: string;
   brandingSaved: string;
   brandingSaveError: string;
@@ -916,6 +926,16 @@ const adminEn: AdminMessages = {
   brandingWifiIps: "Wi‑Fi IP allowlist",
   brandingWifiIpsPlaceholder: "203.0.113.8",
   brandingWifiIpsHint: "Public IP of the venue router (comma-separated). Leave empty to rely on GPS only.",
+  brandingGoogleRating: "Google rating",
+  brandingGooglePlaceId: "Google Place ID",
+  brandingGooglePlaceIdPlaceholder: "Auto-filled when you tap Fetch",
+  brandingGoogleRatingValue: "Rating (0–5)",
+  brandingGoogleReviewCount: "Review count",
+  brandingGoogleFetch: "Fetch from Google",
+  brandingGoogleFetching: "Fetching…",
+  brandingGoogleFetched: "Rating updated",
+  brandingGoogleFetchError: "Could not fetch the rating. Check the Place ID, or enter it manually.",
+  brandingGoogleHint: "Shown on the guest home. Fetch pulls it from Google (refreshes daily); you can also type it in.",
   brandingSave: "Save branding",
   brandingSaved: "Branding saved",
   brandingSaveError: "Could not save branding",
@@ -1123,6 +1143,16 @@ const adminAr: AdminMessages = {
   brandingWifiIps: "قائمة IP للواي فاي",
   brandingWifiIpsPlaceholder: "203.0.113.8",
   brandingWifiIpsHint: "عنوان IP العام لراوتر المطعم (مفصولة بفواصل). اتركها فارغة للاعتماد على GPS فقط.",
+  brandingGoogleRating: "تقييم Google",
+  brandingGooglePlaceId: "معرّف المكان في Google",
+  brandingGooglePlaceIdPlaceholder: "يُملأ تلقائيًا عند الجلب",
+  brandingGoogleRatingValue: "التقييم (0–5)",
+  brandingGoogleReviewCount: "عدد التقييمات",
+  brandingGoogleFetch: "جلب من Google",
+  brandingGoogleFetching: "جارٍ الجلب…",
+  brandingGoogleFetched: "تم تحديث التقييم",
+  brandingGoogleFetchError: "تعذّر جلب التقييم. تحقق من معرّف المكان أو أدخله يدويًا.",
+  brandingGoogleHint: "يظهر في الصفحة الرئيسية للضيوف. الجلب يسحبه من Google (يتجدد يوميًا) ويمكنك إدخاله يدويًا.",
   brandingSave: "حفظ الهوية",
   brandingSaved: "تم حفظ الهوية",
   brandingSaveError: "تعذر حفظ الهوية",
@@ -1330,6 +1360,16 @@ const adminHe: AdminMessages = {
   brandingWifiIps: "רשימת IP ל‑Wi‑Fi",
   brandingWifiIpsPlaceholder: "203.0.113.8",
   brandingWifiIpsHint: "ה‑IP הציבורי של הראוטר (מופרד בפסיקים). השאירו ריק ל‑GPS בלבד.",
+  brandingGoogleRating: "דירוג Google",
+  brandingGooglePlaceId: "מזהה מקום ב‑Google",
+  brandingGooglePlaceIdPlaceholder: "יתמלא אוטומטית בלחיצה על משיכה",
+  brandingGoogleRatingValue: "דירוג (0–5)",
+  brandingGoogleReviewCount: "מספר ביקורות",
+  brandingGoogleFetch: "משיכה מ‑Google",
+  brandingGoogleFetching: "מושך…",
+  brandingGoogleFetched: "הדירוג עודכן",
+  brandingGoogleFetchError: "לא ניתן למשוך את הדירוג. בדקו את מזהה המקום או הזינו ידנית.",
+  brandingGoogleHint: "מוצג בדף הבית של האורחים. משיכה מביאה מ‑Google (מתעדכן מדי יום), אפשר גם להזין ידנית.",
   brandingSave: "שמירת מיתוג",
   brandingSaved: "המיתוג נשמר",
   brandingSaveError: "לא ניתן לשמור מיתוג",
@@ -1537,6 +1577,16 @@ const adminRu: AdminMessages = {
   brandingWifiIps: "Список IP для Wi‑Fi",
   brandingWifiIpsPlaceholder: "203.0.113.8",
   brandingWifiIpsHint: "Публичный IP роутера заведения (через запятую). Оставьте пустым, чтобы работал только GPS.",
+  brandingGoogleRating: "Рейтинг Google",
+  brandingGooglePlaceId: "Place ID в Google",
+  brandingGooglePlaceIdPlaceholder: "Заполнится автоматически при загрузке",
+  brandingGoogleRatingValue: "Рейтинг (0–5)",
+  brandingGoogleReviewCount: "Число отзывов",
+  brandingGoogleFetch: "Загрузить из Google",
+  brandingGoogleFetching: "Загрузка…",
+  brandingGoogleFetched: "Рейтинг обновлён",
+  brandingGoogleFetchError: "Не удалось загрузить рейтинг. Проверьте Place ID или введите вручную.",
+  brandingGoogleHint: "Показывается на главной для гостей. Загрузка берёт данные из Google (обновляется ежедневно); можно ввести вручную.",
   brandingSave: "Сохранить брендинг",
   brandingSaved: "Брендинг сохранён",
   brandingSaveError: "Не удалось сохранить брендинг",

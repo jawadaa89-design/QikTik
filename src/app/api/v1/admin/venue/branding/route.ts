@@ -51,6 +51,9 @@ const brandingSchema = z.object({
   longitude: z.number().min(-180).max(180).nullable().optional(),
   geofenceRadius: z.number().int().min(25).max(5000).nullable().optional(),
   wifiIps: z.string().trim().max(500).nullable().optional(),
+  googlePlaceId: z.string().trim().max(200).nullable().optional(),
+  googleRating: z.number().min(0).max(5).nullable().optional(),
+  googleReviewCount: z.number().int().min(0).max(10_000_000).nullable().optional(),
   logoUrl: z
     .string()
     .trim()
@@ -135,6 +138,10 @@ export async function PATCH(req: NextRequest) {
     longitude?: number | null;
     geofenceRadius?: number;
     wifiIps?: string | null;
+    googlePlaceId?: string | null;
+    googleRating?: number | null;
+    googleReviewCount?: number | null;
+    googleRatingUpdatedAt?: Date;
     logoUrl?: string | null;
     heroImageUrl?: string | null;
   } = {};
@@ -215,6 +222,26 @@ export async function PATCH(req: NextRequest) {
   }
   if (parsed.data.wifiIps !== undefined) {
     data.wifiIps = parsed.data.wifiIps?.trim() || null;
+  }
+  if (parsed.data.googlePlaceId !== undefined) {
+    data.googlePlaceId = parsed.data.googlePlaceId?.trim() || null;
+  }
+  {
+    const nextRating =
+      parsed.data.googleRating === undefined
+        ? undefined
+        : parsed.data.googleRating && parsed.data.googleRating > 0
+          ? parsed.data.googleRating
+          : null;
+    const nextCount = parsed.data.googleReviewCount;
+    const ratingChanged =
+      nextRating !== undefined && nextRating !== (venue.googleRating ?? null);
+    const countChanged =
+      nextCount !== undefined && nextCount !== (venue.googleReviewCount ?? null);
+    if (ratingChanged) data.googleRating = nextRating;
+    if (countChanged) data.googleReviewCount = nextCount;
+    // Manual edit counts as a fresh value; unchanged saves keep the refresh clock.
+    if (ratingChanged || countChanged) data.googleRatingUpdatedAt = new Date();
   }
   if (parsed.data.billEstimateEnabled !== undefined) {
     data.billEstimateEnabled = parsed.data.billEstimateEnabled;
