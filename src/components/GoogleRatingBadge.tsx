@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useVenueBrand } from "@/components/VenueThemeProvider";
 import { googleReviewsHref } from "@/lib/venue-brand";
 
@@ -26,7 +26,6 @@ function StarIcon() {
 export function GoogleRatingBadge({ className = "" }: { className?: string }) {
   const brand = useVenueBrand();
   const t = useTranslations("googleRating");
-  const locale = useLocale();
 
   // Rule: the rating shows only when a Google link is set in branding.
   const googleUrl = brand.googleUrl?.trim() || "";
@@ -37,9 +36,7 @@ export function GoogleRatingBadge({ className = "" }: { className?: string }) {
   const ratingText = rating.toFixed(1);
   const count = brand.googleReviewCount;
   const countText =
-    count != null && count > 0
-      ? t("reviews", { count: count.toLocaleString(locale) })
-      : null;
+    count != null && count > 0 ? t("reviews", { count }) : null;
   const href = googleReviewsHref(brand);
 
   const content = (

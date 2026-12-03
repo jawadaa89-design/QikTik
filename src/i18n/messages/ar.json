@@ -18,7 +18,7 @@
     "tapOrScan": "المس NFC أو امسح QR على الحامل"
   },
   "googleRating": {
-    "reviews": "{count} تقييم على Google",
+    "reviews": "{count, plural, one {تقييم واحد على Google} two {تقييمان على Google} few {# تقييمات على Google} many {# تقييمًا على Google} other {# تقييمًا على Google}}",
     "aria": "تقييم Google {rating} من 5"
   },
   "wifi": {
