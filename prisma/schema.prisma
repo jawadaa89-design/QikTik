@@ -161,6 +161,14 @@ model Venue {
   wifiSsid          String?  @map("wifi_ssid")
   /** Guest Wi‑Fi password — icon is shown when this is set */
   wifiPassword      String?  @map("wifi_password")
+  /** Presence protection — when on, waiter calls require GPS inside the radius or a Wi‑Fi allowlist IP */
+  geofenceEnabled   Boolean  @default(false) @map("geofence_enabled")
+  latitude          Float?
+  longitude         Float?
+  /** Allowed radius in meters around the venue coordinates */
+  geofenceRadius    Int  @default(150) @map("geofence_radius")
+  /** Comma-separated public IPs of the venue network (calls from these IPs always pass) */
+  wifiIps           String?  @map("wifi_ips")
   createdAt         DateTime @default(now()) @map("created_at")
   updatedAt         DateTime @updatedAt @map("updated_at")
 

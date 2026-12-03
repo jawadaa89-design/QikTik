@@ -21,6 +21,12 @@ export type VenueBrand = {
   googleUrl: string | null;
   wifiSsid: string | null;
   wifiPassword: string | null;
+  /** Presence protection for waiter calls (GPS radius + Wi‑Fi IP allowlist). */
+  geofenceEnabled: boolean;
+  latitude: number | null;
+  longitude: number | null;
+  geofenceRadius: number;
+  wifiIps: string | null;
 };
 
 export const DEFAULT_VENUE_BRAND: VenueBrand = {
@@ -40,6 +46,11 @@ export const DEFAULT_VENUE_BRAND: VenueBrand = {
   googleUrl: null,
   wifiSsid: null,
   wifiPassword: null,
+  geofenceEnabled: false,
+  latitude: null,
+  longitude: null,
+  geofenceRadius: 150,
+  wifiIps: null,
 };
 
 /** tel: href from a display phone string */
@@ -123,6 +134,11 @@ export function brandFromVenue(
     tagline?: string | null;
     wifiSsid?: string | null;
     wifiPassword?: string | null;
+    geofenceEnabled?: boolean;
+    latitude?: number | null;
+    longitude?: number | null;
+    geofenceRadius?: number | null;
+    wifiIps?: string | null;
   } | null
     | undefined
 ): VenueBrand {
@@ -153,6 +169,11 @@ export function brandFromVenue(
     googleUrl: trimOrNull(venue.googleUrl),
     wifiSsid: trimOrNull(venue.wifiSsid),
     wifiPassword: trimOrNull(venue.wifiPassword),
+    geofenceEnabled: venue.geofenceEnabled === true,
+    latitude: venue.latitude ?? null,
+    longitude: venue.longitude ?? null,
+    geofenceRadius: venue.geofenceRadius ?? 150,
+    wifiIps: trimOrNull(venue.wifiIps),
   };
 }
 

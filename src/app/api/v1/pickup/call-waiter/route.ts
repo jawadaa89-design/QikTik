@@ -6,6 +6,7 @@ import { publish, RealtimeEvents } from "@/lib/realtime";
 import { apiError, pickupCallWaiterByRefSchema } from "@/lib/validation";
 import { hasFeature } from "@/lib/features";
 import { requireVenue } from "@/lib/venue";
+import { isPresentAtVenue } from "@/lib/geofence";
 
 export const dynamic = "force-dynamic";
 
@@ -84,6 +85,15 @@ export async function POST(req: NextRequest) {
     return apiError(
       "FEATURE_DISABLED",
       "Waiter alerts are not enabled for this venue",
+      403
+    );
+  }
+
+  // Presence protection: only guests at (or near) the venue can call staff.
+  if (!isPresentAtVenue(req, venue, parsed.data.lat, parsed.data.lng)) {
+    return apiError(
+      "OUTSIDE_ZONE",
+      "Call-waiter works only inside the restaurant. Please ask staff or call us.",
       403
     );
   }

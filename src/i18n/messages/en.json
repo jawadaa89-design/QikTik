@@ -245,6 +245,7 @@
     "callWaiterSeen": "Staff saw your call — help is on the way",
     "callWaiterCooldown": "Wait a moment before calling again",
     "callWaiterError": "Could not call waiter — try again",
+    "callWaiterOutside": "Call-waiter works only inside the restaurant. Please ask staff near you, or call:",
     "callWaiterFormHint": "Enter your name so staff can find you. Add an optional comment if helpful.",
     "callWaiterSubmit": "Call waiter now",
     "callWaiterCancel": "Cancel",

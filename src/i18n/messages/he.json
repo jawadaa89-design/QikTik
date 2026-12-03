@@ -245,6 +245,7 @@
     "callWaiterSeen": "הצוות ראה את הקריאה — העזרה בדרך",
     "callWaiterCooldown": "המתינו רגע לפני קריאה נוספת",
     "callWaiterError": "לא ניתן לקרוא למלצר — נסו שוב",
+    "callWaiterOutside": "הקריאה למלצר עובדת רק בתוך המסעדה. שאלו את הצוות לידכם, או התקשרו:",
     "callWaiterFormHint": "הזינו שם כדי שהצוות יוכל למצוא אתכם. אפשר להוסיף הערה אופציונלית.",
     "callWaiterSubmit": "קראו למלצר עכשיו",
     "callWaiterCancel": "ביטול",

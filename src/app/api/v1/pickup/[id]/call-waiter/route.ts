@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { publish, RealtimeEvents } from "@/lib/realtime";
 import { apiError, pickupCallWaiterOnTicketSchema } from "@/lib/validation";
 import { requireFeature } from "@/lib/features";
+import { isPresentAtVenue } from "@/lib/geofence";
 
 export const dynamic = "force-dynamic";
 
@@ -51,11 +52,18 @@ export async function POST(
   const blockedAlerts = await requireFeature("alerts", ticket.venueId);
   if (blockedAlerts) return blockedAlerts;
 
+  const venue = await prisma.venue.findUnique({
+    where: { id: ticket.venueId },
+  });
+  if (!venue) return apiError("NOT_FOUND", "Venue not found", 404);
+
   if (ticket.status === "COMPLETED" || ticket.status === "CANCELLED") {
     return apiError("INVALID_STATUS", "Cannot call waiter for a closed pickup ticket", 400);
   }
 
   let comment: string | null = null;
+  let lat: number | undefined;
+  let lng: number | undefined;
   const contentType = req.headers.get("content-type") ?? "";
   if (contentType.includes("application/json")) {
     let body: unknown;
@@ -69,6 +77,17 @@ export async function POST(
       return apiError("VALIDATION_ERROR", parsed.error.message, 400);
     }
     comment = parsed.data.comment?.trim() || null;
+    lat = parsed.data.lat;
+    lng = parsed.data.lng;
+  }
+
+  // Presence protection: only guests at (or near) the venue can call staff.
+  if (!isPresentAtVenue(req, venue, lat, lng)) {
+    return apiError(
+      "OUTSIDE_ZONE",
+      "Call-waiter works only inside the restaurant. Please ask staff or call us.",
+      403
+    );
   }
 
   const now = Date.now();

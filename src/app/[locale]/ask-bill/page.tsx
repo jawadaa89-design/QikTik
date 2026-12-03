@@ -8,12 +8,20 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { QikTikLogo } from "@/components/QikTikLogo";
 import { VenueLogo } from "@/components/VenueLogo";
 import { useVenueName, useVenueSlug } from "@/components/VenueProvider";
+import { useVenueBrand } from "@/components/VenueThemeProvider";
+import { getGuestPosition } from "@/hooks/usePresence";
+import {
+  WifiJoinSheet,
+  WifiIcon,
+  joinWifiNetwork,
+} from "@/components/WifiJoinSheet";
 import { venueMainPath } from "@/lib/venue-paths";
 
 type CallState = "idle" | "sending" | "sent" | "cooldown";
 
 export default function AskBillPage() {
   const t = useTranslations("pickup");
+  const tWifi = useTranslations("wifi");
   const locale = useLocale();
   const router = useRouter();
   const venueSlug = useVenueSlug();
@@ -24,6 +32,12 @@ export default function AskBillPage() {
   const [state, setState] = useState<CallState>("idle");
   const [error, setError] = useState<string | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [outside, setOutside] = useState(false);
+  const [wifiSheet, setWifiSheet] = useState(false);
+  const brand = useVenueBrand();
+  const venuePhone = brand.phone?.trim() || "";
+  const wifiSsid = brand.wifiSsid?.trim() || "";
+  const wifiPassword = brand.wifiPassword?.trim() || "";
 
   useEffect(() => {
     if (state !== "sent") return;
@@ -59,8 +73,10 @@ export default function AskBillPage() {
 
     setConfirmOpen(false);
     setError(null);
+    setOutside(false);
     setState("sending");
     try {
+      const pos = await getGuestPosition();
       const res = await fetch("/api/v1/pickup/call-waiter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -70,6 +86,8 @@ export default function AskBillPage() {
           venueSlug,
           locale,
           reason: "BILL",
+          lat: pos?.lat,
+          lng: pos?.lng,
         }),
       });
       const data = await res.json().catch(() => null);
@@ -86,6 +104,9 @@ export default function AskBillPage() {
         const code = data?.error?.code;
         if (code === "NAME_REQUIRED") {
           setError(t("callWaiterNameRequired"));
+        } else if (code === "OUTSIDE_ZONE") {
+          setOutside(true);
+          setError(t("callWaiterOutside"));
         } else {
           setError(data?.error?.message ?? t("askBillError"));
         }
@@ -173,9 +194,35 @@ export default function AskBillPage() {
               </label>
 
               {error && (
-                <p className="rounded-xl border border-alert/30 bg-alert/10 px-3 py-2 text-sm text-alert">
-                  {error}
-                </p>
+                <div className="rounded-xl border border-alert/30 bg-alert/10 px-3 py-2 text-sm text-alert">
+                  <p>
+                    {error}
+                    {outside && venuePhone ? (
+                      <>
+                        {" "}
+                        <a
+                          href={`tel:${venuePhone.replace(/\s+/g, "")}`}
+                          className="font-semibold underline"
+                        >
+                          {venuePhone}
+                        </a>
+                      </>
+                    ) : null}
+                  </p>
+                  {outside && wifiSsid && wifiPassword ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setWifiSheet(true);
+                        joinWifiNetwork(wifiSsid, wifiPassword);
+                      }}
+                      className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-[#c4a35a] px-3 py-2 text-sm font-semibold text-[#0c100e]"
+                    >
+                      <WifiIcon />
+                      {tWifi("connect")}
+                    </button>
+                  ) : null}
+                </div>
               )}
 
               <button
@@ -232,6 +279,13 @@ export default function AskBillPage() {
           </div>
         </div>
       ) : null}
+
+      <WifiJoinSheet
+        ssid={wifiSsid}
+        password={wifiPassword}
+        open={wifiSheet}
+        onClose={() => setWifiSheet(false)}
+      />
     </main>
   );
 }

@@ -10,6 +10,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { QikTikLogo } from "@/components/QikTikLogo";
 import { VenueLogo } from "@/components/VenueLogo";
 import { useLiveEvents } from "@/hooks/useLiveEvents";
+import { getGuestPosition } from "@/hooks/usePresence";
 import {
   playGuestPickupBeep,
   primeGuestPickupAudio,
@@ -311,11 +312,14 @@ export default function PickupWaitingPage() {
     setCallWaiterError(null);
     setCallWaiterState("sending");
     try {
+      const pos = await getGuestPosition();
       const res = await fetch(`/api/v1/pickup/${ticketId}/call-waiter`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           comment: callComment.trim() || undefined,
+          lat: pos?.lat,
+          lng: pos?.lng,
         }),
       });
       const data = await res.json().catch(() => null);
@@ -327,7 +331,11 @@ export default function PickupWaitingPage() {
       }
       if (!res.ok) {
         setCallWaiterState("idle");
-        setCallWaiterError(data?.error?.message ?? t("callWaiterError"));
+        setCallWaiterError(
+          data?.error?.code === "OUTSIDE_ZONE"
+            ? t("callWaiterOutside")
+            : (data?.error?.message ?? t("callWaiterError"))
+        );
         return;
       }
       setCallFormOpen(false);

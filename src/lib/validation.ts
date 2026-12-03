@@ -82,11 +82,17 @@ export const pickupCallWaiterByRefSchema = z.object({
   locale: z.enum(["en", "ar", "he", "ru"]).optional(),
   /** ASSISTANCE = call waiter; BILL = ask for the bill (staff queue + overlay). */
   reason: z.enum(["ASSISTANCE", "BILL"]).optional().default("ASSISTANCE"),
+  /** Guest GPS — venue presence protection (geofence). */
+  lat: z.number().min(-90).max(90).optional(),
+  lng: z.number().min(-180).max(180).optional(),
 });
 
 /** Optional comment when calling waiter from an existing ORDER pickup ticket. */
 export const pickupCallWaiterOnTicketSchema = z.object({
   comment: z.string().trim().max(280).optional(),
+  /** Guest GPS — venue presence protection (geofence). */
+  lat: z.number().min(-90).max(90).optional(),
+  lng: z.number().min(-180).max(180).optional(),
 });
 
 export const pickupStatusUpdateSchema = z.object({

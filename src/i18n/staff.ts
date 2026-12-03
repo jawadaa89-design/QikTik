@@ -725,6 +725,14 @@ export type AdminMessages = {
   brandingWifiPassword: string;
   brandingWifiPasswordPlaceholder: string;
   brandingWifiHint: string;
+  brandingGeofence: string;
+  brandingGeofenceHint: string;
+  brandingLatitude: string;
+  brandingLongitude: string;
+  brandingRadius: string;
+  brandingWifiIps: string;
+  brandingWifiIpsPlaceholder: string;
+  brandingWifiIpsHint: string;
   brandingSave: string;
   brandingSaved: string;
   brandingSaveError: string;
@@ -900,6 +908,14 @@ const adminEn: AdminMessages = {
   brandingWifiPassword: "Wi‑Fi password",
   brandingWifiPasswordPlaceholder: "Shown as an icon on the guest menu",
   brandingWifiHint: "When a password is set, guests get a Wi‑Fi icon. Tapping it asks the phone to join this network.",
+  brandingGeofence: "Presence protection for waiter calls",
+  brandingGeofenceHint: "Only guests inside the radius, or on the venue Wi‑Fi, can call a waiter.",
+  brandingLatitude: "Latitude",
+  brandingLongitude: "Longitude",
+  brandingRadius: "Radius (meters)",
+  brandingWifiIps: "Wi‑Fi IP allowlist",
+  brandingWifiIpsPlaceholder: "203.0.113.8",
+  brandingWifiIpsHint: "Public IP of the venue router (comma-separated). Leave empty to rely on GPS only.",
   brandingSave: "Save branding",
   brandingSaved: "Branding saved",
   brandingSaveError: "Could not save branding",
@@ -1099,6 +1115,14 @@ const adminAr: AdminMessages = {
   brandingWifiPassword: "كلمة مرور الواي فاي",
   brandingWifiPasswordPlaceholder: "تظهر أيقونة في قائمة الضيوف",
   brandingWifiHint: "عند إدخال كلمة المرور تظهر أيقونة واي فاي. الضغط عليها يطلب من الهاتف الاتصال بهذه الشبكة.",
+  brandingGeofence: "حماية الحضور للنداءات النادل",
+  brandingGeofenceHint: "فقط الضيوف داخل النطاق، أو على واي فاي المطعم، يمكنهم استدعاء النادل.",
+  brandingLatitude: "خط العرض",
+  brandingLongitude: "خط الطول",
+  brandingRadius: "النطاق (متر)",
+  brandingWifiIps: "قائمة IP للواي فاي",
+  brandingWifiIpsPlaceholder: "203.0.113.8",
+  brandingWifiIpsHint: "عنوان IP العام لراوتر المطعم (مفصولة بفواصل). اتركها فارغة للاعتماد على GPS فقط.",
   brandingSave: "حفظ الهوية",
   brandingSaved: "تم حفظ الهوية",
   brandingSaveError: "تعذر حفظ الهوية",
@@ -1298,6 +1322,14 @@ const adminHe: AdminMessages = {
   brandingWifiPassword: "סיסמת Wi‑Fi",
   brandingWifiPasswordPlaceholder: "מוצג כאייקון בתפריט האורחים",
   brandingWifiHint: "כשיש סיסמה מופיע אייקון Wi‑Fi. לחיצה מבקשת מהטלפון להתחבר לרשת.",
+  brandingGeofence: "הגנת נוכחות לקריאת מלצר",
+  brandingGeofenceHint: "רק אורחים בתוך הרדיוס, או על ה‑Wi‑Fi של המקום, יכולים לקרוא למלצר.",
+  brandingLatitude: "קו רוחב",
+  brandingLongitude: "קו אורך",
+  brandingRadius: "רדיוס (מטרים)",
+  brandingWifiIps: "רשימת IP ל‑Wi‑Fi",
+  brandingWifiIpsPlaceholder: "203.0.113.8",
+  brandingWifiIpsHint: "ה‑IP הציבורי של הראוטר (מופרד בפסיקים). השאירו ריק ל‑GPS בלבד.",
   brandingSave: "שמירת מיתוג",
   brandingSaved: "המיתוג נשמר",
   brandingSaveError: "לא ניתן לשמור מיתוג",
@@ -1497,6 +1529,14 @@ const adminRu: AdminMessages = {
   brandingWifiPassword: "Пароль Wi‑Fi",
   brandingWifiPasswordPlaceholder: "Иконка в гостевом меню",
   brandingWifiHint: "Если пароль задан, гости видят иконку Wi‑Fi. Нажатие просит телефон подключиться к этой сети.",
+  brandingGeofence: "Защита вызова официанта",
+  brandingGeofenceHint: "Вызвать официанта могут только гости внутри радиуса или в Wi‑Fi заведения.",
+  brandingLatitude: "Широта",
+  brandingLongitude: "Долгота",
+  brandingRadius: "Радиус (метры)",
+  brandingWifiIps: "Список IP для Wi‑Fi",
+  brandingWifiIpsPlaceholder: "203.0.113.8",
+  brandingWifiIpsHint: "Публичный IP роутера заведения (через запятую). Оставьте пустым, чтобы работал только GPS.",
   brandingSave: "Сохранить брендинг",
   brandingSaved: "Брендинг сохранён",
   brandingSaveError: "Не удалось сохранить брендинг",

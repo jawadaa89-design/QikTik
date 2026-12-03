@@ -293,6 +293,11 @@ export default function AdminPage() {
           googleUrl: brand.googleUrl?.trim() || null,
           wifiSsid: brand.wifiSsid?.trim() || null,
           wifiPassword: brand.wifiPassword?.trim() || null,
+          geofenceEnabled: brand.geofenceEnabled === true,
+          latitude: brand.latitude ?? null,
+          longitude: brand.longitude ?? null,
+          geofenceRadius: brand.geofenceRadius ?? 150,
+          wifiIps: brand.wifiIps?.trim() || null,
         }),
       });
       if (!res.ok) {
@@ -2320,6 +2325,120 @@ export default function AdminPage() {
                       />
                     </label>
                   </div>
+
+                  <label className="flex items-start justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-ink">
+                        {t.brandingGeofence}
+                      </p>
+                      <p className="mt-0.5 text-xs text-ink-soft/50">
+                        {t.brandingGeofenceHint}
+                      </p>
+                    </div>
+                    <input
+                      type="checkbox"
+                      className="mt-1 h-5 w-5 shrink-0 accent-[var(--brand-accent,#c4a35a)]"
+                      checked={brand.geofenceEnabled === true}
+                      onChange={(e) =>
+                        setBrand((prev) => ({
+                          ...prev,
+                          geofenceEnabled: e.target.checked,
+                        }))
+                      }
+                    />
+                  </label>
+
+                  {brand.geofenceEnabled === true ? (
+                    <div className="grid grid-cols-2 gap-3">
+                      <label className="block">
+                        <span className="text-xs text-ink-soft/70">
+                          {t.brandingLatitude}
+                        </span>
+                        <input
+                          type="number"
+                          step="0.000001"
+                          inputMode="decimal"
+                          value={brand.latitude ?? ""}
+                          placeholder="31.7683"
+                          onChange={(e) =>
+                            setBrand((prev) => ({
+                              ...prev,
+                              latitude:
+                                e.target.value === ""
+                                  ? null
+                                  : Number(e.target.value),
+                            }))
+                          }
+                          className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-ink outline-none focus:border-brass/40"
+                        />
+                      </label>
+                      <label className="block">
+                        <span className="text-xs text-ink-soft/70">
+                          {t.brandingLongitude}
+                        </span>
+                        <input
+                          type="number"
+                          step="0.000001"
+                          inputMode="decimal"
+                          value={brand.longitude ?? ""}
+                          placeholder="35.2137"
+                          onChange={(e) =>
+                            setBrand((prev) => ({
+                              ...prev,
+                              longitude:
+                                e.target.value === ""
+                                  ? null
+                                  : Number(e.target.value),
+                            }))
+                          }
+                          className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-ink outline-none focus:border-brass/40"
+                        />
+                      </label>
+                      <label className="block">
+                        <span className="text-xs text-ink-soft/70">
+                          {t.brandingRadius}
+                        </span>
+                        <input
+                          type="number"
+                          step="10"
+                          min={25}
+                          max={5000}
+                          value={brand.geofenceRadius ?? 150}
+                          onChange={(e) =>
+                            setBrand((prev) => ({
+                              ...prev,
+                              geofenceRadius:
+                                e.target.value === ""
+                                  ? 150
+                                  : Number(e.target.value),
+                            }))
+                          }
+                          className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-ink outline-none focus:border-brass/40"
+                        />
+                      </label>
+                      <label className="block">
+                        <span className="text-xs text-ink-soft/70">
+                          {t.brandingWifiIps}
+                        </span>
+                        <input
+                          value={brand.wifiIps ?? ""}
+                          maxLength={500}
+                          autoComplete="off"
+                          placeholder={t.brandingWifiIpsPlaceholder}
+                          onChange={(e) =>
+                            setBrand((prev) => ({
+                              ...prev,
+                              wifiIps: e.target.value || null,
+                            }))
+                          }
+                          className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-ink outline-none focus:border-brass/40"
+                        />
+                      </label>
+                      <p className="col-span-2 text-xs text-ink-soft/50">
+                        {t.brandingWifiIpsHint}
+                      </p>
+                    </div>
+                  ) : null}
                 </div>
 
                 <div

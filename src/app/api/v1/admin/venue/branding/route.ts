@@ -46,6 +46,11 @@ const brandingSchema = z.object({
   googleUrl: optionalContact,
   wifiSsid: z.string().trim().max(64).nullable().optional(),
   wifiPassword: z.string().trim().max(64).nullable().optional(),
+  geofenceEnabled: z.boolean().optional(),
+  latitude: z.number().min(-90).max(90).nullable().optional(),
+  longitude: z.number().min(-180).max(180).nullable().optional(),
+  geofenceRadius: z.number().int().min(25).max(5000).nullable().optional(),
+  wifiIps: z.string().trim().max(500).nullable().optional(),
   logoUrl: z
     .string()
     .trim()
@@ -125,6 +130,11 @@ export async function PATCH(req: NextRequest) {
     googleUrl?: string | null;
     wifiSsid?: string | null;
     wifiPassword?: string | null;
+    geofenceEnabled?: boolean;
+    latitude?: number | null;
+    longitude?: number | null;
+    geofenceRadius?: number;
+    wifiIps?: string | null;
     logoUrl?: string | null;
     heroImageUrl?: string | null;
   } = {};
@@ -190,6 +200,21 @@ export async function PATCH(req: NextRequest) {
   }
   if (parsed.data.wifiPassword !== undefined) {
     data.wifiPassword = parsed.data.wifiPassword?.trim() || null;
+  }
+  if (parsed.data.geofenceEnabled !== undefined) {
+    data.geofenceEnabled = parsed.data.geofenceEnabled;
+  }
+  if (parsed.data.latitude !== undefined) {
+    data.latitude = parsed.data.latitude;
+  }
+  if (parsed.data.longitude !== undefined) {
+    data.longitude = parsed.data.longitude;
+  }
+  if (parsed.data.geofenceRadius !== undefined) {
+    data.geofenceRadius = parsed.data.geofenceRadius ?? 150;
+  }
+  if (parsed.data.wifiIps !== undefined) {
+    data.wifiIps = parsed.data.wifiIps?.trim() || null;
   }
   if (parsed.data.billEstimateEnabled !== undefined) {
     data.billEstimateEnabled = parsed.data.billEstimateEnabled;
