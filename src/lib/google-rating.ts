@@ -116,7 +116,14 @@ async function resolveShortGoogleUrl(url: string): Promise<string> {
   } catch {
     return url;
   }
-  if (host !== "goo.gl" && host !== "maps.app.goo.gl" && host !== "g.co") return url;
+  if (
+    host !== "goo.gl" &&
+    host !== "maps.app.goo.gl" &&
+    host !== "g.co" &&
+    host !== "share.google"
+  ) {
+    return url;
+  }
   try {
     const res = await fetch(url, {
       redirect: "follow",
@@ -134,7 +141,8 @@ async function resolveShortGoogleUrl(url: string): Promise<string> {
  * Order: embedded Place ID → name/coords in the link (share links, search links).
  */
 export async function derivePlaceFromGoogleUrl(
-  rawUrl: string
+  rawUrl: string,
+  opts?: { looseQuery?: boolean }
 ): Promise<GooglePlaceRating | null> {
   const href = externalHref(rawUrl);
   if (!href) return null;
@@ -147,7 +155,17 @@ export async function derivePlaceFromGoogleUrl(
   }
   const hint =
     extractPlaceHintFromGoogleUrl(resolved) ?? extractPlaceHintFromGoogleUrl(href);
-  return hint?.name ? findGooglePlace({ query: hint.name, latitude: hint.latitude, longitude: hint.longitude }) : null;
+  // A bare search query ("Coffee Up") matches many shops. Trust it only when
+  // the link pins a location, or when there is no saved place to keep.
+  if (!hint?.name) return null;
+  if (hint.latitude == null && hint.longitude == null && !opts?.looseQuery) {
+    return null;
+  }
+  return findGooglePlace({
+    query: hint.name,
+    latitude: hint.latitude,
+    longitude: hint.longitude,
+  });
 }
 
 /** Best Google match for a venue name (optionally biased near lat/lng). */
@@ -206,7 +224,11 @@ export async function refreshVenueGoogleRating(venue: {
 }): Promise<GooglePlaceRating | null> {
   let found: GooglePlaceRating | null = null;
   const url = venue.googleUrl?.trim();
-  if (url) found = await derivePlaceFromGoogleUrl(url);
+  if (url) {
+    found = await derivePlaceFromGoogleUrl(url, {
+      looseQuery: !venue.googlePlaceId?.trim(),
+    });
+  }
   if (!found) {
     const known = venue.googlePlaceId?.trim() || "";
     found = known

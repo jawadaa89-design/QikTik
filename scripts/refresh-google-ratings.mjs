@@ -113,13 +113,12 @@ const venues = await prisma.venue.findMany({
 });
 
 for (const v of venues) {
+  const url = v.googleUrl?.trim() || "";
+  const urlPinsPlace = /ChIJ[0-9A-Za-z_-]{8,}/.test(url) || /\/place\/[^/@?#]+@-?\d/.test(url);
   let place = null;
-  if (v.googleUrl?.trim()) place = await deriveFromGoogleUrl(v.googleUrl);
-  if (!place) {
-    place = v.googlePlaceId
-      ? await byId(v.googlePlaceId)
-      : await byName(v.name, v.latitude, v.longitude);
-  }
+  if (url && (urlPinsPlace || !v.googlePlaceId)) place = await deriveFromGoogleUrl(url);
+  if (!place && v.googlePlaceId) place = await byId(v.googlePlaceId);
+  if (!place) place = await byName(v.name, v.latitude, v.longitude);
   if (!place?.id) {
     console.log(`✗ ${v.slug}: no Google match`);
     continue;
