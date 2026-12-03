@@ -31,6 +31,7 @@ export async function POST(req: NextRequest) {
   const found = await refreshVenueGoogleRating({
     id: venue.id,
     name: venue.name,
+    googleUrl: venue.googleUrl,
     googlePlaceId: venue.googlePlaceId,
     latitude: venue.latitude,
     longitude: venue.longitude,

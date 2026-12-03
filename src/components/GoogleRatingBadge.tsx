@@ -28,6 +28,9 @@ export function GoogleRatingBadge({ className = "" }: { className?: string }) {
   const t = useTranslations("googleRating");
   const locale = useLocale();
 
+  // Rule: the rating shows only when a Google link is set in branding.
+  const googleUrl = brand.googleUrl?.trim() || "";
+  if (!googleUrl) return null;
   const rating = brand.googleRating;
   if (rating == null || rating <= 0) return null;
 

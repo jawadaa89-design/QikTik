@@ -1,4 +1,8 @@
-import { NextRequest } from "next/server";
+import { NextRequest, after } from "next/server";
+import {
+  googlePlacesConfigured,
+  refreshVenueGoogleRating,
+} from "@/lib/google-rating";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { apiError } from "@/lib/validation";
@@ -254,6 +258,20 @@ export async function PATCH(req: NextRequest) {
     where: { id: venue.id },
     data,
   });
+
+  // A new Google link means the rating should come from that link.
+  if (parsed.data.googleUrl !== undefined && googlePlacesConfigured()) {
+    after(() =>
+      refreshVenueGoogleRating({
+        id: updated.id,
+        name: updated.name,
+        googleUrl: updated.googleUrl,
+        googlePlaceId: updated.googlePlaceId,
+        latitude: updated.latitude,
+        longitude: updated.longitude,
+      }).catch(() => null)
+    );
+  }
 
   return Response.json({
     ok: true,

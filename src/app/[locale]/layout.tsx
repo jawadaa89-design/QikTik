@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { after } from "next/server";
 import {
   googlePlacesConfigured,
-  googleRatingIsStale,
+  googleRatingRefreshNeeded,
   refreshVenueGoogleRating,
 } from "@/lib/google-rating";
 import { VenueProvider } from "@/components/VenueProvider";
@@ -80,7 +80,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   const venue = await resolveVenue({ slug: venueSlug });
   const brand = brandFromVenue(venue);
   // Keep the Google rating fresh (daily, after the response is sent).
-  if (venue && googlePlacesConfigured() && googleRatingIsStale(venue)) {
+  if (venue && googlePlacesConfigured() && googleRatingRefreshNeeded(venue)) {
     after(() => refreshVenueGoogleRating(venue).catch(() => null));
   }
   const iconHref = venueLogoSrc(brand);

@@ -2,9 +2,11 @@
 //   node scripts/refresh-google-ratings.mjs            -> all venues
 //   node scripts/refresh-google-ratings.mjs layalina   -> one venue (slug)
 // Needs GOOGLE_PLACES_API_KEY (+ DATABASE_URL) in .env / .env.local.
-// Venues without a saved Place ID are matched by name (biased to their
-// coordinates when set) — the matched Google name/address is printed so you can
-// confirm each one.
+// Rule: when a venue has a googleUrl, the place is derived FROM THAT LINK —
+// embedded Place ID, else the name/coords or search query the link carries
+// (short share links are followed first). Without a googleUrl it falls back
+// to the stored Place ID, then a name lookup. The matched Google
+// name/address is printed so you can confirm each one.
 import fs from "node:fs";
 import { PrismaClient } from "@prisma/client";
 
@@ -48,17 +50,76 @@ async function byName(name, lat, lng) {
   return (await r.json()).places?.[0] ?? null;
 }
 
+function hintFromUrl(url) {
+  const clean = (s) => {
+    try {
+      return decodeURIComponent(s.replace(/\+/g, " ")).trim();
+    } catch {
+      return s.trim();
+    }
+  };
+  const place = url.match(/\/place\/([^/@?#]+)(?:@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?))?/);
+  if (place) {
+    return {
+      name: clean(place[1]),
+      latitude: place[2] ? Number(place[2]) : null,
+      longitude: place[3] ? Number(place[3]) : null,
+    };
+  }
+  const search = url.match(/\/maps\/search\/([^/@?#]+)/);
+  if (search) return { name: clean(search[1]), latitude: null, longitude: null };
+  try {
+    const u = new URL(url);
+    const q = u.searchParams.get("query") || u.searchParams.get("q");
+    if (q?.trim()) return { name: q.trim(), latitude: null, longitude: null };
+  } catch {}
+  return null;
+}
+
+async function deriveFromGoogleUrl(raw) {
+  let href = raw.trim();
+  if (!/^https?:\/\//i.test(href)) href = "https://" + href;
+  let resolved = href;
+  try {
+    const host = new URL(href).hostname.replace(/^www\./, "");
+    if (host === "goo.gl" || host === "maps.app.goo.gl" || host === "g.co" || host === "share.google") {
+      const r = await fetch(href, { redirect: "follow", cache: "no-store" });
+      if (r.url) resolved = r.url;
+    }
+  } catch {}
+  const id =
+    (resolved.match(/ChIJ[0-9A-Za-z_-]{8,}/) || href.match(/ChIJ[0-9A-Za-z_-]{8,}/))?.[0];
+  if (id) {
+    const by = await byId(id);
+    if (by) return by;
+  }
+  const hint = hintFromUrl(resolved) || hintFromUrl(href);
+  return hint?.name ? byName(hint.name, hint.latitude, hint.longitude) : null;
+}
+
 const only = process.argv[2];
 const prisma = new PrismaClient();
 const venues = await prisma.venue.findMany({
   where: only ? { slug: only } : {},
-  select: { id: true, slug: true, name: true, googlePlaceId: true, latitude: true, longitude: true },
+  select: {
+    id: true,
+    slug: true,
+    name: true,
+    googleUrl: true,
+    googlePlaceId: true,
+    latitude: true,
+    longitude: true,
+  },
 });
 
 for (const v of venues) {
-  const place = v.googlePlaceId
-    ? await byId(v.googlePlaceId)
-    : await byName(v.name, v.latitude, v.longitude);
+  let place = null;
+  if (v.googleUrl?.trim()) place = await deriveFromGoogleUrl(v.googleUrl);
+  if (!place) {
+    place = v.googlePlaceId
+      ? await byId(v.googlePlaceId)
+      : await byName(v.name, v.latitude, v.longitude);
+  }
   if (!place?.id) {
     console.log(`✗ ${v.slug}: no Google match`);
     continue;

@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { externalHref } from "@/lib/venue-brand";
 
 /**
  * Google reviews rating for a venue, via the Places API (New).
@@ -65,6 +66,90 @@ export async function fetchGooglePlaceRating(
   }
 }
 
+const CHIJ_ID = /ChIJ[0-9A-Za-z_-]{8,}/;
+
+/** Place ID embedded in a Maps URL (`place_id:ChIJ…` share links, `ChIJ…` in data). */
+export function extractPlaceIdFromGoogleUrl(url: string): string | null {
+  const m = url.match(CHIJ_ID);
+  return m ? m[0] : null;
+}
+
+/** Place name + optional coordinates from a `/place/<name>/@lat,lng` or `/maps/search/<name>` URL. */
+export function extractPlaceHintFromGoogleUrl(url: string): {
+  name: string;
+  latitude: number | null;
+  longitude: number | null;
+} | null {
+  const clean = (s: string) => {
+    try {
+      return decodeURIComponent(s.replace(/\+/g, " ")).trim();
+    } catch {
+      return s.trim();
+    }
+  };
+  const place = url.match(
+    /\/place\/([^/@?#]+)(?:@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?))?/
+  );
+  if (place) {
+    return {
+      name: clean(place[1]),
+      latitude: place[2] ? Number(place[2]) : null,
+      longitude: place[3] ? Number(place[3]) : null,
+    };
+  }
+  const search = url.match(/\/maps\/search\/([^/@?#]+)/);
+  if (search) return { name: clean(search[1]), latitude: null, longitude: null };
+  try {
+    const q = new URL(url).searchParams.get("query") || new URL(url).searchParams.get("q");
+    if (q?.trim()) return { name: q.trim(), latitude: null, longitude: null };
+  } catch {
+    /* not an absolute URL */
+  }
+  return null;
+}
+
+/** Follow a goo.gl / maps.app.goo.gl short link to its destination URL. */
+async function resolveShortGoogleUrl(url: string): Promise<string> {
+  let host = "";
+  try {
+    host = new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+  if (host !== "goo.gl" && host !== "maps.app.goo.gl" && host !== "g.co") return url;
+  try {
+    const res = await fetch(url, {
+      redirect: "follow",
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
+    });
+    return res.url || url;
+  } catch {
+    return url;
+  }
+}
+
+/**
+ * Resolve the venue's place from its branding googleUrl.
+ * Order: embedded Place ID → name/coords in the link (share links, search links).
+ */
+export async function derivePlaceFromGoogleUrl(
+  rawUrl: string
+): Promise<GooglePlaceRating | null> {
+  const href = externalHref(rawUrl);
+  if (!href) return null;
+  const resolved = await resolveShortGoogleUrl(href);
+  const id =
+    extractPlaceIdFromGoogleUrl(resolved) ?? extractPlaceIdFromGoogleUrl(href);
+  if (id) {
+    const byId = await fetchGooglePlaceRating(id);
+    if (byId) return byId;
+  }
+  const hint =
+    extractPlaceHintFromGoogleUrl(resolved) ?? extractPlaceHintFromGoogleUrl(href);
+  return hint?.name ? findGooglePlace({ query: hint.name, latitude: hint.latitude, longitude: hint.longitude }) : null;
+}
+
 /** Best Google match for a venue name (optionally biased near lat/lng). */
 export async function findGooglePlace(input: {
   query: string;
@@ -106,24 +191,32 @@ export async function findGooglePlace(input: {
 }
 
 /**
- * Pull the latest rating into the venue row. When the venue has no Place ID
- * yet, look one up by name (near its coordinates when set).
+ * Pull the latest rating into the venue row.
+ * Rule: when a googleUrl is set in branding, the place is derived from that
+ * URL — Place ID first, then the name/coords the link carries. Without a
+ * googleUrl it falls back to the stored Place ID, then a name lookup.
  */
 export async function refreshVenueGoogleRating(venue: {
   id: string;
   name: string;
+  googleUrl?: string | null;
   googlePlaceId?: string | null;
   latitude?: number | null;
   longitude?: number | null;
 }): Promise<GooglePlaceRating | null> {
-  const known = venue.googlePlaceId?.trim() || "";
-  const found = known
-    ? await fetchGooglePlaceRating(known)
-    : await findGooglePlace({
-        query: venue.name,
-        latitude: venue.latitude,
-        longitude: venue.longitude,
-      });
+  let found: GooglePlaceRating | null = null;
+  const url = venue.googleUrl?.trim();
+  if (url) found = await derivePlaceFromGoogleUrl(url);
+  if (!found) {
+    const known = venue.googlePlaceId?.trim() || "";
+    found = known
+      ? await fetchGooglePlaceRating(known)
+      : await findGooglePlace({
+          query: venue.name,
+          latitude: venue.latitude,
+          longitude: venue.longitude,
+        });
+  }
   if (!found) return null;
   await prisma.venue.update({
     where: { id: venue.id },
@@ -137,12 +230,13 @@ export async function refreshVenueGoogleRating(venue: {
   return found;
 }
 
-/** True when a venue has a Place ID and its stored rating is older than the TTL. */
-export function googleRatingIsStale(venue: {
+/** True when a venue has a googleUrl or Place ID and its rating is older than the TTL. */
+export function googleRatingRefreshNeeded(venue: {
+  googleUrl?: string | null;
   googlePlaceId?: string | null;
   googleRatingUpdatedAt?: Date | null;
 }): boolean {
-  if (!venue.googlePlaceId?.trim()) return false;
+  if (!venue.googleUrl?.trim() && !venue.googlePlaceId?.trim()) return false;
   const at = venue.googleRatingUpdatedAt?.getTime() ?? 0;
   return Date.now() - at > GOOGLE_RATING_TTL_MS;
 }
