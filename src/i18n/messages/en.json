@@ -30,7 +30,13 @@
     "copy": "Copy password",
     "copied": "Password copied",
     "hint": "If the phone doesn’t ask to join, open Wi‑Fi settings and use this password.",
-    "iosHint": "iPhone can’t join from the browser. Open Settings → Wi‑Fi, choose this network, and paste the password."
+    "iosHint": "iPhone can’t join from the browser. Open Settings → Wi‑Fi, choose this network, and paste the password.",
+    "choose": "Choose the network for your area",
+    "allNetworks": "All networks",
+    "area": "Area"
+  },
+  "membersClub": {
+    "label": "Members club"
   },
   "language": {
     "title": "Choose your language",

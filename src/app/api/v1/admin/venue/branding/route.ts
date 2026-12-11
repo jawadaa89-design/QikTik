@@ -11,8 +11,10 @@ import { resolveVenue } from "@/lib/venue";
 import {
   brandFromVenue,
   normalizeHexColor,
+  normalizeWifiAreas,
   DEFAULT_VENUE_BRAND,
 } from "@/lib/venue-brand";
+import type { Prisma } from "@prisma/client";
 
 export const dynamic = "force-dynamic";
 
@@ -48,8 +50,27 @@ const brandingSchema = z.object({
   facebookUrl: optionalContact,
   tiktokUrl: optionalContact,
   googleUrl: optionalContact,
+  membersClubUrl: optionalContact,
   wifiSsid: z.string().trim().max(64).nullable().optional(),
   wifiPassword: z.string().trim().max(64).nullable().optional(),
+  wifiNetworks: z
+    .array(
+      z.object({
+        name: z.string().trim().max(40).optional().nullable(),
+        networks: z
+          .array(
+            z.object({
+              ssid: z.string().trim().max(64).optional().nullable(),
+              password: z.string().trim().max(64).optional().nullable(),
+            })
+          )
+          .max(8)
+          .optional(),
+      })
+    )
+    .max(12)
+    .nullable()
+    .optional(),
   geofenceEnabled: z.boolean().optional(),
   latitude: z.number().min(-90).max(90).nullable().optional(),
   longitude: z.number().min(-180).max(180).nullable().optional(),
@@ -135,8 +156,10 @@ export async function PATCH(req: NextRequest) {
     facebookUrl?: string | null;
     tiktokUrl?: string | null;
     googleUrl?: string | null;
+    membersClubUrl?: string | null;
     wifiSsid?: string | null;
     wifiPassword?: string | null;
+    wifiNetworks?: Prisma.InputJsonValue | typeof Prisma.JsonNull;
     geofenceEnabled?: boolean;
     latitude?: number | null;
     longitude?: number | null;
@@ -206,11 +229,23 @@ export async function PATCH(req: NextRequest) {
   if (parsed.data.googleUrl !== undefined) {
     data.googleUrl = parsed.data.googleUrl;
   }
+  if (parsed.data.membersClubUrl !== undefined) {
+    data.membersClubUrl = parsed.data.membersClubUrl;
+  }
   if (parsed.data.wifiSsid !== undefined) {
     data.wifiSsid = parsed.data.wifiSsid?.trim() || null;
   }
   if (parsed.data.wifiPassword !== undefined) {
     data.wifiPassword = parsed.data.wifiPassword?.trim() || null;
+  }
+  if (parsed.data.wifiNetworks !== undefined) {
+    const areas = normalizeWifiAreas(parsed.data.wifiNetworks ?? []);
+    data.wifiNetworks = areas;
+    const first =
+      areas.flatMap((area) => area.networks).find((n) => n.password) ??
+      areas[0]?.networks[0];
+    data.wifiSsid = first?.ssid?.trim() || null;
+    data.wifiPassword = first?.password?.trim() || null;
   }
   if (parsed.data.geofenceEnabled !== undefined) {
     data.geofenceEnabled = parsed.data.geofenceEnabled;

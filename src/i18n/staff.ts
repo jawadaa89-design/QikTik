@@ -720,11 +720,20 @@ export type AdminMessages = {
   brandingTiktokPlaceholder: string;
   brandingGoogle: string;
   brandingGooglePlaceholder: string;
+  brandingMembersClub: string;
+  brandingMembersClubPlaceholder: string;
   brandingWifiSsid: string;
   brandingWifiSsidPlaceholder: string;
   brandingWifiPassword: string;
   brandingWifiPasswordPlaceholder: string;
   brandingWifiHint: string;
+  brandingWifiAreasHint: string;
+  brandingWifiArea: string;
+  brandingWifiAreaPlaceholder: string;
+  brandingWifiAddArea: string;
+  brandingWifiAddNetwork: string;
+  brandingWifiRemoveArea: string;
+  brandingWifiRemoveNetwork: string;
   brandingGeofence: string;
   brandingGeofenceHint: string;
   brandingLatitude: string;
@@ -913,11 +922,20 @@ const adminEn: AdminMessages = {
   brandingTiktokPlaceholder: "https://tiktok.com/@… or @handle",
   brandingGoogle: "Google Maps / Business",
   brandingGooglePlaceholder: "https://maps.google.com/… or https://g.page/…",
+  brandingMembersClub: "Members club link",
+  brandingMembersClubPlaceholder: "https://…",
   brandingWifiSsid: "Wi‑Fi network name",
   brandingWifiSsidPlaceholder: "Guest network",
   brandingWifiPassword: "Wi‑Fi password",
   brandingWifiPasswordPlaceholder: "Shown as an icon on the guest menu",
-  brandingWifiHint: "When a password is set, guests get a Wi‑Fi icon. Tapping it asks the phone to join this network.",
+  brandingWifiHint: "When a password is set, guests get a Wi‑Fi icon. Tapping it asks the phone to join that network.",
+  brandingWifiAreasHint: "Add an area for each part of the venue, then add every guest network used in that area.",
+  brandingWifiArea: "Area",
+  brandingWifiAreaPlaceholder: "Inside, terrace, bar…",
+  brandingWifiAddArea: "Add area",
+  brandingWifiAddNetwork: "Add network",
+  brandingWifiRemoveArea: "Remove area",
+  brandingWifiRemoveNetwork: "Remove",
   brandingGeofence: "Presence protection for waiter calls",
   brandingGeofenceHint: "Only guests inside the radius, or on the venue Wi‑Fi, can call a waiter.",
   brandingLatitude: "Latitude",
@@ -1130,11 +1148,20 @@ const adminAr: AdminMessages = {
   brandingTiktokPlaceholder: "https://tiktok.com/@… أو @handle",
   brandingGoogle: "خرائط Google / نشاط تجاري",
   brandingGooglePlaceholder: "https://maps.google.com/… أو https://g.page/…",
+  brandingMembersClub: "رابط نادي الأعضاء",
+  brandingMembersClubPlaceholder: "https://…",
   brandingWifiSsid: "اسم شبكة الواي فاي",
   brandingWifiSsidPlaceholder: "شبكة الضيوف",
   brandingWifiPassword: "كلمة مرور الواي فاي",
   brandingWifiPasswordPlaceholder: "تظهر أيقونة في قائمة الضيوف",
-  brandingWifiHint: "عند إدخال كلمة المرور تظهر أيقونة واي فاي. الضغط عليها يطلب من الهاتف الاتصال بهذه الشبكة.",
+  brandingWifiHint: "عند إدخال كلمة المرور تظهر أيقونة واي فاي. الضغط عليها يطلب من الهاتف الاتصال بتلك الشبكة.",
+  brandingWifiAreasHint: "أضف منطقة لكل جزء من المطعم، ثم أضف كل شبكة ضيوف مستخدمة في تلك المنطقة.",
+  brandingWifiArea: "المنطقة",
+  brandingWifiAreaPlaceholder: "الداخل، التراس، البار…",
+  brandingWifiAddArea: "إضافة منطقة",
+  brandingWifiAddNetwork: "إضافة شبكة",
+  brandingWifiRemoveArea: "حذف المنطقة",
+  brandingWifiRemoveNetwork: "حذف",
   brandingGeofence: "حماية الحضور للنداءات النادل",
   brandingGeofenceHint: "فقط الضيوف داخل النطاق، أو على واي فاي المطعم، يمكنهم استدعاء النادل.",
   brandingLatitude: "خط العرض",
@@ -1347,11 +1374,20 @@ const adminHe: AdminMessages = {
   brandingTiktokPlaceholder: "https://tiktok.com/@… או @handle",
   brandingGoogle: "Google Maps / עסק",
   brandingGooglePlaceholder: "https://maps.google.com/… או https://g.page/…",
+  brandingMembersClub: "קישור למועדון חברים",
+  brandingMembersClubPlaceholder: "https://…",
   brandingWifiSsid: "שם רשת ה‑Wi‑Fi",
   brandingWifiSsidPlaceholder: "רשת אורחים",
   brandingWifiPassword: "סיסמת Wi‑Fi",
   brandingWifiPasswordPlaceholder: "מוצג כאייקון בתפריט האורחים",
   brandingWifiHint: "כשיש סיסמה מופיע אייקון Wi‑Fi. לחיצה מבקשת מהטלפון להתחבר לרשת.",
+  brandingWifiAreasHint: "הוסיפו אזור לכל חלק במקום, ואז כל רשת אורחים שמשמשת באותו אזור.",
+  brandingWifiArea: "אזור",
+  brandingWifiAreaPlaceholder: "פנים, מרפסת, בר…",
+  brandingWifiAddArea: "הוספת אזור",
+  brandingWifiAddNetwork: "הוספת רשת",
+  brandingWifiRemoveArea: "הסרת אזור",
+  brandingWifiRemoveNetwork: "הסרה",
   brandingGeofence: "הגנת נוכחות לקריאת מלצר",
   brandingGeofenceHint: "רק אורחים בתוך הרדיוס, או על ה‑Wi‑Fi של המקום, יכולים לקרוא למלצר.",
   brandingLatitude: "קו רוחב",
@@ -1564,11 +1600,20 @@ const adminRu: AdminMessages = {
   brandingTiktokPlaceholder: "https://tiktok.com/@… или @handle",
   brandingGoogle: "Google Maps / бизнес",
   brandingGooglePlaceholder: "https://maps.google.com/… или https://g.page/…",
+  brandingMembersClub: "Ссылка клуба участников",
+  brandingMembersClubPlaceholder: "https://…",
   brandingWifiSsid: "Имя сети Wi‑Fi",
   brandingWifiSsidPlaceholder: "Гостевая сеть",
   brandingWifiPassword: "Пароль Wi‑Fi",
   brandingWifiPasswordPlaceholder: "Иконка в гостевом меню",
   brandingWifiHint: "Если пароль задан, гости видят иконку Wi‑Fi. Нажатие просит телефон подключиться к этой сети.",
+  brandingWifiAreasHint: "Добавьте зону для каждой части заведения и все гостевые сети этой зоны.",
+  brandingWifiArea: "Зона",
+  brandingWifiAreaPlaceholder: "Зал, терраса, бар…",
+  brandingWifiAddArea: "Добавить зону",
+  brandingWifiAddNetwork: "Добавить сеть",
+  brandingWifiRemoveArea: "Удалить зону",
+  brandingWifiRemoveNetwork: "Удалить",
   brandingGeofence: "Защита вызова официанта",
   brandingGeofenceHint: "Вызвать официанта могут только гости внутри радиуса или в Wi‑Fi заведения.",
   brandingLatitude: "Широта",

@@ -19,8 +19,12 @@ export type VenueBrand = {
   facebookUrl: string | null;
   tiktokUrl: string | null;
   googleUrl: string | null;
+  /** Members club page — guest menu icon when set */
+  membersClubUrl: string | null;
   wifiSsid: string | null;
   wifiPassword: string | null;
+  /** Guest Wi‑Fi grouped by area. Empty falls back to wifiSsid / wifiPassword. */
+  wifiNetworks: WifiArea[];
   /** Presence protection for waiter calls (GPS radius + Wi‑Fi IP allowlist). */
   geofenceEnabled: boolean;
   latitude: number | null;
@@ -48,8 +52,10 @@ export const DEFAULT_VENUE_BRAND: VenueBrand = {
   facebookUrl: null,
   tiktokUrl: null,
   googleUrl: null,
+  membersClubUrl: null,
   wifiSsid: null,
   wifiPassword: null,
+  wifiNetworks: [],
   geofenceEnabled: false,
   latitude: null,
   longitude: null,
@@ -125,6 +131,100 @@ export function normalizeHexColor(value: string, fallback: string): string {
   return fallback;
 }
 
+export type WifiNetwork = {
+  ssid: string;
+  password: string;
+};
+
+export type WifiArea = {
+  name: string;
+  networks: WifiNetwork[];
+};
+
+export type GuestWifiNetwork = {
+  area: string;
+  ssid: string;
+  password: string;
+};
+
+const MAX_WIFI_AREAS = 12;
+const MAX_WIFI_PER_AREA = 8;
+
+function clip(value: unknown, max: number): string {
+  return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
+
+/** Stored JSON → areas. Accepts grouped areas or a flat network list. */
+export function parseWifiAreas(value: unknown): WifiArea[] {
+  if (!Array.isArray(value)) return [];
+  const grouped = value.some(
+    (item) => item && typeof item === "object" && "networks" in item
+  );
+  const rawAreas = grouped
+    ? value
+    : [{ name: "", networks: value }];
+  const areas: WifiArea[] = [];
+  for (const item of rawAreas.slice(0, MAX_WIFI_AREAS)) {
+    if (!item || typeof item !== "object") continue;
+    const row = item as { name?: unknown; networks?: unknown };
+    const networks: WifiNetwork[] = [];
+    const list = Array.isArray(row.networks) ? row.networks : [];
+    for (const net of list.slice(0, MAX_WIFI_PER_AREA)) {
+      if (!net || typeof net !== "object") continue;
+      const n = net as { ssid?: unknown; password?: unknown };
+      networks.push({
+        ssid: clip(n.ssid, 64),
+        password: clip(n.password, 64),
+      });
+    }
+    areas.push({ name: clip(row.name, 40), networks });
+  }
+  return areas;
+}
+
+/** Drop blank networks and empty areas before saving. */
+export function normalizeWifiAreas(value: unknown): WifiArea[] {
+  return parseWifiAreas(value)
+    .map((area) => ({
+      name: area.name,
+      networks: area.networks.filter((n) => n.ssid || n.password),
+    }))
+    .filter((area) => area.networks.length > 0);
+}
+
+/** Networks guests can join. Falls back to the single legacy network. */
+export function guestWifiNetworks(brand: {
+  wifiSsid?: string | null;
+  wifiPassword?: string | null;
+  wifiNetworks?: WifiArea[] | null;
+}): GuestWifiNetwork[] {
+  const areas = brand.wifiNetworks ?? [];
+  if (areas.length > 0) {
+    const out: GuestWifiNetwork[] = [];
+    for (const area of areas) {
+      for (const net of area.networks ?? []) {
+        const password = net.password?.trim() || "";
+        if (!password) continue;
+        out.push({
+          area: area.name?.trim() || "",
+          ssid: net.ssid?.trim() || "",
+          password,
+        });
+      }
+    }
+    return out;
+  }
+  const password = brand.wifiPassword?.trim() || "";
+  if (!password) return [];
+  return [
+    {
+      area: "",
+      ssid: brand.wifiSsid?.trim() || "",
+      password,
+    },
+  ];
+}
+
 function trimOrNull(value: string | null | undefined): string | null {
   const v = value?.trim() || "";
   return v || null;
@@ -148,8 +248,10 @@ export function brandFromVenue(
   > & {
     billEstimateEnabled?: boolean;
     tagline?: string | null;
+    membersClubUrl?: string | null;
     wifiSsid?: string | null;
     wifiPassword?: string | null;
+    wifiNetworks?: unknown;
     geofenceEnabled?: boolean;
     latitude?: number | null;
     longitude?: number | null;
@@ -186,8 +288,10 @@ export function brandFromVenue(
     facebookUrl: trimOrNull(venue.facebookUrl),
     tiktokUrl: trimOrNull(venue.tiktokUrl),
     googleUrl: trimOrNull(venue.googleUrl),
+    membersClubUrl: trimOrNull(venue.membersClubUrl),
     wifiSsid: trimOrNull(venue.wifiSsid),
     wifiPassword: trimOrNull(venue.wifiPassword),
+    wifiNetworks: parseWifiAreas(venue.wifiNetworks),
     geofenceEnabled: venue.geofenceEnabled === true,
     latitude: venue.latitude ?? null,
     longitude: venue.longitude ?? null,

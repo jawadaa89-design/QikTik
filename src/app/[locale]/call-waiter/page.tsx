@@ -9,6 +9,7 @@ import { QikTikLogo } from "@/components/QikTikLogo";
 import { VenueLogo } from "@/components/VenueLogo";
 import { useVenueName, useVenueSlug } from "@/components/VenueProvider";
 import { useVenueBrand } from "@/components/VenueThemeProvider";
+import { guestWifiNetworks } from "@/lib/venue-brand";
 import { getGuestPosition } from "@/hooks/usePresence";
 import {
   WifiJoinSheet,
@@ -35,8 +36,8 @@ export default function CallWaiterPage() {
   const [wifiSheet, setWifiSheet] = useState(false);
   const brand = useVenueBrand();
   const venuePhone = brand.phone?.trim() || "";
-  const wifiSsid = brand.wifiSsid?.trim() || "";
-  const wifiPassword = brand.wifiPassword?.trim() || "";
+  const networks = guestWifiNetworks(brand);
+  const onlyNetwork = networks.length === 1 ? networks[0] : null;
 
   useEffect(() => {
     if (state !== "sent") return;
@@ -193,12 +194,14 @@ export default function CallWaiterPage() {
                       </>
                     ) : null}
                   </p>
-                  {outside && wifiSsid && wifiPassword ? (
+                  {outside && networks.length > 0 ? (
                     <button
                       type="button"
                       onClick={() => {
                         setWifiSheet(true);
-                        joinWifiNetwork(wifiSsid, wifiPassword);
+                        if (onlyNetwork) {
+                          joinWifiNetwork(onlyNetwork.ssid, onlyNetwork.password);
+                        }
                       }}
                       className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-[#c4a35a] px-3 py-2 text-sm font-semibold text-[#0c100e]"
                     >
@@ -226,8 +229,7 @@ export default function CallWaiterPage() {
       </div>
 
       <WifiJoinSheet
-        ssid={wifiSsid}
-        password={wifiPassword}
+        networks={networks}
         open={wifiSheet}
         onClose={() => setWifiSheet(false)}
       />

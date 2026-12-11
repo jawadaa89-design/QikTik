@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import {
   externalHref,
+  guestWifiNetworks,
   phoneTelHref,
   socialProfileHref,
   type VenueBrand,
@@ -35,11 +36,12 @@ export function VenueContactIcons({ brand: brandProp, className = "" }: Props) {
   const themeBrand = useVenueBrand();
   const brand = brandProp ?? themeBrand;
   const t = useTranslations("wifi");
+  const tClub = useTranslations("membersClub");
   const [wifiOpen, setWifiOpen] = useState(false);
 
-  const wifiSsid = brand.wifiSsid?.trim() || "";
-  const wifiPassword = brand.wifiPassword?.trim() || "";
-  const showWifi = wifiPassword.length > 0;
+  const networks = guestWifiNetworks(brand);
+  const showWifi = networks.length > 0;
+  const onlyNetwork = networks.length === 1 ? networks[0] : null;
 
   const links: ContactLink[] = [];
 
@@ -114,6 +116,16 @@ export function VenueContactIcons({ brand: brandProp, className = "" }: Props) {
     });
   }
 
+  const membersClub = externalHref(brand.membersClubUrl);
+  if (membersClub) {
+    links.push({
+      key: "membersClub",
+      href: membersClub,
+      label: tClub("label"),
+      icon: <MembersClubIcon />,
+    });
+  }
+
   if (links.length === 0 && !showWifi) return null;
 
   return (
@@ -156,7 +168,9 @@ export function VenueContactIcons({ brand: brandProp, className = "" }: Props) {
             title={t("label")}
             onClick={() => {
               setWifiOpen(true);
-              joinWifiNetwork(wifiSsid, wifiPassword);
+              if (onlyNetwork) {
+                joinWifiNetwork(onlyNetwork.ssid, onlyNetwork.password);
+              }
             }}
             className="inline-flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-white/10"
           >
@@ -167,12 +181,34 @@ export function VenueContactIcons({ brand: brandProp, className = "" }: Props) {
       ) : null}
     </div>
     <WifiJoinSheet
-      ssid={wifiSsid}
-      password={wifiPassword}
+      networks={networks}
       open={wifiOpen}
       onClose={() => setWifiOpen(false)}
     />
     </>
+  );
+}
+
+function MembersClubIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <rect
+        x="3"
+        y="6"
+        width="18"
+        height="12"
+        rx="2.2"
+        stroke="#E4C57A"
+        strokeWidth="1.8"
+      />
+      <circle cx="8.2" cy="12" r="1.7" fill="#E4C57A" />
+      <path
+        d="M12 10.2h6M12 13.8h4.2"
+        stroke="#E4C57A"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }
 

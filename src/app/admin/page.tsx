@@ -220,7 +220,23 @@ export default function AdminPage() {
         | VenueBrand
         | undefined;
       if (next) {
-        setBrand(next);
+        const areas =
+          next.wifiNetworks?.length
+            ? next.wifiNetworks
+            : next.wifiSsid || next.wifiPassword
+              ? [
+                  {
+                    name: "",
+                    networks: [
+                      {
+                        ssid: next.wifiSsid || "",
+                        password: next.wifiPassword || "",
+                      },
+                    ],
+                  },
+                ]
+              : [];
+        setBrand({ ...next, wifiNetworks: areas });
         setBrandLogoPreview(next.logoUrl || null);
         setBrandLogoFile(null);
         setBrandHeroPreview(next.heroImageUrl || null);
@@ -292,8 +308,10 @@ export default function AdminPage() {
           facebookUrl: brand.facebookUrl?.trim() || null,
           tiktokUrl: brand.tiktokUrl?.trim() || null,
           googleUrl: brand.googleUrl?.trim() || null,
+          membersClubUrl: brand.membersClubUrl?.trim() || null,
           wifiSsid: brand.wifiSsid?.trim() || null,
           wifiPassword: brand.wifiPassword?.trim() || null,
+          wifiNetworks: brand.wifiNetworks ?? [],
           geofenceEnabled: brand.geofenceEnabled === true,
           latitude: brand.latitude ?? null,
           longitude: brand.longitude ?? null,
@@ -2298,6 +2316,11 @@ export default function AdminPage() {
                         t.brandingGoogle,
                         t.brandingGooglePlaceholder,
                       ],
+                      [
+                        "membersClubUrl",
+                        t.brandingMembersClub,
+                        t.brandingMembersClubPlaceholder,
+                      ],
                     ] as const
                   ).map(([key, label, placeholder]) => (
                     <label key={key} className="block">
@@ -2408,42 +2431,200 @@ export default function AdminPage() {
 
                   <div className="border-t border-white/8 pt-3">
                     <p className="text-xs text-ink-soft/50">{t.brandingWifiHint}</p>
-                    <label className="mt-3 block">
-                      <span className="text-xs text-ink-soft/70">
-                        {t.brandingWifiSsid}
-                      </span>
-                      <input
-                        value={brand.wifiSsid ?? ""}
-                        maxLength={64}
-                        autoComplete="off"
-                        placeholder={t.brandingWifiSsidPlaceholder}
-                        onChange={(e) =>
-                          setBrand((prev) => ({
-                            ...prev,
-                            wifiSsid: e.target.value || null,
-                          }))
-                        }
-                        className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-ink outline-none focus:border-brass/40"
-                      />
-                    </label>
-                    <label className="mt-3 block">
-                      <span className="text-xs text-ink-soft/70">
-                        {t.brandingWifiPassword}
-                      </span>
-                      <input
-                        value={brand.wifiPassword ?? ""}
-                        maxLength={64}
-                        autoComplete="off"
-                        placeholder={t.brandingWifiPasswordPlaceholder}
-                        onChange={(e) =>
-                          setBrand((prev) => ({
-                            ...prev,
-                            wifiPassword: e.target.value || null,
-                          }))
-                        }
-                        className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-ink outline-none focus:border-brass/40"
-                      />
-                    </label>
+                    <p className="mt-1 text-xs text-ink-soft/50">
+                      {t.brandingWifiAreasHint}
+                    </p>
+                    <div className="mt-3 space-y-3">
+                      {(brand.wifiNetworks ?? []).map((area, areaIndex) => (
+                        <div
+                          key={areaIndex}
+                          className="rounded-2xl border border-white/10 bg-white/[0.03] p-3"
+                        >
+                          <div className="flex items-end gap-2">
+                            <label className="block min-w-0 flex-1">
+                              <span className="text-xs text-ink-soft/70">
+                                {t.brandingWifiArea}
+                              </span>
+                              <input
+                                value={area.name}
+                                maxLength={40}
+                                autoComplete="off"
+                                placeholder={t.brandingWifiAreaPlaceholder}
+                                onChange={(e) =>
+                                  setBrand((prev) => ({
+                                    ...prev,
+                                    wifiNetworks: (prev.wifiNetworks ?? []).map(
+                                      (item, i) =>
+                                        i === areaIndex
+                                          ? { ...item, name: e.target.value }
+                                          : item
+                                    ),
+                                  }))
+                                }
+                                className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-ink outline-none focus:border-brass/40"
+                              />
+                            </label>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setBrand((prev) => ({
+                                  ...prev,
+                                  wifiNetworks: (prev.wifiNetworks ?? []).filter(
+                                    (_, i) => i !== areaIndex
+                                  ),
+                                }))
+                              }
+                              className="mb-0.5 shrink-0 rounded-xl border border-white/10 px-3 py-2.5 text-xs font-semibold text-ink-soft"
+                            >
+                              {t.brandingWifiRemoveArea}
+                            </button>
+                          </div>
+                          <div className="mt-3 space-y-2">
+                            {area.networks.map((network, networkIndex) => (
+                              <div
+                                key={networkIndex}
+                                className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_1fr_auto]"
+                              >
+                                <label className="block min-w-0">
+                                  <span className="text-xs text-ink-soft/70">
+                                    {t.brandingWifiSsid}
+                                  </span>
+                                  <input
+                                    value={network.ssid}
+                                    maxLength={64}
+                                    autoComplete="off"
+                                    placeholder={t.brandingWifiSsidPlaceholder}
+                                    onChange={(e) =>
+                                      setBrand((prev) => ({
+                                        ...prev,
+                                        wifiNetworks: (prev.wifiNetworks ?? []).map(
+                                          (item, i) =>
+                                            i === areaIndex
+                                              ? {
+                                                  ...item,
+                                                  networks: item.networks.map(
+                                                    (n, ni) =>
+                                                      ni === networkIndex
+                                                        ? {
+                                                            ...n,
+                                                            ssid: e.target.value,
+                                                          }
+                                                        : n
+                                                  ),
+                                                }
+                                              : item
+                                        ),
+                                      }))
+                                    }
+                                    className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-ink outline-none focus:border-brass/40"
+                                  />
+                                </label>
+                                <label className="block min-w-0">
+                                  <span className="text-xs text-ink-soft/70">
+                                    {t.brandingWifiPassword}
+                                  </span>
+                                  <input
+                                    value={network.password}
+                                    maxLength={64}
+                                    autoComplete="off"
+                                    placeholder={t.brandingWifiPasswordPlaceholder}
+                                    onChange={(e) =>
+                                      setBrand((prev) => ({
+                                        ...prev,
+                                        wifiNetworks: (prev.wifiNetworks ?? []).map(
+                                          (item, i) =>
+                                            i === areaIndex
+                                              ? {
+                                                  ...item,
+                                                  networks: item.networks.map(
+                                                    (n, ni) =>
+                                                      ni === networkIndex
+                                                        ? {
+                                                            ...n,
+                                                            password:
+                                                              e.target.value,
+                                                          }
+                                                        : n
+                                                  ),
+                                                }
+                                              : item
+                                        ),
+                                      }))
+                                    }
+                                    className="mt-1.5 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-ink outline-none focus:border-brass/40"
+                                  />
+                                </label>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setBrand((prev) => ({
+                                      ...prev,
+                                      wifiNetworks: (prev.wifiNetworks ?? []).map(
+                                        (item, i) =>
+                                          i === areaIndex
+                                            ? {
+                                                ...item,
+                                                networks: item.networks.filter(
+                                                  (_, ni) => ni !== networkIndex
+                                                ),
+                                              }
+                                            : item
+                                      ),
+                                    }))
+                                  }
+                                  className="shrink-0 rounded-xl border border-white/10 px-2 py-2 text-xs font-semibold text-ink-soft sm:mt-6"
+                                >
+                                  {t.brandingWifiRemoveNetwork}
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                          <button
+                            type="button"
+                            disabled={area.networks.length >= 8}
+                            onClick={() =>
+                              setBrand((prev) => ({
+                                ...prev,
+                                wifiNetworks: (prev.wifiNetworks ?? []).map(
+                                  (item, i) =>
+                                    i === areaIndex
+                                      ? {
+                                          ...item,
+                                          networks: [
+                                            ...item.networks,
+                                            { ssid: "", password: "" },
+                                          ],
+                                        }
+                                      : item
+                                ),
+                              }))
+                            }
+                            className="mt-3 rounded-xl border border-brass/40 px-3 py-2 text-xs font-semibold text-brass disabled:opacity-50"
+                          >
+                            {t.brandingWifiAddNetwork}
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      disabled={(brand.wifiNetworks ?? []).length >= 12}
+                      onClick={() =>
+                        setBrand((prev) => ({
+                          ...prev,
+                          wifiNetworks: [
+                            ...(prev.wifiNetworks ?? []),
+                            {
+                              name: "",
+                              networks: [{ ssid: "", password: "" }],
+                            },
+                          ],
+                        }))
+                      }
+                      className="mt-3 rounded-xl border border-brass/40 px-4 py-2 text-sm font-semibold text-brass disabled:opacity-50"
+                    >
+                      {t.brandingWifiAddArea}
+                    </button>
                   </div>
 
                   <label className="flex items-start justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
