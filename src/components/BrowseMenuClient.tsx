@@ -440,7 +440,7 @@ export function BrowseMenuClient({
 
           {/* Bottom ~60% — dark sheet; logo half overlaps the photo */}
           <div
-            className={`relative z-10 -mt-4 flex min-h-0 basis-0 flex-[3] flex-col overflow-hidden rounded-t-[1.75rem] px-5 pb-2 pt-0 shadow-[0_-20px_40px_rgba(0,0,0,0.45)] ${guestLowerPageClass}`}
+            className={`relative z-10 -mt-4 flex min-h-0 basis-0 flex-[3] flex-col rounded-t-[1.75rem] px-5 pb-2 pt-0 shadow-[0_-20px_40px_rgba(0,0,0,0.45)] ${guestLowerPageClass}`}
             style={{ backgroundColor: lowerColor }}
           >
             <GuestLowerBackdrop className="rounded-t-[1.75rem]" />
