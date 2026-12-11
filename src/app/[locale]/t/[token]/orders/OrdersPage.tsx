@@ -10,6 +10,10 @@ import { formatPrice } from "@/lib/utils";
 import { useLiveEvents } from "@/hooks/useLiveEvents";
 import { useCart } from "@/components/CartProvider";
 import { useGuestAuth } from "@/components/GuestAuthProvider";
+import {
+  GuestLowerBackdrop,
+  guestLowerPageClass,
+} from "@/components/GuestLowerBackdrop";
 
 type Props = {
   locale: string;
@@ -381,7 +385,8 @@ export default function OrdersPage({ locale, token }: Props) {
 
   if (paidThanks || leftThanks) {
     return (
-      <div className="guest-shell relative flex min-h-full flex-col items-center justify-center px-6 pb-24">
+      <div className={`guest-shell flex min-h-full flex-col items-center justify-center px-6 pb-24 ${guestLowerPageClass}`}>
+        <GuestLowerBackdrop />
         <QikTikLogo className="absolute top-3 end-5 z-10" />
         <div className="guest-panel w-full max-w-md rounded-3xl p-6 text-center animate-rise">
           <p className="font-display text-3xl font-semibold text-ink">
@@ -398,7 +403,8 @@ export default function OrdersPage({ locale, token }: Props) {
   }
 
   return (
-    <div className="guest-shell pb-24">
+    <div className={`guest-shell pb-24 ${guestLowerPageClass}`}>
+      <GuestLowerBackdrop />
       <header className="px-5 pb-2 pt-6 animate-rise">
         <div className="relative flex items-start gap-3 pe-28">
           <div className="min-w-0">

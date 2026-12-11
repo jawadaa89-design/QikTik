@@ -8,6 +8,10 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { QikTikLogo } from "@/components/QikTikLogo";
 import { VenueLogo } from "@/components/VenueLogo";
 import { useVenueName, useVenueSlug } from "@/components/VenueProvider";
+import {
+  GuestLowerBackdrop,
+  guestLowerPageClass,
+} from "@/components/GuestLowerBackdrop";
 
 export default function OrderTablePage() {
   const tMenu = useTranslations("menu");
@@ -69,7 +73,8 @@ export default function OrderTablePage() {
   }
 
   return (
-    <main className="guest-shell relative flex min-h-full flex-col px-5 pb-8 pt-8">
+    <main className={`guest-shell flex min-h-full flex-col px-5 pb-8 pt-8 ${guestLowerPageClass}`}>
+      <GuestLowerBackdrop />
       <div className="relative mb-2 min-h-10">
         <LanguageSwitcher className="absolute start-0 top-0 z-10 shrink-0" />
         <QikTikLogo className="absolute end-0 top-0 z-10" />

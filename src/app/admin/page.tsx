@@ -298,6 +298,7 @@ export default function AdminPage() {
         body: JSON.stringify({
           accentColor: brand.accentColor,
           backgroundColor: brand.backgroundColor,
+          lowerBackgroundColor: brand.lowerBackgroundColor || "#141414",
           surfaceColor: brand.surfaceColor,
           textColor: brand.textColor,
           billEstimateEnabled: brand.billEstimateEnabled !== false,
@@ -2236,6 +2237,38 @@ export default function AdminPage() {
                     </label>
                   ))}
                 </div>
+
+                <label className="mt-3 block">
+                  <span className="text-xs text-ink-soft/70">
+                    {t.brandingLowerBackground}
+                  </span>
+                  <p className="mt-0.5 text-xs text-ink-soft/50">
+                    {t.brandingLowerBackgroundHint}
+                  </p>
+                  <div className="mt-1.5 flex items-center gap-2">
+                    <input
+                      type="color"
+                      value={brand.lowerBackgroundColor || "#141414"}
+                      onChange={(e) =>
+                        setBrand((prev) => ({
+                          ...prev,
+                          lowerBackgroundColor: e.target.value,
+                        }))
+                      }
+                      className="h-10 w-10 cursor-pointer rounded-lg border border-white/10 bg-transparent p-0.5"
+                    />
+                    <input
+                      value={brand.lowerBackgroundColor || "#141414"}
+                      onChange={(e) =>
+                        setBrand((prev) => ({
+                          ...prev,
+                          lowerBackgroundColor: e.target.value,
+                        }))
+                      }
+                      className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/[0.04] px-2 py-2 font-mono text-xs text-ink outline-none focus:border-brass/40"
+                    />
+                  </div>
+                </label>
 
                 <label className="mt-4 flex items-start justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
                   <div className="min-w-0">

@@ -10,6 +10,8 @@ export type VenueBrand = {
   tagline: string;
   accentColor: string;
   backgroundColor: string;
+  /** Tint behind the menu button and other guest boxes, over the dimmed photo. */
+  lowerBackgroundColor: string;
   surfaceColor: string;
   textColor: string;
   /** Guest contact / social — shown on digital menu when non-empty */
@@ -44,6 +46,7 @@ export const DEFAULT_VENUE_BRAND: VenueBrand = {
   tagline: "",
   accentColor: "#c4a35a",
   backgroundColor: "#0c110f",
+  lowerBackgroundColor: "#141414",
   surfaceColor: "#141a17",
   textColor: "#f2efe8",
   phone: null,
@@ -248,6 +251,7 @@ export function brandFromVenue(
   > & {
     billEstimateEnabled?: boolean;
     tagline?: string | null;
+    lowerBackgroundColor?: string | null;
     membersClubUrl?: string | null;
     wifiSsid?: string | null;
     wifiPassword?: string | null;
@@ -276,6 +280,10 @@ export function brandFromVenue(
     backgroundColor: normalizeHexColor(
       venue.backgroundColor,
       DEFAULT_VENUE_BRAND.backgroundColor
+    ),
+    lowerBackgroundColor: normalizeHexColor(
+      venue.lowerBackgroundColor || DEFAULT_VENUE_BRAND.lowerBackgroundColor,
+      DEFAULT_VENUE_BRAND.lowerBackgroundColor
     ),
     surfaceColor: normalizeHexColor(
       venue.surfaceColor,
@@ -400,6 +408,7 @@ export function brandCssVars(brand: VenueBrand): Record<string, string> {
   return {
     "--brand-accent": brand.accentColor,
     "--brand-bg": brand.backgroundColor,
+    "--brand-lower": brand.lowerBackgroundColor || "#141414",
     "--brand-surface": brand.surfaceColor,
     "--brand-text": brand.textColor,
     "--color-brass": brand.accentColor,

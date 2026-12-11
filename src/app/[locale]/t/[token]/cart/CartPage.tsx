@@ -8,6 +8,10 @@ import { useCart, lineUnitPrice } from "@/components/CartProvider";
 import { useGuestAuth } from "@/components/GuestAuthProvider";
 import { QikTikLogo } from "@/components/QikTikLogo";
 import { formatPrice } from "@/lib/utils";
+import {
+  GuestLowerBackdrop,
+  guestLowerPageClass,
+} from "@/components/GuestLowerBackdrop";
 
 type Props = {
   locale: string;
@@ -51,7 +55,8 @@ export default function CartPage({ locale, token }: Props) {
   }
 
   return (
-    <div className="guest-shell pb-24">
+    <div className={`guest-shell pb-24 ${guestLowerPageClass}`}>
+      <GuestLowerBackdrop />
       <header className="px-5 pb-4 pt-6 animate-rise">
         <div className="relative flex items-start gap-3 pe-28">
           <Link

@@ -34,6 +34,7 @@ const optionalContact = z
 const brandingSchema = z.object({
   accentColor: hex.optional(),
   backgroundColor: hex.optional(),
+  lowerBackgroundColor: hex.optional(),
   surfaceColor: hex.optional(),
   textColor: hex.optional(),
   billEstimateEnabled: z.boolean().optional(),
@@ -146,6 +147,7 @@ export async function PATCH(req: NextRequest) {
   const data: {
     accentColor?: string;
     backgroundColor?: string;
+    lowerBackgroundColor?: string;
     surfaceColor?: string;
     textColor?: string;
     billEstimateEnabled?: boolean;
@@ -187,6 +189,14 @@ export async function PATCH(req: NextRequest) {
         ? parsed.data.backgroundColor
         : `#${parsed.data.backgroundColor}`,
       DEFAULT_VENUE_BRAND.backgroundColor
+    );
+  }
+  if (parsed.data.lowerBackgroundColor != null) {
+    data.lowerBackgroundColor = normalizeHexColor(
+      parsed.data.lowerBackgroundColor.startsWith("#")
+        ? parsed.data.lowerBackgroundColor
+        : `#${parsed.data.lowerBackgroundColor}`,
+      DEFAULT_VENUE_BRAND.lowerBackgroundColor
     );
   }
   if (parsed.data.surfaceColor != null) {

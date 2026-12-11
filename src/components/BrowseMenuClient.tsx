@@ -12,6 +12,10 @@ import { QikTikLogo } from "@/components/QikTikLogo";
 import { VenueLogo } from "@/components/VenueLogo";
 import { VenueContactIcons } from "@/components/VenueContactIcons";
 import { GoogleRatingBadge } from "@/components/GoogleRatingBadge";
+import {
+  GuestLowerBackdrop,
+  guestLowerPageClass,
+} from "@/components/GuestLowerBackdrop";
 import { useBillEstimate } from "@/hooks/useBillEstimate";
 import { formatPrice } from "@/lib/utils";
 import { useVenueSlug } from "@/components/VenueProvider";
@@ -74,7 +78,8 @@ export function BrowseMenuClient({
   const locale = useLocale() as Locale;
   const venueSlug = useVenueSlug();
   const heroSrc = useVenueHeroSrc();
-  const { billEstimateEnabled, tagline } = useVenueBrand();
+  const { billEstimateEnabled, tagline, lowerBackgroundColor } = useVenueBrand();
+  const lowerColor = lowerBackgroundColor || "#141414";
   const estimateOn = billEstimateEnabled !== false;
   const {
     lines: estimateLines,
@@ -404,11 +409,12 @@ export function BrowseMenuClient({
     >
       {/* Stage landing always stays; menu opens below Call waiter */}
       <header
-        className={`relative isolate animate-rise overflow-hidden bg-[#141414] ${
+        className={`relative isolate animate-rise overflow-hidden ${
           menuOpen
             ? "min-h-[var(--app-height,100svh)]"
             : "flex h-full min-h-0 flex-1 flex-col"
         }`}
+        style={{ backgroundColor: lowerColor }}
       >
         <div
           className={`relative z-10 flex flex-col ${
@@ -433,16 +439,21 @@ export function BrowseMenuClient({
           </div>
 
           {/* Bottom ~60% — dark sheet; logo half overlaps the photo */}
-          <div className="relative z-10 -mt-4 flex min-h-0 basis-0 flex-[3] flex-col rounded-t-[1.75rem] bg-[#141414] px-5 pb-2 pt-0 shadow-[0_-20px_40px_rgba(0,0,0,0.45)]">
-            <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-white/25" />
+          <div
+            className={`relative z-10 -mt-4 flex min-h-0 basis-0 flex-[3] flex-col overflow-hidden rounded-t-[1.75rem] px-5 pb-2 pt-0 shadow-[0_-20px_40px_rgba(0,0,0,0.45)] ${guestLowerPageClass}`}
+            style={{ backgroundColor: lowerColor }}
+          >
+            <GuestLowerBackdrop className="rounded-t-[1.75rem]" />
+            <div className="relative z-10 mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-white/25" />
 
-            <div className="flex min-h-0 flex-1 flex-col">
+            <div className="relative z-10 flex min-h-0 flex-1 flex-col">
               <div className="-mt-[4.75rem] flex shrink-0 flex-col items-center text-center">
                 <VenueLogo
                   alt={venueName}
                   width={176}
                   height={176}
-                  className="relative z-20 h-[9.5rem] w-[9.5rem] rounded-full object-cover shadow-[0_16px_40px_rgba(0,0,0,0.55)] ring-[3px] ring-brass/85 ring-offset-2 ring-offset-[#141414]"
+                  className="relative z-20 h-[9.5rem] w-[9.5rem] rounded-full object-cover shadow-[0_16px_40px_rgba(0,0,0,0.55)] ring-[3px] ring-brass/85 ring-offset-2"
+                  style={{ ["--tw-ring-offset-color" as string]: lowerColor }}
                   priority
                 />
                 <h1 className="mt-2 font-display text-[1.6rem] font-semibold leading-tight tracking-tight text-ink">
@@ -469,8 +480,10 @@ export function BrowseMenuClient({
       {menuOpen ? (
         <div
           ref={menuSectionRef}
-          className="border-t border-white/10 bg-[#0c110f]"
+          className={`relative isolate overflow-hidden border-t border-white/10 ${guestLowerPageClass}`}
+          style={{ backgroundColor: lowerColor }}
         >
+          <GuestLowerBackdrop />
           {comingSoon ? (
             <section className="flex flex-col items-center px-5 py-16 text-center">
               <p className="font-display text-2xl font-semibold text-ink animate-rise">
@@ -493,7 +506,10 @@ export function BrowseMenuClient({
               </div>
 
               {categories.length > 0 ? (
-                <div className="sticky top-0 z-30 border-b border-white/5 bg-[#0c110f]/95 px-4 py-3 backdrop-blur-md">
+                <div
+                  className="sticky top-0 z-30 border-b border-white/5 px-4 py-3 backdrop-blur-md"
+                  style={{ backgroundColor: `${lowerColor}f2` }}
+                >
                   <div className="flex gap-2 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     {categories.map((cat) => {
                       const on = activeCategory === cat.id;

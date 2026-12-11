@@ -141,6 +141,8 @@ model Venue {
   accentColor       String   @default("#c4a35a") @map("accent_color")
   /** Page / shell background */
   backgroundColor   String   @default("#0c110f") @map("background_color")
+  /** Lower guest area behind the menu and action boxes, tinted over the dimmed photo */
+  lowerBackgroundColor String @default("#141414") @map("lower_background_color")
   /** Cards / panels */
   surfaceColor      String   @default("#141a17") @map("surface_color")
   /** Primary text */

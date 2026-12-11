@@ -702,6 +702,8 @@ export type AdminMessages = {
   brandingHeroUploadError: string;
   brandingAccent: string;
   brandingBackground: string;
+  brandingLowerBackground: string;
+  brandingLowerBackgroundHint: string;
   brandingSurface: string;
   brandingText: string;
   brandingGuestLinks: string;
@@ -902,6 +904,9 @@ const adminEn: AdminMessages = {
   brandingHeroUploadError: "Could not upload the guest home photo.",
   brandingAccent: "Accent",
   brandingBackground: "Background",
+  brandingLowerBackground: "Lower background",
+  brandingLowerBackgroundHint:
+    "Color behind the menu button and the other home boxes. The venue photo shows there at low brightness.",
   brandingSurface: "Surface",
   brandingText: "Text",
   brandingGuestLinks: "Guest menu icons",
@@ -1128,6 +1133,9 @@ const adminAr: AdminMessages = {
   brandingHeroUploadError: "تعذر رفع صورة الصفحة الرئيسية.",
   brandingAccent: "لون التمييز",
   brandingBackground: "الخلفية",
+  brandingLowerBackground: "خلفية الجزء السفلي",
+  brandingLowerBackgroundHint:
+    "اللون خلف زر القائمة وباقي مربعات الصفحة الرئيسية. تظهر صورة المكان هناك بإضاءة منخفضة.",
   brandingSurface: "السطح",
   brandingText: "النص",
   brandingGuestLinks: "أيقونات قائمة الضيوف",
@@ -1354,6 +1362,9 @@ const adminHe: AdminMessages = {
   brandingHeroUploadError: "לא ניתן להעלות את תמונת דף הבית.",
   brandingAccent: "הדגשה",
   brandingBackground: "רקע",
+  brandingLowerBackground: "רקע החלק התחתון",
+  brandingLowerBackgroundHint:
+    "הצבע מאחורי כפתור התפריט ושאר התיבות בדף הבית. תמונת המקום מוצגת שם בבהירות נמוכה.",
   brandingSurface: "משטח",
   brandingText: "טקסט",
   brandingGuestLinks: "אייקונים בתפריט האורחים",
@@ -1580,6 +1591,9 @@ const adminRu: AdminMessages = {
   brandingHeroUploadError: "Не удалось загрузить фото главной.",
   brandingAccent: "Акцент",
   brandingBackground: "Фон",
+  brandingLowerBackground: "Нижний фон",
+  brandingLowerBackgroundHint:
+    "Цвет за кнопкой меню и другими блоками на главной. Фото заведения показывается там с низкой яркостью.",
   brandingSurface: "Поверхность",
   brandingText: "Текст",
   brandingGuestLinks: "Иконки гостевого меню",

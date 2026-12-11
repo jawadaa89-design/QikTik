@@ -4,6 +4,10 @@ import { useLocale, useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { CallWaiterBellIcon } from "@/components/CallWaiterBellIcon";
+import {
+  GuestLowerBackdrop,
+  guestLowerPageClass,
+} from "@/components/GuestLowerBackdrop";
 import { useFeatures } from "@/components/FeaturesProvider";
 import { GuestBackHome } from "@/components/GuestBackHome";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -669,9 +673,10 @@ export default function PickupWaitingPage() {
 
   return (
     <main
-      className="guest-shell relative flex min-h-full flex-col px-5 pb-10 pt-8"
+      className={`guest-shell flex min-h-full flex-col px-5 pb-10 pt-8 ${guestLowerPageClass}`}
       onPointerDown={primeGuestPickupAudio}
     >
+      <GuestLowerBackdrop />
       <div className="relative mb-2 min-h-10">
         <LanguageSwitcher className="absolute start-0 top-0 z-10 shrink-0" />
         <QikTikLogo className="absolute end-0 top-0 z-10" />
