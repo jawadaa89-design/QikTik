@@ -4,6 +4,8 @@ export type VenueBrand = {
   logoUrl: string | null;
   /** Full-bleed guest home atmosphere photo */
   heroImageUrl: string | null;
+  /** Separate lower-area photo. Empty uses the guest home photo. */
+  lowerBackgroundImageUrl: string | null;
   /** Guest menu bill-estimate (“add to bill”) controls */
   billEstimateEnabled: boolean;
   /** Guest home line under the restaurant name. Empty = default translation. */
@@ -42,6 +44,7 @@ export type VenueBrand = {
 export const DEFAULT_VENUE_BRAND: VenueBrand = {
   logoUrl: null,
   heroImageUrl: null,
+  lowerBackgroundImageUrl: null,
   billEstimateEnabled: true,
   tagline: "",
   accentColor: "#c4a35a",
@@ -252,6 +255,7 @@ export function brandFromVenue(
     billEstimateEnabled?: boolean;
     tagline?: string | null;
     lowerBackgroundColor?: string | null;
+    lowerBackgroundImageUrl?: string | null;
     membersClubUrl?: string | null;
     wifiSsid?: string | null;
     wifiPassword?: string | null;
@@ -271,6 +275,7 @@ export function brandFromVenue(
   return {
     logoUrl: venue.logoUrl?.trim() || null,
     heroImageUrl: venue.heroImageUrl?.trim() || null,
+    lowerBackgroundImageUrl: venue.lowerBackgroundImageUrl?.trim() || null,
     billEstimateEnabled: venue.billEstimateEnabled !== false,
     tagline: venue.tagline?.trim() || "",
     accentColor: normalizeHexColor(
@@ -327,6 +332,13 @@ export const DEFAULT_VENUE_HERO = "/venue-hero-default.jpg?v=c4";
 /** Guest home hero photo — venue upload, else shared Photo Stage default. */
 export function venueHeroSrc(brand: VenueBrand | null | undefined): string {
   return brand?.heroImageUrl?.trim() || DEFAULT_VENUE_HERO;
+}
+
+/** Lower guest area photo — its own upload, else the guest home photo. */
+export function venueLowerBackgroundSrc(
+  brand: VenueBrand | null | undefined
+): string {
+  return brand?.lowerBackgroundImageUrl?.trim() || venueHeroSrc(brand);
 }
 
 /** Home-screen / PWA display name when saving the guest main link. */

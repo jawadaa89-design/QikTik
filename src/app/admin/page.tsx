@@ -118,6 +118,8 @@ export default function AdminPage() {
   const [brandLogoPreview, setBrandLogoPreview] = useState<string | null>(null);
   const [brandHeroFile, setBrandHeroFile] = useState<File | null>(null);
   const [brandHeroPreview, setBrandHeroPreview] = useState<string | null>(null);
+  const [brandLowerFile, setBrandLowerFile] = useState<File | null>(null);
+  const [brandLowerPreview, setBrandLowerPreview] = useState<string | null>(null);
   const [brandBusy, setBrandBusy] = useState(false);
   const [brandMsg, setBrandMsg] = useState<string | null>(null);
   const [googleBusy, setGoogleBusy] = useState(false);
@@ -241,6 +243,8 @@ export default function AdminPage() {
         setBrandLogoFile(null);
         setBrandHeroPreview(next.heroImageUrl || null);
         setBrandHeroFile(null);
+        setBrandLowerPreview(next.lowerBackgroundImageUrl || null);
+        setBrandLowerFile(null);
       }
     } catch {
       /* transient */
@@ -289,6 +293,28 @@ export default function AdminPage() {
           }));
           setBrandHeroPreview(heroData.heroImageUrl);
           setBrandHeroFile(null);
+        }
+      }
+
+      if (brandLowerFile) {
+        const form = new FormData();
+        form.set("file", brandLowerFile);
+        const lowerRes = await fetch("/api/v1/admin/venue/lower-background", {
+          method: "POST",
+          body: form,
+        });
+        if (!lowerRes.ok) {
+          setBrandMsg(t.brandingLowerPhotoUploadError);
+          return;
+        }
+        const lowerData = await lowerRes.json();
+        if (lowerData.lowerBackgroundImageUrl) {
+          setBrand((prev) => ({
+            ...prev,
+            lowerBackgroundImageUrl: lowerData.lowerBackgroundImageUrl,
+          }));
+          setBrandLowerPreview(lowerData.lowerBackgroundImageUrl);
+          setBrandLowerFile(null);
         }
       }
 
@@ -2237,6 +2263,86 @@ export default function AdminPage() {
                     </label>
                   ))}
                 </div>
+
+                <label className="mt-3 block">
+                  <span className="text-xs font-semibold text-ink-soft">
+                    {t.brandingLowerPhoto}
+                  </span>
+                  <p className="mt-0.5 text-xs text-ink-soft/50">
+                    {t.brandingLowerPhotoHint}
+                  </p>
+                  <div className="mt-2 flex flex-wrap items-center gap-4">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={
+                        brandLowerFile
+                          ? URL.createObjectURL(brandLowerFile)
+                          : brandLowerPreview ||
+                            brand.lowerBackgroundImageUrl ||
+                            brandHeroPreview ||
+                            brand.heroImageUrl ||
+                            DEFAULT_VENUE_HERO
+                      }
+                      alt=""
+                      width={64}
+                      height={64}
+                      className="h-16 w-16 rounded-full object-cover"
+                      style={{ border: `2px solid ${brand.accentColor}` }}
+                    />
+                    <div className="flex flex-wrap items-center gap-2">
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp,image/gif"
+                        className="text-sm text-ink-soft file:me-3 file:rounded-lg file:border-0 file:bg-brass/20 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-brass"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0] ?? null;
+                          setBrandLowerFile(file);
+                        }}
+                      />
+                      {(brandLowerPreview ||
+                        brand.lowerBackgroundImageUrl ||
+                        brandLowerFile) && (
+                        <button
+                          type="button"
+                          disabled={brandBusy}
+                          onClick={() => {
+                            void (async () => {
+                              setBrandBusy(true);
+                              setBrandMsg(null);
+                              try {
+                                if (brandLowerFile) {
+                                  setBrandLowerFile(null);
+                                  setBrandBusy(false);
+                                  return;
+                                }
+                                const res = await fetch(
+                                  "/api/v1/admin/venue/lower-background",
+                                  { method: "DELETE" }
+                                );
+                                if (!res.ok) {
+                                  setBrandMsg(t.brandingLowerPhotoUploadError);
+                                  return;
+                                }
+                                setBrand((prev) => ({
+                                  ...prev,
+                                  lowerBackgroundImageUrl: null,
+                                }));
+                                setBrandLowerPreview(null);
+                              } catch {
+                                setBrandMsg(t.brandingLowerPhotoUploadError);
+                              } finally {
+                                setBrandBusy(false);
+                              }
+                            })();
+                          }}
+                          className="rounded-lg border border-white/15 px-3 py-1.5 text-xs font-semibold text-ink-soft"
+                        >
+                          {t.brandingHeroClear}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </label>
 
                 <label className="mt-3 block">
                   <span className="text-xs text-ink-soft/70">

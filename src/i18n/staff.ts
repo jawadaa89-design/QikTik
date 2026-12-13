@@ -704,6 +704,9 @@ export type AdminMessages = {
   brandingBackground: string;
   brandingLowerBackground: string;
   brandingLowerBackgroundHint: string;
+  brandingLowerPhoto: string;
+  brandingLowerPhotoHint: string;
+  brandingLowerPhotoUploadError: string;
   brandingSurface: string;
   brandingText: string;
   brandingGuestLinks: string;
@@ -897,16 +900,20 @@ const adminEn: AdminMessages = {
   brandingTaglineHint: "Shown on the guest home under the restaurant name. Leave blank for the default.",
   brandingTaglinePlaceholder: "Cafe & Coffee House",
   brandingLogo: "Logo",
-  brandingHero: "Guest home photo",
+  brandingHero: "Top background photo",
   brandingHeroHint:
-    "Full-bleed cafe / venue photo on the guest main page. Wide landscape works best.",
+    "Full-bleed cafe / venue photo at the top of the guest main page. Wide landscape works best.",
   brandingHeroClear: "Remove photo",
   brandingHeroUploadError: "Could not upload the guest home photo.",
   brandingAccent: "Accent",
   brandingBackground: "Background",
   brandingLowerBackground: "Lower background",
   brandingLowerBackgroundHint:
-    "Color behind the menu button and the other home boxes. The venue photo shows there at low brightness.",
+    "Color behind the menu button and the other home boxes. The lower photo shows there at low brightness.",
+  brandingLowerPhoto: "Lower background photo",
+  brandingLowerPhotoHint:
+    "Separate photo behind the menu button and the other home boxes. Leave empty to use the top background photo.",
+  brandingLowerPhotoUploadError: "Could not upload the lower background photo.",
   brandingSurface: "Surface",
   brandingText: "Text",
   brandingGuestLinks: "Guest menu icons",
@@ -1126,7 +1133,7 @@ const adminAr: AdminMessages = {
   brandingTaglineHint: "يظهر في الصفحة الرئيسية للضيوف تحت اسم المطعم. اتركه فارغًا للافتراضي.",
   brandingTaglinePlaceholder: "مقهى وبيت قهوة",
   brandingLogo: "الشعار",
-  brandingHero: "صورة الصفحة الرئيسية للضيوف",
+  brandingHero: "صورة الخلفية العلوية",
   brandingHeroHint:
     "صورة واسعة للمطعم تظهر أعلى الصفحة الرئيسية للضيوف. يُفضّل منظر أفقي.",
   brandingHeroClear: "إزالة الصورة",
@@ -1135,7 +1142,11 @@ const adminAr: AdminMessages = {
   brandingBackground: "الخلفية",
   brandingLowerBackground: "خلفية الجزء السفلي",
   brandingLowerBackgroundHint:
-    "اللون خلف زر القائمة وباقي مربعات الصفحة الرئيسية. تظهر صورة المكان هناك بإضاءة منخفضة.",
+    "اللون خلف زر القائمة وباقي مربعات الصفحة الرئيسية. تظهر صورة الجزء السفلي هناك بإضاءة منخفضة.",
+  brandingLowerPhoto: "صورة الخلفية السفلية",
+  brandingLowerPhotoHint:
+    "صورة مستقلة خلف زر القائمة وباقي مربعات الصفحة الرئيسية. اتركها فارغة لاستخدام صورة الخلفية العلوية.",
+  brandingLowerPhotoUploadError: "تعذر رفع صورة الخلفية السفلية.",
   brandingSurface: "السطح",
   brandingText: "النص",
   brandingGuestLinks: "أيقونات قائمة الضيوف",
@@ -1355,7 +1366,7 @@ const adminHe: AdminMessages = {
   brandingTaglineHint: "מוצג בדף הבית לאורחים מתחת לשם המסעדה. השאירו ריק לברירת המחדל.",
   brandingTaglinePlaceholder: "בית קפה",
   brandingLogo: "לוגו",
-  brandingHero: "תמונת דף הבית לאורחים",
+  brandingHero: "תמונת הרקע העליון",
   brandingHeroHint:
     "תמונת אווירה רחבה של המקום בראש דף הבית לאורחים. לרוחב עובד הכי טוב.",
   brandingHeroClear: "הסרת תמונה",
@@ -1364,7 +1375,11 @@ const adminHe: AdminMessages = {
   brandingBackground: "רקע",
   brandingLowerBackground: "רקע החלק התחתון",
   brandingLowerBackgroundHint:
-    "הצבע מאחורי כפתור התפריט ושאר התיבות בדף הבית. תמונת המקום מוצגת שם בבהירות נמוכה.",
+    "הצבע מאחורי כפתור התפריט ושאר התיבות בדף הבית. תמונת החלק התחתון מוצגת שם בבהירות נמוכה.",
+  brandingLowerPhoto: "תמונת הרקע התחתון",
+  brandingLowerPhotoHint:
+    "תמונה נפרדת מאחורי כפתור התפריט ושאר התיבות בדף הבית. השאירו ריק כדי להשתמש בתמונת הרקע העליון.",
+  brandingLowerPhotoUploadError: "לא ניתן להעלות את תמונת הרקע התחתון.",
   brandingSurface: "משטח",
   brandingText: "טקסט",
   brandingGuestLinks: "אייקונים בתפריט האורחים",
@@ -1584,16 +1599,20 @@ const adminRu: AdminMessages = {
   brandingTaglineHint: "Показывается на главной для гостей под названием. Оставьте пустым для значения по умолчанию.",
   brandingTaglinePlaceholder: "Кафе",
   brandingLogo: "Логотип",
-  brandingHero: "Фото главной для гостей",
+  brandingHero: "Фото верхнего фона",
   brandingHeroHint:
-    "Широкое атмосферное фото заведения на главной странице гостей. Лучше горизонтальный кадр.",
+    "Широкое атмосферное фото заведения в верхней части главной страницы гостей. Лучше горизонтальный кадр.",
   brandingHeroClear: "Удалить фото",
   brandingHeroUploadError: "Не удалось загрузить фото главной.",
   brandingAccent: "Акцент",
   brandingBackground: "Фон",
   brandingLowerBackground: "Нижний фон",
   brandingLowerBackgroundHint:
-    "Цвет за кнопкой меню и другими блоками на главной. Фото заведения показывается там с низкой яркостью.",
+    "Цвет за кнопкой меню и другими блоками на главной. Нижнее фото показывается там с низкой яркостью.",
+  brandingLowerPhoto: "Фото нижнего фона",
+  brandingLowerPhotoHint:
+    "Отдельное фото за кнопкой меню и другими блоками на главной. Оставьте пустым, чтобы использовать фото верхнего фона.",
+  brandingLowerPhotoUploadError: "Не удалось загрузить фото нижнего фона.",
   brandingSurface: "Поверхность",
   brandingText: "Текст",
   brandingGuestLinks: "Иконки гостевого меню",

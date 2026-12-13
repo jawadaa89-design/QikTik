@@ -1,13 +1,16 @@
 "use client";
 
-import { useVenueBrand, useVenueHeroSrc } from "@/components/VenueThemeProvider";
+import {
+  useVenueBrand,
+  useVenueLowerBackgroundSrc,
+} from "@/components/VenueThemeProvider";
 
-/** Dimmed venue photo tinted with the branding lower-background color. */
+/** Dimmed lower-area photo tinted with the branding lower-background color. */
 export function GuestLowerBackdrop({ className = "" }: { className?: string }) {
   const brand = useVenueBrand();
-  const heroSrc = useVenueHeroSrc();
+  const lowerSrc = useVenueLowerBackgroundSrc();
   const color = brand.lowerBackgroundColor || "#141414";
-  const safeSrc = heroSrc.replace(/["\\]/g, "");
+  const safeSrc = lowerSrc.replace(/["\\]/g, "");
 
   return (
     <div

@@ -87,6 +87,21 @@ export async function storeVenueHeroImage(
   );
 }
 
+/** Store the separate lower-area guest background photo. */
+export async function storeVenueLowerBackgroundImage(
+  venueId: string,
+  file: File
+): Promise<string> {
+  const ext = extForType(file.type);
+  const filename = `lower-${Date.now()}.${ext}`;
+  return storePublicImage(
+    `venues/${venueId}/${filename}`,
+    path.join("uploads", "venues", venueId),
+    filename,
+    file
+  );
+}
+
 /**
  * Store menu item photo per venue (survives redeploy when Blob token is set).
  */

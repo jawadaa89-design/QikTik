@@ -104,6 +104,18 @@ const brandingSchema = z.object({
     )
     .nullable()
     .optional(),
+  lowerBackgroundImageUrl: z
+    .string()
+    .trim()
+    .refine(
+      (v) =>
+        v.startsWith("/") ||
+        v.startsWith("http://") ||
+        v.startsWith("https://"),
+      "Expected absolute URL or /path"
+    )
+    .nullable()
+    .optional(),
 });
 
 /** GET /api/v1/admin/venue/branding — current venue branding. */
@@ -173,6 +185,7 @@ export async function PATCH(req: NextRequest) {
     googleRatingUpdatedAt?: Date;
     logoUrl?: string | null;
     heroImageUrl?: string | null;
+    lowerBackgroundImageUrl?: string | null;
   } = {};
 
   if (parsed.data.accentColor != null) {
@@ -220,6 +233,9 @@ export async function PATCH(req: NextRequest) {
   }
   if (parsed.data.heroImageUrl !== undefined) {
     data.heroImageUrl = parsed.data.heroImageUrl;
+  }
+  if (parsed.data.lowerBackgroundImageUrl !== undefined) {
+    data.lowerBackgroundImageUrl = parsed.data.lowerBackgroundImageUrl;
   }
   if (parsed.data.phone !== undefined) {
     data.phone = parsed.data.phone;

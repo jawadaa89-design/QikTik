@@ -14,6 +14,7 @@ import {
   DEFAULT_VENUE_BRAND,
   venueHeroSrc,
   venueLogoSrc,
+  venueLowerBackgroundSrc,
   type VenueBrand,
 } from "@/lib/venue-brand";
 
@@ -21,12 +22,14 @@ type VenueThemeContextValue = {
   brand: VenueBrand;
   logoSrc: string;
   heroSrc: string;
+  lowerBackgroundSrc: string;
 };
 
 const VenueThemeContext = createContext<VenueThemeContextValue>({
   brand: DEFAULT_VENUE_BRAND,
   logoSrc: "/logo.png",
   heroSrc: "/venue-hero-default.jpg?v=c4",
+  lowerBackgroundSrc: "/venue-hero-default.jpg?v=c4",
 });
 
 export function VenueThemeProvider({
@@ -39,9 +42,10 @@ export function VenueThemeProvider({
   const brand = brandProp ?? DEFAULT_VENUE_BRAND;
   const logoSrc = venueLogoSrc(brand);
   const heroSrc = venueHeroSrc(brand);
+  const lowerBackgroundSrc = venueLowerBackgroundSrc(brand);
   const value = useMemo(
-    () => ({ brand, logoSrc, heroSrc }),
-    [brand, logoSrc, heroSrc]
+    () => ({ brand, logoSrc, heroSrc, lowerBackgroundSrc }),
+    [brand, logoSrc, heroSrc, lowerBackgroundSrc]
   );
 
   useEffect(() => {
@@ -160,6 +164,11 @@ export function useVenueLogoSrc(): string {
 /** Guest home atmosphere photo (venue upload or shared default). */
 export function useVenueHeroSrc(): string {
   return useContext(VenueThemeContext).heroSrc;
+}
+
+/** Lower guest area photo, independent from the top guest home photo. */
+export function useVenueLowerBackgroundSrc(): string {
+  return useContext(VenueThemeContext).lowerBackgroundSrc;
 }
 
 /** Server-safe serialize for passing brand into client provider. */

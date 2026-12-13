@@ -143,6 +143,8 @@ model Venue {
   backgroundColor   String   @default("#0c110f") @map("background_color")
   /** Lower guest area behind the menu and action boxes, tinted over the dimmed photo */
   lowerBackgroundColor String @default("#141414") @map("lower_background_color")
+  /** Separate lower-area photo. Empty falls back to the guest home photo. */
+  lowerBackgroundImageUrl String? @map("lower_background_image_url")
   /** Cards / panels */
   surfaceColor      String   @default("#141a17") @map("surface_color")
   /** Primary text */
