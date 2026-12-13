@@ -150,6 +150,7 @@ export default function AdminPage() {
   const [newImagePreview, setNewImagePreview] = useState<string | null>(null);
   const [createBusy, setCreateBusy] = useState(false);
   const [editCategoryId, setEditCategoryId] = useState<string | null>(null);
+  const [categoryOrderBusy, setCategoryOrderBusy] = useState(false);
   const [editCategoryName, setEditCategoryName] = useState("");
   const [newExtraName, setNewExtraName] = useState("");
   const [newExtraPrice, setNewExtraPrice] = useState("");
@@ -614,6 +615,21 @@ export default function AdminPage() {
       }
     } finally {
       setCreateBusy(false);
+    }
+  }
+
+  async function moveCategory(categoryId: string, direction: "up" | "down") {
+    if (categoryOrderBusy) return;
+    setCategoryOrderBusy(true);
+    try {
+      const res = await fetch("/api/v1/admin/menu", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "category-order", categoryId, direction }),
+      });
+      if (res.ok) await loadMenu();
+    } finally {
+      setCategoryOrderBusy(false);
     }
   }
 
@@ -1409,6 +1425,40 @@ export default function AdminPage() {
                           {t.editCategory}
                         </button>
                       )}
+                      {(() => {
+                        const siblings = menu.filter(
+                          (row) => row.parentId === cat.parentId
+                        );
+                        const index = siblings.findIndex((row) => row.id === cat.id);
+                        return (
+                          <>
+                            <button
+                              type="button"
+                              disabled={categoryOrderBusy || index <= 0}
+                              onClick={() => moveCategory(cat.id, "up")}
+                              aria-label={t.moveCategoryUp}
+                              title={t.moveCategoryUp}
+                              className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-bold text-ink-soft hover:text-brass disabled:opacity-35"
+                            >
+                              ↑ {t.moveCategoryUp}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={
+                                categoryOrderBusy ||
+                                index < 0 ||
+                                index >= siblings.length - 1
+                              }
+                              onClick={() => moveCategory(cat.id, "down")}
+                              aria-label={t.moveCategoryDown}
+                              title={t.moveCategoryDown}
+                              className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-bold text-ink-soft hover:text-brass disabled:opacity-35"
+                            >
+                              ↓ {t.moveCategoryDown}
+                            </button>
+                          </>
+                        );
+                      })()}
                       {Object.keys(cat.translations ?? {}).length < 4 && (
                         <button
                           type="button"

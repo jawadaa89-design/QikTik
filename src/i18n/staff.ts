@@ -811,6 +811,8 @@ export type AdminMessages = {
   categoryNamePlaceholder: string;
   categoryLabel: string;
   editCategory: string;
+  moveCategoryUp: string;
+  moveCategoryDown: string;
   translateCategory: string;
   addSubcategory: string;
   addSubcategoryTitle: string;
@@ -1020,6 +1022,8 @@ const adminEn: AdminMessages = {
   categoryNamePlaceholder: "e.g. Desserts",
   categoryLabel: "Category",
   editCategory: "Rename",
+  moveCategoryUp: "Move up",
+  moveCategoryDown: "Move down",
   translateCategory: "Translate",
   addSubcategory: "Add subcategory",
   addSubcategoryTitle: "New subcategory",
@@ -1254,6 +1258,8 @@ const adminAr: AdminMessages = {
   categoryNamePlaceholder: "مثال: حلويات",
   categoryLabel: "الفئة",
   editCategory: "إعادة تسمية",
+  moveCategoryUp: "تحريك لأعلى",
+  moveCategoryDown: "تحريك لأسفل",
   translateCategory: "ترجمة",
   addSubcategory: "إضافة فئة فرعية",
   addSubcategoryTitle: "فئة فرعية جديدة",
@@ -1487,6 +1493,8 @@ const adminHe: AdminMessages = {
   categoryNamePlaceholder: "לדוגמה: קינוחים",
   categoryLabel: "קטגוריה",
   editCategory: "שינוי שם",
+  moveCategoryUp: "העברה למעלה",
+  moveCategoryDown: "העברה למטה",
   translateCategory: "תרגום",
   addSubcategory: "הוספת תת־קטגוריה",
   addSubcategoryTitle: "תת־קטגוריה חדשה",
@@ -1720,6 +1728,8 @@ const adminRu: AdminMessages = {
   categoryNamePlaceholder: "напр. Десерты",
   categoryLabel: "Категория",
   editCategory: "Переименовать",
+  moveCategoryUp: "Выше",
+  moveCategoryDown: "Ниже",
   translateCategory: "Перевести",
   addSubcategory: "Добавить подкатегорию",
   addSubcategoryTitle: "Новая подкатегория",

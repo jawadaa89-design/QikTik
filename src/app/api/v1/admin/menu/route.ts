@@ -319,6 +319,54 @@ export async function PATCH(req: NextRequest) {
 
   const body = await req.json();
 
+  if (body?.type === "category-order") {
+    const parsed = z
+      .object({
+        type: z.literal("category-order"),
+        categoryId: z.string().min(1),
+        direction: z.enum(["up", "down"]),
+      })
+      .safeParse(body);
+    if (!parsed.success) {
+      return apiError("VALIDATION_ERROR", parsed.error.message, 400);
+    }
+
+    const category = await prisma.menuCategory.findFirst({
+      where: { id: parsed.data.categoryId, venueId: venue.id },
+      select: { id: true, parentId: true },
+    });
+    if (!category) {
+      return apiError("NOT_FOUND", "Category not found", 404);
+    }
+
+    const siblings = await prisma.menuCategory.findMany({
+      where: { venueId: venue.id, parentId: category.parentId },
+      orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }, { id: "asc" }],
+      select: { id: true },
+    });
+    const index = siblings.findIndex((row) => row.id === category.id);
+    const swapWith = parsed.data.direction === "up" ? index - 1 : index + 1;
+    if (index < 0 || swapWith < 0 || swapWith >= siblings.length) {
+      return Response.json({ ok: true });
+    }
+
+    const next = siblings.map((row) => row.id);
+    const current = next[index];
+    next[index] = next[swapWith];
+    next[swapWith] = current;
+
+    await prisma.$transaction(
+      next.map((id, sortOrder) =>
+        prisma.menuCategory.update({
+          where: { id },
+          data: { sortOrder },
+        })
+      )
+    );
+
+    return Response.json({ ok: true });
+  }
+
   if (body?.type === "category") {
     const parsed = updateCategorySchema.safeParse(body);
     if (!parsed.success) {
