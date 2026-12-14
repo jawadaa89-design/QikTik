@@ -45,29 +45,33 @@ export function MenuVisitorWeekChart({
   stats,
   locale = "en",
   labels,
+  compact = false,
 }: {
   stats: MenuVisitorWeekView;
   locale?: string;
   labels: Labels;
+  compact?: boolean;
 }) {
   const max = Math.max(1, ...stats.days.map((day) => day.visitors));
   const width = 320;
-  const height = 148;
+  const height = compact ? 112 : 148;
   const padX = 8;
-  const padTop = 22;
-  const padBottom = 28;
+  const padTop = compact ? 16 : 22;
+  const padBottom = compact ? 22 : 28;
   const chartH = height - padTop - padBottom;
   const slot = (width - padX * 2) / Math.max(stats.days.length, 1);
-  const barW = Math.min(28, slot * 0.62);
+  const barW = Math.min(compact ? 22 : 28, slot * 0.62);
 
   return (
-    <section className="guest-panel mt-5 rounded-2xl p-4">
+    <section className={`guest-panel mt-5 rounded-2xl ${compact ? "p-3" : "p-4"}`}>
       <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft/50">
         {labels.title}
       </p>
-      <p className="mt-1 text-sm text-ink-soft/55">{labels.hint}</p>
+      {compact ? null : (
+        <p className="mt-1 text-sm text-ink-soft/55">{labels.hint}</p>
+      )}
 
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className={`grid grid-cols-2 sm:grid-cols-4 ${compact ? "mt-2 gap-2" : "mt-4 gap-3"}`}>
         {(
           [
             [labels.total, String(stats.totalVisits)],
@@ -76,14 +80,25 @@ export function MenuVisitorWeekChart({
             [labels.average, String(stats.dailyAverage)],
           ] as const
         ).map(([label, value]) => (
-          <div key={label} className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2.5">
+          <div
+            key={label}
+            className={`rounded-xl border border-white/8 bg-white/[0.03] ${
+              compact ? "px-2.5 py-1.5" : "px-3 py-2.5"
+            }`}
+          >
             <p className="text-[10px] uppercase tracking-[0.12em] text-ink-soft/45">{label}</p>
-            <p className="mt-1 font-display text-xl font-semibold text-brass">{value}</p>
+            <p
+              className={`font-display font-semibold text-brass ${
+                compact ? "mt-0.5 text-base" : "mt-1 text-xl"
+              }`}
+            >
+              {value}
+            </p>
           </div>
         ))}
       </div>
 
-      <p className="mt-3 text-xs text-ink-soft/55">
+      <p className={`${compact ? "mt-2" : "mt-3"} text-xs text-ink-soft/55`}>
         {labels.peak}:{" "}
         <span className="font-semibold text-ink">
           {stats.peakDay
@@ -93,7 +108,7 @@ export function MenuVisitorWeekChart({
       </p>
 
       <svg
-        className="mt-3 h-auto w-full"
+        className={compact ? "mt-2 h-[96px] w-[260px] max-w-full" : "mt-3 h-auto w-full max-w-md"}
         direction="ltr"
         viewBox={`0 0 ${width} ${height}`}
         role="img"

@@ -1166,6 +1166,7 @@ export default function AdminPage() {
                 <MenuVisitorWeekChart
                   stats={dash.stats.menuVisitorsWeek}
                   locale={locale}
+                  compact
                   labels={{
                     title: t.menuVisitorsWeekTitle,
                     hint: t.menuVisitorsWeekHint,
