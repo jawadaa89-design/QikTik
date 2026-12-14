@@ -19,6 +19,7 @@ import {
   venuePublicUrls,
   verifyPlatformPassword,
 } from "@/lib/platform-auth";
+import { menuVisitorWeeksByVenue } from "@/lib/menu-visitor-stats";
 
 export const dynamic = "force-dynamic";
 
@@ -180,6 +181,8 @@ export async function GET(req: NextRequest) {
     },
   });
 
+  const weeks = await menuVisitorWeeksByVenue(venues.map((v) => v.id));
+
   return Response.json({
     venues: venues.map((v) => {
       const packageId = packageIdFromFeatures(
@@ -196,6 +199,7 @@ export async function GET(req: NextRequest) {
         branding: brandFromVenue(v),
         createdAt: v.createdAt.toISOString(),
         urls: venuePublicUrls(v.slug),
+        menuVisitorsWeek: weeks.get(v.id) ?? null,
       };
     }),
   });

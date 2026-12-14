@@ -3,6 +3,10 @@
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { QikTikLogo } from "@/components/QikTikLogo";
+import {
+  MenuVisitorWeekChart,
+  type MenuVisitorWeekView,
+} from "@/components/MenuVisitorWeekChart";
 import { LinkQrActions } from "@/components/LinkQrActions";
 import type { PackageId } from "@/lib/features";
 import { venueLinkLabelsForPackage } from "@/lib/platform-auth";
@@ -29,6 +33,7 @@ type VenueRow = {
   branding?: { logoUrl: string | null; accentColor: string };
   urls: VenueUrls;
   createdAt?: string;
+  menuVisitorsWeek?: MenuVisitorWeekView | null;
 };
 
 const PACKAGES: { id: PackageId; label: string }[] = [
@@ -314,6 +319,23 @@ export default function PlatformPage() {
                       </p>
                     </div>
                   </div>
+
+                  {v.menuVisitorsWeek ? (
+                    <MenuVisitorWeekChart
+                      stats={v.menuVisitorsWeek}
+                      locale="en"
+                      labels={{
+                        title: "Menu visitors this week",
+                        hint: "Unique menu visitors for each of the last 7 days.",
+                        total: "Visits this week",
+                        unique: "Unique visitors",
+                        today: "Today",
+                        average: "Daily average",
+                        peak: "Busiest day",
+                        peakNone: "No visits yet",
+                      }}
+                    />
+                  ) : null}
 
                   <div className="mt-4 grid gap-2 sm:grid-cols-2">
                     {venueLinkLabelsForPackage(v.packageId).map(

@@ -774,6 +774,14 @@ export type AdminMessages = {
   avgCheck: string;
   menuItemsLive: string;
   menuVisitorsToday: string;
+  menuVisitorsWeekTitle: string;
+  menuVisitorsWeekHint: string;
+  menuVisitorsWeekTotal: string;
+  menuVisitorsWeekUnique: string;
+  menuVisitorsWeekToday: string;
+  menuVisitorsWeekAverage: string;
+  menuVisitorsWeekPeak: string;
+  menuVisitorsWeekPeakNone: string;
   pickupWaiting: string;
   pickupReady: string;
   liveFeed: string;
@@ -985,6 +993,14 @@ const adminEn: AdminMessages = {
   avgCheck: "Avg check",
   menuItemsLive: "Menu items",
   menuVisitorsToday: "Menu visitors today",
+  menuVisitorsWeekTitle: "Menu visitors this week",
+  menuVisitorsWeekHint: "Unique menu visitors for each of the last 7 days.",
+  menuVisitorsWeekTotal: "Visits this week",
+  menuVisitorsWeekUnique: "Unique visitors",
+  menuVisitorsWeekToday: "Today",
+  menuVisitorsWeekAverage: "Daily average",
+  menuVisitorsWeekPeak: "Busiest day",
+  menuVisitorsWeekPeakNone: "No visits yet",
   pickupWaiting: "Pickup waiting",
   pickupReady: "Pickup ready",
   liveFeed: "Live feed",
@@ -1220,6 +1236,14 @@ const adminAr: AdminMessages = {
   avgCheck: "متوسط الفاتورة",
   menuItemsLive: "أصناف القائمة",
   menuVisitorsToday: "زوار القائمة اليوم",
+  menuVisitorsWeekTitle: "زوار القائمة هذا الأسبوع",
+  menuVisitorsWeekHint: "زوار القائمة الفريدون لكل يوم من آخر 7 أيام.",
+  menuVisitorsWeekTotal: "زيارات هذا الأسبوع",
+  menuVisitorsWeekUnique: "زوار فريدون",
+  menuVisitorsWeekToday: "اليوم",
+  menuVisitorsWeekAverage: "المتوسط اليومي",
+  menuVisitorsWeekPeak: "أكثر يوم ازدحامًا",
+  menuVisitorsWeekPeakNone: "لا زيارات بعد",
   pickupWaiting: "استلام بالانتظار",
   pickupReady: "استلام جاهز",
   liveFeed: "البث المباشر",
@@ -1455,6 +1479,14 @@ const adminHe: AdminMessages = {
   avgCheck: "ממוצע חשבון",
   menuItemsLive: "פריטי תפריט",
   menuVisitorsToday: "מבקרים בתפריט היום",
+  menuVisitorsWeekTitle: "מבקרים בתפריט השבוע",
+  menuVisitorsWeekHint: "מבקרי תפריט ייחודיים בכל אחד מ-7 הימים האחרונים.",
+  menuVisitorsWeekTotal: "ביקורים השבוע",
+  menuVisitorsWeekUnique: "מבקרים ייחודיים",
+  menuVisitorsWeekToday: "היום",
+  menuVisitorsWeekAverage: "ממוצע יומי",
+  menuVisitorsWeekPeak: "היום העמוס ביותר",
+  menuVisitorsWeekPeakNone: "אין ביקורים עדיין",
   pickupWaiting: "איסוף ממתין",
   pickupReady: "איסוף מוכן",
   liveFeed: "פיד חי",
@@ -1690,6 +1722,14 @@ const adminRu: AdminMessages = {
   avgCheck: "Средний чек",
   menuItemsLive: "Позиции меню",
   menuVisitorsToday: "Посетители меню сегодня",
+  menuVisitorsWeekTitle: "Посетители меню за неделю",
+  menuVisitorsWeekHint: "Уникальные посетители меню за каждый из последних 7 дней.",
+  menuVisitorsWeekTotal: "Визиты за неделю",
+  menuVisitorsWeekUnique: "Уникальные посетители",
+  menuVisitorsWeekToday: "Сегодня",
+  menuVisitorsWeekAverage: "Среднее за день",
+  menuVisitorsWeekPeak: "Самый загруженный день",
+  menuVisitorsWeekPeakNone: "Пока нет визитов",
   pickupWaiting: "Самовывоз ожидает",
   pickupReady: "Самовывоз готов",
   liveFeed: "Лента",

@@ -21,6 +21,10 @@ import {
   DEFAULT_VENUE_HERO,
   type VenueBrand,
 } from "@/lib/venue-brand";
+import {
+  MenuVisitorWeekChart,
+  type MenuVisitorWeekView,
+} from "@/components/MenuVisitorWeekChart";
 
 type Tab = "dashboard" | "menu" | "tables" | "package" | "branding";
 
@@ -41,6 +45,7 @@ type Dashboard = {
     avgCheck: string;
     menuItems: number;
     menuVisitorsToday: number;
+    menuVisitorsWeek?: MenuVisitorWeekView;
     pickupWaiting: number;
     pickupReady: number;
   };
@@ -1156,6 +1161,23 @@ export default function AdminPage() {
                     </div>
                   ))}
               </div>
+
+              {dash.stats.menuVisitorsWeek ? (
+                <MenuVisitorWeekChart
+                  stats={dash.stats.menuVisitorsWeek}
+                  locale={locale}
+                  labels={{
+                    title: t.menuVisitorsWeekTitle,
+                    hint: t.menuVisitorsWeekHint,
+                    total: t.menuVisitorsWeekTotal,
+                    unique: t.menuVisitorsWeekUnique,
+                    today: t.menuVisitorsWeekToday,
+                    average: t.menuVisitorsWeekAverage,
+                    peak: t.menuVisitorsWeekPeak,
+                    peakNone: t.menuVisitorsWeekPeakNone,
+                  }}
+                />
+              ) : null}
 
               {dash.menuGuestUrl ? (
                 <div className="guest-panel mt-5 rounded-2xl p-4">

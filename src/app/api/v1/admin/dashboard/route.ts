@@ -4,6 +4,7 @@ import { getPublicBaseUrl } from "@/lib/public-url";
 import { featuresFromFlags } from "@/lib/features";
 import { requireStaffVenue } from "@/lib/staff-auth";
 import { utcDay } from "@/lib/menu-access";
+import { menuVisitorWeekForVenue } from "@/lib/menu-visitor-stats";
 import { venueMainPath, venueStaffPath } from "@/lib/venue-paths";
 
 export async function GET(req: NextRequest) {
@@ -31,6 +32,7 @@ export async function GET(req: NextRequest) {
     recentOrders,
     menuItems,
     menuVisitorsToday,
+    menuVisitorsWeek,
     pickupWaiting,
     pickupReady,
     recentPickup,
@@ -81,6 +83,7 @@ export async function GET(req: NextRequest) {
     prisma.menuAccessDay.count({
       where: { venueId: venue.id, day: menuDay },
     }),
+    menuVisitorWeekForVenue(venue.id),
     features.pickup
       ? prisma.pickupTicket.count({
           where: { venueId: venue.id, status: "WAITING" },
@@ -128,6 +131,7 @@ export async function GET(req: NextRequest) {
       avgCheck: avg.toFixed(2),
       menuItems,
       menuVisitorsToday,
+      menuVisitorsWeek,
       pickupWaiting,
       pickupReady,
     },
