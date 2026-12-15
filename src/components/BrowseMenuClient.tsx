@@ -187,7 +187,7 @@ export function BrowseMenuClient({
   }
 
   const stageBtn =
-    "inline-flex w-full min-h-0 flex-1 items-center justify-center gap-2.5 rounded-2xl px-4 text-base font-semibold transition disabled:opacity-55 md:flex-none md:min-h-[3.25rem] md:py-3.5";
+    "inline-flex w-full min-h-0 min-w-0 flex-1 items-center justify-center gap-2.5 rounded-2xl px-4 text-base font-semibold transition disabled:opacity-55 md:min-h-[3.25rem] md:py-3.5";
   const stageOutlineBtn = `${stageBtn} border border-white/20 bg-transparent text-ink hover:bg-white/[0.04]`;
 
   function guestActions(variant: "stage" | "compact") {
