@@ -187,7 +187,7 @@ export function BrowseMenuClient({
   }
 
   const stageBtn =
-    "inline-flex w-full min-h-0 flex-1 items-center justify-center gap-2.5 rounded-2xl px-4 text-base font-semibold transition disabled:opacity-55";
+    "inline-flex w-full min-h-0 flex-1 items-center justify-center gap-2.5 rounded-2xl px-4 text-base font-semibold transition disabled:opacity-55 md:flex-none md:min-h-[3.25rem] md:py-3.5";
   const stageOutlineBtn = `${stageBtn} border border-white/20 bg-transparent text-ink hover:bg-white/[0.04]`;
 
   function guestActions(variant: "stage" | "compact") {
@@ -196,7 +196,7 @@ export function BrowseMenuClient({
       <div
         className={
           stage
-            ? "flex h-full min-h-0 w-full flex-1 flex-col gap-2.5"
+            ? "flex h-full min-h-0 w-full flex-1 flex-col gap-2.5 md:h-auto md:flex-none"
             : "space-y-2.5"
         }
       >
@@ -277,7 +277,7 @@ export function BrowseMenuClient({
           <div
             className={
               stage
-                ? "flex min-h-0 w-full flex-1 gap-2.5"
+                ? "flex min-h-0 w-full flex-1 gap-2.5 md:flex-none"
                 : "flex w-full gap-2.5"
             }
           >
@@ -393,7 +393,7 @@ export function BrowseMenuClient({
           <div
             className={
               stage
-                ? "flex min-h-0 w-full flex-1 gap-2.5"
+                ? "flex min-h-0 w-full flex-1 gap-2.5 md:flex-none"
                 : "flex w-full flex-col gap-2.5"
             }
           >
@@ -452,25 +452,27 @@ export function BrowseMenuClient({
       className={`guest-shell ${
         menuOpen
           ? "pb-4"
-          : "flex min-h-0 flex-1 flex-col overflow-hidden pb-0"
+          : "flex min-h-0 flex-1 flex-col overflow-hidden pb-0 md:min-h-0 md:flex-none md:overflow-visible"
       }`}
     >
       {/* Stage landing always stays; menu opens below Call waiter */}
       <header
         className={`relative isolate animate-rise overflow-hidden ${
           menuOpen
-            ? "min-h-[var(--app-height,100svh)]"
-            : "flex h-full min-h-0 flex-1 flex-col"
+            ? "min-h-[var(--app-height,100svh)] md:min-h-0"
+            : "flex h-full min-h-0 flex-1 flex-col md:h-auto md:flex-none"
         }`}
         style={{ backgroundColor: lowerColor }}
       >
         <div
           className={`relative z-10 flex flex-col ${
-            menuOpen ? "min-h-[var(--app-height,100svh)]" : "min-h-0 flex-1"
+            menuOpen
+              ? "min-h-[var(--app-height,100svh)] md:min-h-0"
+              : "min-h-0 flex-1 md:min-h-0 md:flex-none"
           }`}
         >
           {/* Top ~40% — cafe photo fitted to this band only */}
-          <div className="relative flex min-h-0 basis-0 flex-[2] flex-col overflow-hidden">
+          <div className="relative flex min-h-0 basis-0 flex-[2] flex-col overflow-hidden md:h-[min(32vh,260px)] md:flex-none md:basis-auto">
             <Image
               src={heroSrc}
               alt=""
@@ -488,13 +490,13 @@ export function BrowseMenuClient({
 
           {/* Bottom ~60% — dark sheet; logo half overlaps the photo */}
           <div
-            className={`relative z-10 -mt-4 flex min-h-0 basis-0 flex-[3] flex-col rounded-t-[1.75rem] px-5 pb-2 pt-0 shadow-[0_-20px_40px_rgba(0,0,0,0.45)] ${guestLowerPageClass}`}
+            className={`relative z-10 -mt-4 flex min-h-0 basis-0 flex-[3] flex-col rounded-t-[1.75rem] px-5 pb-2 pt-0 shadow-[0_-20px_40px_rgba(0,0,0,0.45)] md:flex-none md:basis-auto md:pb-4 ${guestLowerPageClass}`}
             style={{ backgroundColor: lowerColor }}
           >
             <GuestLowerBackdrop className="rounded-t-[1.75rem]" />
             <div className="relative z-10 mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-white/25" />
 
-            <div className="relative z-10 flex min-h-0 flex-1 flex-col">
+            <div className="relative z-10 flex min-h-0 flex-1 flex-col md:flex-none">
               <div className="-mt-[4.75rem] flex shrink-0 flex-col items-center text-center">
                 <VenueLogo
                   alt={venueName}
@@ -517,7 +519,7 @@ export function BrowseMenuClient({
               <div className="mx-auto mb-2 mt-2 h-px w-full max-w-[11rem] shrink-0 bg-white/12" />
 
               {/* Same CTA size whether menu is open or closed; menu scrolls in below */}
-              <div className="flex min-h-0 w-full flex-1 flex-col pb-1">
+              <div className="flex min-h-0 w-full flex-1 flex-col pb-1 md:flex-none">
                 {guestActions("stage")}
               </div>
             </div>
