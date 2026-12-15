@@ -122,6 +122,22 @@ body > *:not([data-portal]) {
   @apply mx-auto w-full max-w-md;
 }
 
+/* Guest home mark — scales down on short phones so CTAs stay on-screen (iOS-safe). */
+.guest-home-logo {
+  width: min(9.5rem, calc(var(--app-height, 100svh) * 0.15));
+  height: min(9.5rem, calc(var(--app-height, 100svh) * 0.15));
+}
+
+.guest-home-brand {
+  margin-top: calc(min(4.75rem, calc(var(--app-height, 100svh) * 0.075)) * -1);
+}
+
+@media (max-height: 560px) {
+  .guest-home-tagline {
+    display: none;
+  }
+}
+
 /* Language / logo pinned to a page — keep below status bar when parent isn’t padded */
 .safe-top {
   top: max(0.75rem, env(safe-area-inset-top, 0px));
