@@ -187,7 +187,7 @@ export function BrowseMenuClient({
   }
 
   const stageBtn =
-    "inline-flex w-full min-h-[2.85rem] min-w-0 max-h-[4.75rem] flex-1 items-center justify-center gap-2.5 rounded-2xl px-4 py-2.5 text-base font-semibold transition disabled:opacity-55 md:max-h-none md:min-h-[3.25rem] md:py-3.5";
+    "inline-flex w-full min-h-[2.55rem] min-w-0 items-center justify-center gap-2 overflow-hidden rounded-2xl px-3 py-2 text-[0.92rem] font-semibold transition disabled:opacity-55 md:min-h-[3.25rem] md:flex-1 md:gap-2.5 md:px-4 md:py-3.5 md:text-base";
   const stageOutlineBtn = `${stageBtn} border border-white/20 bg-transparent text-ink hover:bg-white/[0.04]`;
 
   function guestActions(variant: "stage" | "compact") {
@@ -196,7 +196,7 @@ export function BrowseMenuClient({
       <div
         className={
           stage
-            ? "flex h-full min-h-0 w-full flex-1 flex-col justify-end gap-2 md:h-auto md:flex-none md:justify-start md:gap-2.5"
+            ? "flex w-full min-w-0 flex-col gap-1.5 md:h-full md:min-h-0 md:flex-1 md:gap-2.5"
             : "space-y-2.5"
         }
       >
@@ -213,7 +213,7 @@ export function BrowseMenuClient({
           }
         >
           {stage ? (
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
+            <svg className="shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
               <path
                 d="M6 4.5h9.5a2 2 0 0 1 2 2V20l-4.25-2.2L9 20V6.5a2 2 0 0 1 2-2"
                 stroke="currentColor"
@@ -228,7 +228,7 @@ export function BrowseMenuClient({
               />
             </svg>
           ) : null}
-          <span className="leading-tight">
+          <span className="min-w-0 leading-tight">
             {menuOpen ? t("closeMenu") : t("viewMenu")}
           </span>
         </button>
@@ -240,7 +240,7 @@ export function BrowseMenuClient({
             rel="noopener noreferrer"
             className={
               stage
-                ? "inline-flex w-full shrink-0 items-center justify-center gap-2.5 rounded-2xl border border-brass/55 bg-transparent px-4 py-3 text-base font-bold text-brass transition hover:bg-brass/10"
+                ? `${stageOutlineBtn} border-brass/55 font-bold text-brass hover:bg-brass/10`
                 : "inline-flex w-full items-center justify-center gap-2.5 rounded-2xl border border-brass/55 bg-brass/10 px-4 py-3.5 text-center text-base font-bold text-brass transition hover:bg-brass/18"
             }
           >
@@ -250,7 +250,7 @@ export function BrowseMenuClient({
               viewBox="0 0 24 24"
               fill="none"
               aria-hidden
-              className="text-brass"
+              className="shrink-0 text-brass"
             >
               <rect
                 x="3"
@@ -269,7 +269,7 @@ export function BrowseMenuClient({
                 strokeLinecap="round"
               />
             </svg>
-            <span className="leading-tight">{tClub("label")}</span>
+            <span className="min-w-0 leading-tight">{tClub("label")}</span>
           </a>
         ) : null}
 
@@ -277,7 +277,7 @@ export function BrowseMenuClient({
           <div
             className={
               stage
-                ? "flex min-h-[2.85rem] w-full flex-1 gap-2.5 md:min-h-0 md:flex-none"
+                ? "flex w-full min-w-0 gap-1.5 md:min-h-0 md:flex-1 md:gap-2.5"
                 : "flex w-full gap-2.5"
             }
           >
@@ -290,7 +290,7 @@ export function BrowseMenuClient({
               }
             >
               {stage ? (
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden className="text-brass">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden className="shrink-0 text-brass">
                   <path
                     d="M4.5 7.5h15"
                     stroke="currentColor"
@@ -311,7 +311,7 @@ export function BrowseMenuClient({
                   />
                 </svg>
               ) : null}
-              <span className="leading-tight">
+              <span className="min-w-0 leading-tight">
                 {stage ? tMenu("orderShort") : tMenu("orderAtTable")}
               </span>
             </Link>
@@ -324,7 +324,7 @@ export function BrowseMenuClient({
               }
             >
               {stage ? (
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden className="text-brass">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden className="shrink-0 text-brass">
                   <path
                     d="M7.5 9V7.2A4.5 4.5 0 0 1 12 2.7 4.5 4.5 0 0 1 16.5 7.2V9"
                     stroke="currentColor"
@@ -339,7 +339,7 @@ export function BrowseMenuClient({
                   />
                 </svg>
               ) : null}
-              <span className="leading-tight">{tPickup("pickupShort")}</span>
+              <span className="min-w-0 leading-tight">{tPickup("pickupShort")}</span>
             </Link>
           </div>
         ) : enablePickup ? (
@@ -352,7 +352,7 @@ export function BrowseMenuClient({
             }
           >
             {stage ? (
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden className="text-brass">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden className="shrink-0 text-brass">
                 <path
                   d="M7.5 9V7.2A4.5 4.5 0 0 1 12 2.7 4.5 4.5 0 0 1 16.5 7.2V9"
                   stroke="currentColor"
@@ -367,7 +367,7 @@ export function BrowseMenuClient({
                 />
               </svg>
             ) : null}
-            <span className="leading-tight">
+            <span className="min-w-0 leading-tight">
               {stage ? tPickup("pickupShort") : tPickup("registerCta")}
             </span>
             {!stage ? (
@@ -393,7 +393,7 @@ export function BrowseMenuClient({
           <div
             className={
               stage
-                ? "flex min-h-[2.85rem] w-full flex-1 gap-2.5 md:min-h-0 md:flex-none"
+                ? "flex w-full min-w-0 gap-1.5 md:min-h-0 md:flex-1 md:gap-2.5"
                 : "flex w-full flex-col gap-2.5"
             }
           >
@@ -407,9 +407,9 @@ export function BrowseMenuClient({
             >
               <CallWaiterBellIcon
                 size={22}
-                className={stage ? "text-brass" : undefined}
+                className={stage ? "shrink-0 text-brass" : undefined}
               />
-              <span className="leading-tight">{tPickup("callWaiter")}</span>
+              <span className="min-w-0 leading-tight">{tPickup("callWaiter")}</span>
             </Link>
             <Link
               href={venueAskBillPath(venueSlug, locale)}
@@ -425,7 +425,7 @@ export function BrowseMenuClient({
                 viewBox="0 0 24 24"
                 fill="none"
                 aria-hidden
-                className={stage ? "text-brass" : undefined}
+                className={stage ? "shrink-0 text-brass" : undefined}
               >
                 <path
                   d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5Z"
@@ -439,7 +439,7 @@ export function BrowseMenuClient({
                   strokeLinecap="round"
                 />
               </svg>
-              <span className="leading-tight">{tPickup("askBill")}</span>
+              <span className="min-w-0 leading-tight">{tPickup("askBill")}</span>
             </Link>
           </div>
         ) : null}
@@ -452,27 +452,29 @@ export function BrowseMenuClient({
       className={`guest-shell ${
         menuOpen
           ? "pb-4"
-          : "flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto pb-0 md:min-h-0 md:flex-none md:overflow-visible"
+          : "flex min-h-full w-full min-w-0 flex-col pb-0 md:min-h-0 md:flex-none"
       }`}
     >
-      {/* Stage landing always stays; menu opens below Call waiter */}
+      {/* Stage landing always stays; menu opens below Call waiter.
+          Avoid overflow-x-hidden here — CSS forces overflow-y:auto with it and
+          clips CTAs inside a nested scroller on short Android viewports. */}
       <header
-        className={`relative isolate animate-rise overflow-hidden ${
+        className={`relative isolate w-full min-w-0 animate-rise ${
           menuOpen
-            ? "min-h-[var(--app-height,100svh)] md:min-h-0"
-            : "flex h-full min-h-0 flex-1 flex-col md:h-auto md:flex-none"
+            ? "min-h-[var(--app-height,100svh)] overflow-hidden md:min-h-0"
+            : "flex min-h-full w-full min-w-0 flex-col md:h-auto md:min-h-0 md:flex-none"
         }`}
         style={{ backgroundColor: lowerColor }}
       >
         <div
-          className={`relative z-10 flex flex-col ${
+          className={`relative z-10 flex w-full min-w-0 flex-col ${
             menuOpen
               ? "min-h-[var(--app-height,100svh)] md:min-h-0"
-              : "min-h-0 flex-1 md:min-h-0 md:flex-none"
+              : "min-h-full w-full min-w-0 md:min-h-0 md:flex-none"
           }`}
         >
-          {/* Top band — cafe photo; shrinks first on short Android viewports */}
-          <div className="relative flex min-h-[4.5rem] basis-0 flex-[1.15] flex-col overflow-hidden md:h-[min(32vh,260px)] md:min-h-0 md:flex-none md:basis-auto">
+          {/* Top band — grows on tall phones; stays compact on short Android viewports */}
+          <div className="relative flex min-h-[4.25rem] w-full min-w-0 flex-1 flex-col overflow-hidden md:h-[min(32vh,260px)] md:min-h-0 md:flex-none">
             <Image
               src={heroSrc}
               alt=""
@@ -482,44 +484,44 @@ export function BrowseMenuClient({
               className="object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/40" />
-            <div className="relative z-10 flex shrink-0 items-center justify-between gap-3 px-4 pt-2">
+            <div className="relative z-10 flex w-full min-w-0 shrink-0 items-center justify-between gap-3 px-4 pt-2">
               <LanguageSwitcher className="shrink-0 [&_select]:h-8 [&_select]:border-white/20 [&_select]:bg-black/40 [&_select]:py-0 [&_select]:backdrop-blur-sm" />
               <QikTikLogo className="!h-6 !w-auto !rounded-md !bg-black/30 !p-1 !backdrop-blur-sm" />
             </div>
           </div>
 
-          {/* Bottom sheet — logo overlaps photo; CTAs keep a usable min height */}
+          {/* Bottom sheet — content-sized so short phones scroll the page instead of clipping */}
           <div
-            className={`relative z-10 -mt-4 flex min-h-0 basis-0 flex-[2.35] flex-col rounded-t-[1.75rem] px-5 pb-2 pt-0 shadow-[0_-20px_40px_rgba(0,0,0,0.45)] md:flex-none md:basis-auto md:pb-4 ${guestLowerPageClass}`}
+            className={`relative z-10 -mt-4 flex w-full min-w-0 shrink-0 flex-col rounded-t-[1.75rem] px-4 pb-2 pt-0 shadow-[0_-20px_40px_rgba(0,0,0,0.45)] sm:px-5 md:pb-4 ${guestLowerPageClass}`}
             style={{ backgroundColor: lowerColor }}
           >
             <GuestLowerBackdrop className="rounded-t-[1.75rem]" />
-            <div className="relative z-10 mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-white/25" />
+            <div className="relative z-10 mx-auto mt-1.5 h-1 w-10 shrink-0 rounded-full bg-white/25" />
 
-            <div className="relative z-10 flex min-h-0 flex-1 flex-col md:flex-none">
-              <div className="-mt-[min(4.25rem,calc(var(--app-height,100svh)*0.12))] flex min-h-0 shrink flex-col items-center text-center">
+            <div className="relative z-10 flex w-full min-w-0 flex-col md:flex-none">
+              <div className="-mt-[min(3.5rem,calc(var(--app-height,100svh)*0.09))] flex w-full min-w-0 flex-col items-center text-center">
                 <VenueLogo
                   alt={venueName}
                   width={176}
                   height={176}
-                  className="relative z-20 h-[min(9.5rem,calc(var(--app-height,100svh)*0.2))] w-[min(9.5rem,calc(var(--app-height,100svh)*0.2))] shrink-0 rounded-full object-cover shadow-[0_16px_40px_rgba(0,0,0,0.55)] ring-[3px] ring-brass/85 ring-offset-2"
+                  className="relative z-20 h-[min(8rem,calc(var(--app-height,100svh)*0.15))] w-[min(8rem,calc(var(--app-height,100svh)*0.15))] shrink-0 rounded-full object-cover shadow-[0_16px_40px_rgba(0,0,0,0.55)] ring-[3px] ring-brass/85 ring-offset-2"
                   style={{ ["--tw-ring-offset-color" as string]: lowerColor }}
                   priority
                 />
-                <h1 className="mt-1.5 font-display text-[clamp(1.25rem,4.2vw,1.6rem)] font-semibold leading-tight tracking-tight text-ink">
+                <h1 className="mt-1 font-display text-[clamp(1.15rem,3.8vw,1.6rem)] font-semibold leading-tight tracking-tight text-ink">
                   {venueName}
                 </h1>
-                <p className="mt-0.5 text-sm font-medium text-ink-soft/70">
+                <p className="mt-0.5 max-w-full truncate px-2 text-sm font-medium text-ink-soft/70">
                   {tagline?.trim() || t("homeTagline")}
                 </p>
-                <GoogleRatingBadge className="mt-1" />
-                <VenueContactIcons className="mt-1.5" />
+                <GoogleRatingBadge className="mt-0.5" />
+                <VenueContactIcons className="mt-1 max-w-full" />
               </div>
 
-              <div className="mx-auto mb-1.5 mt-1.5 h-px w-full max-w-[11rem] shrink-0 bg-white/12" />
+              <div className="mx-auto mb-1 mt-1 h-px w-full max-w-[11rem] shrink-0 bg-white/12" />
 
               {/* Same CTA size whether menu is open or closed; menu scrolls in below */}
-              <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col pb-1 md:flex-none">
+              <div className="flex w-full min-w-0 flex-col pb-1 md:min-h-0 md:flex-1 md:flex-none">
                 {guestActions("stage")}
               </div>
             </div>

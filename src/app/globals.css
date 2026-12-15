@@ -33,6 +33,8 @@
   height: var(--app-height, 100svh);
   min-height: var(--app-height, 100svh);
   max-height: var(--app-height, 100svh);
+  width: 100%;
+  max-width: 100%;
   /* Home Screen / PWA: clear status bar (clock, battery) under translucent chrome */
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -46,6 +48,8 @@ html {
   -webkit-tap-highlight-color: transparent;
   color-scheme: dark;
   height: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -62,6 +66,8 @@ body {
   /* fixed backgrounds break mobile viewport height until first touch on some WebKits */
   background-attachment: scroll;
   min-height: var(--app-height, 100svh);
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body::before {

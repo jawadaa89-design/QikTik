@@ -120,7 +120,7 @@ export function VenueContactIcons({ brand: brandProp, className = "" }: Props) {
   return (
     <>
     <div
-      className={`inline-flex items-center justify-center rounded-full border border-white/20 bg-black/35 px-1 py-0.5 backdrop-blur-sm ${className}`}
+      className={`inline-flex max-w-full items-center justify-center overflow-x-auto rounded-full border border-white/20 bg-black/35 px-1 py-0.5 backdrop-blur-sm [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${className}`}
     >
       {links.map((link, i) => (
         <div key={link.key} className="flex items-center">
