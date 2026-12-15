@@ -521,7 +521,7 @@ export function BrowseMenuClient({
               <div className="mx-auto mb-1 mt-1 h-px w-full max-w-[11rem] shrink-0 bg-white/12" />
 
               {/* Same CTA size whether menu is open or closed; menu scrolls in below */}
-              <div className="mx-auto flex min-h-0 w-[90%] min-w-0 flex-1 flex-col pb-1 md:w-full md:flex-none">
+              <div className="mx-auto flex min-h-0 w-[84%] min-w-0 flex-1 flex-col pb-1 md:w-full md:flex-none">
                 {guestActions("stage")}
               </div>
             </div>
