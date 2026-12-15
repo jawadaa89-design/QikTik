@@ -65,9 +65,12 @@ export function VenueThemeProvider({
   // (iOS/Android chrome can leave 100dvh wrong until interaction).
   // Do NOT shrink while a text field is focused — the keyboard collapses
   // visualViewport and was crushing register / form pages mid-typing.
+  // Always follow browser chrome show/hide (Android URL bar); only skip
+  // shrinks that happen while typing or in the brief focus-in grace window.
   useEffect(() => {
     const root = document.documentElement;
     let blurTimer = 0;
+    let focusGraceUntil = 0;
 
     const isEditingText = () => {
       const el = document.activeElement;
@@ -100,17 +103,36 @@ export function VenueThemeProvider({
 
       if (!opts?.force) {
         if (isEditingText()) return;
-        // Keyboard sometimes resizes before focus settles — ignore big shrinks
-        const prev =
-          parseFloat(root.style.getPropertyValue("--app-height")) || 0;
-        if (prev > 0 && prev - h > 120) return;
+        // Keyboard may resize just before focus lands on an input
+        if (Date.now() < focusGraceUntil) {
+          const prev =
+            parseFloat(root.style.getPropertyValue("--app-height")) || 0;
+          if (prev > 0 && prev - h > 120) return;
+        }
       }
 
       root.style.setProperty("--app-height", `${Math.round(h)}px`);
     };
 
-    const onFocusIn = () => {
+    const onFocusIn = (event: FocusEvent) => {
       window.clearTimeout(blurTimer);
+      const el = event.target;
+      if (!(el instanceof HTMLElement)) return;
+      const tag = el.tagName;
+      const type = tag === "INPUT" ? (el as HTMLInputElement).type : "";
+      const textLike =
+        el.isContentEditable ||
+        tag === "TEXTAREA" ||
+        (tag === "INPUT" &&
+          (type === "" ||
+            type === "text" ||
+            type === "search" ||
+            type === "email" ||
+            type === "tel" ||
+            type === "url" ||
+            type === "password" ||
+            type === "number"));
+      if (textLike) focusGraceUntil = Date.now() + 400;
     };
     const onFocusOut = () => {
       window.clearTimeout(blurTimer);
@@ -121,14 +143,14 @@ export function VenueThemeProvider({
     const onOrientation = () => sync({ force: true });
     const onViewportResize = () => sync();
 
-    sync();
+    sync({ force: true });
     window.addEventListener("resize", onViewportResize);
     window.visualViewport?.addEventListener("resize", onViewportResize);
     window.addEventListener("orientationchange", onOrientation);
     document.addEventListener("focusin", onFocusIn);
     document.addEventListener("focusout", onFocusOut);
-    const t1 = window.setTimeout(() => sync(), 50);
-    const t2 = window.setTimeout(() => sync(), 300);
+    const t1 = window.setTimeout(() => sync({ force: true }), 50);
+    const t2 = window.setTimeout(() => sync({ force: true }), 300);
     return () => {
       window.removeEventListener("resize", onViewportResize);
       window.visualViewport?.removeEventListener("resize", onViewportResize);

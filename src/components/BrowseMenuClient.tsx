@@ -187,7 +187,7 @@ export function BrowseMenuClient({
   }
 
   const stageBtn =
-    "inline-flex w-full min-h-0 min-w-0 flex-1 items-center justify-center gap-2.5 rounded-2xl px-4 text-base font-semibold transition disabled:opacity-55 md:min-h-[3.25rem] md:py-3.5";
+    "inline-flex w-full min-h-[2.85rem] min-w-0 max-h-[4.75rem] flex-1 items-center justify-center gap-2.5 rounded-2xl px-4 py-2.5 text-base font-semibold transition disabled:opacity-55 md:max-h-none md:min-h-[3.25rem] md:py-3.5";
   const stageOutlineBtn = `${stageBtn} border border-white/20 bg-transparent text-ink hover:bg-white/[0.04]`;
 
   function guestActions(variant: "stage" | "compact") {
@@ -196,7 +196,7 @@ export function BrowseMenuClient({
       <div
         className={
           stage
-            ? "flex h-full min-h-0 w-full flex-1 flex-col gap-2.5 md:h-auto md:flex-none"
+            ? "flex h-full min-h-0 w-full flex-1 flex-col justify-end gap-2 md:h-auto md:flex-none md:justify-start md:gap-2.5"
             : "space-y-2.5"
         }
       >
@@ -277,7 +277,7 @@ export function BrowseMenuClient({
           <div
             className={
               stage
-                ? "flex min-h-0 w-full flex-1 gap-2.5 md:flex-none"
+                ? "flex min-h-[2.85rem] w-full flex-1 gap-2.5 md:min-h-0 md:flex-none"
                 : "flex w-full gap-2.5"
             }
           >
@@ -393,7 +393,7 @@ export function BrowseMenuClient({
           <div
             className={
               stage
-                ? "flex min-h-0 w-full flex-1 gap-2.5 md:flex-none"
+                ? "flex min-h-[2.85rem] w-full flex-1 gap-2.5 md:min-h-0 md:flex-none"
                 : "flex w-full flex-col gap-2.5"
             }
           >
@@ -452,7 +452,7 @@ export function BrowseMenuClient({
       className={`guest-shell ${
         menuOpen
           ? "pb-4"
-          : "flex min-h-0 flex-1 flex-col overflow-hidden pb-0 md:min-h-0 md:flex-none md:overflow-visible"
+          : "flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto pb-0 md:min-h-0 md:flex-none md:overflow-visible"
       }`}
     >
       {/* Stage landing always stays; menu opens below Call waiter */}
@@ -471,8 +471,8 @@ export function BrowseMenuClient({
               : "min-h-0 flex-1 md:min-h-0 md:flex-none"
           }`}
         >
-          {/* Top ~40% — cafe photo fitted to this band only */}
-          <div className="relative flex min-h-0 basis-0 flex-[2] flex-col overflow-hidden md:h-[min(32vh,260px)] md:flex-none md:basis-auto">
+          {/* Top band — cafe photo; shrinks first on short Android viewports */}
+          <div className="relative flex min-h-[4.5rem] basis-0 flex-[1.15] flex-col overflow-hidden md:h-[min(32vh,260px)] md:min-h-0 md:flex-none md:basis-auto">
             <Image
               src={heroSrc}
               alt=""
@@ -488,38 +488,38 @@ export function BrowseMenuClient({
             </div>
           </div>
 
-          {/* Bottom ~60% — dark sheet; logo half overlaps the photo */}
+          {/* Bottom sheet — logo overlaps photo; CTAs keep a usable min height */}
           <div
-            className={`relative z-10 -mt-4 flex min-h-0 basis-0 flex-[3] flex-col rounded-t-[1.75rem] px-5 pb-2 pt-0 shadow-[0_-20px_40px_rgba(0,0,0,0.45)] md:flex-none md:basis-auto md:pb-4 ${guestLowerPageClass}`}
+            className={`relative z-10 -mt-4 flex min-h-0 basis-0 flex-[2.35] flex-col rounded-t-[1.75rem] px-5 pb-2 pt-0 shadow-[0_-20px_40px_rgba(0,0,0,0.45)] md:flex-none md:basis-auto md:pb-4 ${guestLowerPageClass}`}
             style={{ backgroundColor: lowerColor }}
           >
             <GuestLowerBackdrop className="rounded-t-[1.75rem]" />
             <div className="relative z-10 mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-white/25" />
 
             <div className="relative z-10 flex min-h-0 flex-1 flex-col md:flex-none">
-              <div className="-mt-[4.75rem] flex shrink-0 flex-col items-center text-center">
+              <div className="-mt-[min(4.25rem,calc(var(--app-height,100svh)*0.12))] flex min-h-0 shrink flex-col items-center text-center">
                 <VenueLogo
                   alt={venueName}
                   width={176}
                   height={176}
-                  className="relative z-20 h-[9.5rem] w-[9.5rem] rounded-full object-cover shadow-[0_16px_40px_rgba(0,0,0,0.55)] ring-[3px] ring-brass/85 ring-offset-2"
+                  className="relative z-20 h-[min(9.5rem,calc(var(--app-height,100svh)*0.2))] w-[min(9.5rem,calc(var(--app-height,100svh)*0.2))] shrink-0 rounded-full object-cover shadow-[0_16px_40px_rgba(0,0,0,0.55)] ring-[3px] ring-brass/85 ring-offset-2"
                   style={{ ["--tw-ring-offset-color" as string]: lowerColor }}
                   priority
                 />
-                <h1 className="mt-2 font-display text-[1.6rem] font-semibold leading-tight tracking-tight text-ink">
+                <h1 className="mt-1.5 font-display text-[clamp(1.25rem,4.2vw,1.6rem)] font-semibold leading-tight tracking-tight text-ink">
                   {venueName}
                 </h1>
                 <p className="mt-0.5 text-sm font-medium text-ink-soft/70">
                   {tagline?.trim() || t("homeTagline")}
                 </p>
-                <GoogleRatingBadge className="mt-1.5" />
-                <VenueContactIcons className="mt-2" />
+                <GoogleRatingBadge className="mt-1" />
+                <VenueContactIcons className="mt-1.5" />
               </div>
 
-              <div className="mx-auto mb-2 mt-2 h-px w-full max-w-[11rem] shrink-0 bg-white/12" />
+              <div className="mx-auto mb-1.5 mt-1.5 h-px w-full max-w-[11rem] shrink-0 bg-white/12" />
 
               {/* Same CTA size whether menu is open or closed; menu scrolls in below */}
-              <div className="flex min-h-0 w-full flex-1 flex-col pb-1 md:flex-none">
+              <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col pb-1 md:flex-none">
                 {guestActions("stage")}
               </div>
             </div>
