@@ -492,14 +492,14 @@ export function BrowseMenuClient({
 
           {/* Bottom ~70% — dark sheet; logo half overlaps the photo */}
           <div
-            className={`relative z-10 -mt-4 flex min-h-0 w-full min-w-0 basis-0 flex-[7] flex-col rounded-t-[1.75rem] px-5 pb-1.5 pt-0 shadow-[0_-20px_40px_rgba(0,0,0,0.45)] md:flex-none md:basis-auto md:pb-4 ${guestLowerPageClass}`}
+            className={`relative z-10 -mt-4 flex min-h-0 w-full min-w-0 basis-0 flex-[7] flex-col rounded-t-[1.75rem] px-3 pb-1.5 pt-0 shadow-[0_-20px_40px_rgba(0,0,0,0.45)] md:flex-none md:basis-auto md:px-5 md:pb-4 ${guestLowerPageClass}`}
             style={{ backgroundColor: lowerColor }}
           >
             <GuestLowerBackdrop className="rounded-t-[1.75rem]" />
             <div className="relative z-10 mx-auto mt-1.5 h-1 w-10 shrink-0 rounded-full bg-white/25" />
 
             <div className="relative z-10 flex min-h-0 w-full min-w-0 flex-1 flex-col md:flex-none">
-              <div className="guest-home-brand flex shrink-0 flex-col items-center text-center">
+              <div className="guest-home-brand flex shrink-0 flex-col items-center px-2 text-center">
                 <VenueLogo
                   alt={venueName}
                   width={176}
@@ -520,7 +520,7 @@ export function BrowseMenuClient({
 
               <div className="mx-auto mb-1 mt-1 h-px w-full max-w-[11rem] shrink-0 bg-white/12" />
 
-              {/* Same CTA size whether menu is open or closed; menu scrolls in below */}
+              {/* Full-bleed CTAs on mobile — less side inset than the branding block */}
               <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col pb-1 md:flex-none">
                 {guestActions("stage")}
               </div>
