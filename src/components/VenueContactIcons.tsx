@@ -36,7 +36,6 @@ export function VenueContactIcons({ brand: brandProp, className = "" }: Props) {
   const themeBrand = useVenueBrand();
   const brand = brandProp ?? themeBrand;
   const t = useTranslations("wifi");
-  const tClub = useTranslations("membersClub");
   const [wifiOpen, setWifiOpen] = useState(false);
 
   const networks = guestWifiNetworks(brand);
@@ -116,16 +115,6 @@ export function VenueContactIcons({ brand: brandProp, className = "" }: Props) {
     });
   }
 
-  const membersClub = externalHref(brand.membersClubUrl);
-  if (membersClub) {
-    links.push({
-      key: "membersClub",
-      href: membersClub,
-      label: tClub("label"),
-      icon: <MembersClubIcon />,
-    });
-  }
-
   if (links.length === 0 && !showWifi) return null;
 
   return (
@@ -186,29 +175,6 @@ export function VenueContactIcons({ brand: brandProp, className = "" }: Props) {
       onClose={() => setWifiOpen(false)}
     />
     </>
-  );
-}
-
-function MembersClubIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <rect
-        x="3"
-        y="6"
-        width="18"
-        height="12"
-        rx="2.2"
-        stroke="#E4C57A"
-        strokeWidth="1.8"
-      />
-      <circle cx="8.2" cy="12" r="1.7" fill="#E4C57A" />
-      <path
-        d="M12 10.2h6M12 13.8h4.2"
-        stroke="#E4C57A"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
   );
 }
 

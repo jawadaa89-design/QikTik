@@ -23,6 +23,7 @@ import {
   useVenueBrand,
   useVenueHeroSrc,
 } from "@/components/VenueThemeProvider";
+import { externalHref } from "@/lib/venue-brand";
 import {
   venueAskBillPath,
   venueCallWaiterPath,
@@ -75,10 +76,17 @@ export function BrowseMenuClient({
   const t = useTranslations("common");
   const tMenu = useTranslations("menu");
   const tPickup = useTranslations("pickup");
+  const tClub = useTranslations("membersClub");
   const locale = useLocale() as Locale;
   const venueSlug = useVenueSlug();
   const heroSrc = useVenueHeroSrc();
-  const { billEstimateEnabled, tagline, lowerBackgroundColor } = useVenueBrand();
+  const {
+    billEstimateEnabled,
+    tagline,
+    lowerBackgroundColor,
+    membersClubUrl,
+  } = useVenueBrand();
+  const membersClubHref = externalHref(membersClubUrl);
   const lowerColor = lowerBackgroundColor || "#141414";
   const estimateOn = billEstimateEnabled !== false;
   const {
@@ -224,6 +232,46 @@ export function BrowseMenuClient({
             {menuOpen ? t("closeMenu") : t("viewMenu")}
           </span>
         </button>
+
+        {membersClubHref ? (
+          <a
+            href={membersClubHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={
+              stage
+                ? "inline-flex w-full shrink-0 items-center justify-center gap-2.5 rounded-2xl border border-brass/55 bg-transparent px-4 py-3 text-base font-bold text-brass transition hover:bg-brass/10"
+                : "inline-flex w-full items-center justify-center gap-2.5 rounded-2xl border border-brass/55 bg-brass/10 px-4 py-3.5 text-center text-base font-bold text-brass transition hover:bg-brass/18"
+            }
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden
+              className="text-brass"
+            >
+              <rect
+                x="3"
+                y="6"
+                width="18"
+                height="12"
+                rx="2.2"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              />
+              <circle cx="8.2" cy="12" r="1.7" fill="currentColor" />
+              <path
+                d="M12 10.2h6M12 13.8h4.2"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+            </svg>
+            <span className="leading-tight">{tClub("label")}</span>
+          </a>
+        ) : null}
 
         {enableOrderAtTable && enablePickup ? (
           <div

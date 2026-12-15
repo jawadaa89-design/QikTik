@@ -23,7 +23,7 @@ export type VenueBrand = {
   facebookUrl: string | null;
   tiktokUrl: string | null;
   googleUrl: string | null;
-  /** Members club page — guest menu icon when set */
+  /** Members club page — guest CTA after View menu when set */
   membersClubUrl: string | null;
   wifiSsid: string | null;
   wifiPassword: string | null;
