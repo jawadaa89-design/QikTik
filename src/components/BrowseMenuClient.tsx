@@ -473,8 +473,8 @@ export function BrowseMenuClient({
               : "min-h-full w-full min-w-0 md:min-h-0 md:flex-none"
           }`}
         >
-          {/* Top band — grows on tall phones; stays compact on short Android viewports */}
-          <div className="relative flex min-h-[4.25rem] w-full min-w-0 flex-1 flex-col overflow-hidden md:h-[min(32vh,260px)] md:min-h-0 md:flex-none">
+          {/* Top band — ~1/3 of the visible app height */}
+          <div className="relative flex h-[calc(var(--app-height,100svh)*0.33)] w-full min-w-0 shrink-0 flex-col overflow-hidden md:h-[min(32vh,260px)]">
             <Image
               src={heroSrc}
               alt=""
