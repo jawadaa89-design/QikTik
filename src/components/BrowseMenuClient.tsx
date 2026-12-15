@@ -473,8 +473,8 @@ export function BrowseMenuClient({
               : "min-h-full w-full min-w-0 md:min-h-0 md:flex-none"
           }`}
         >
-          {/* Top band — ~1/3 of the visible app height */}
-          <div className="relative flex h-[calc(var(--app-height,100svh)*0.33)] w-full min-w-0 shrink-0 flex-col overflow-hidden md:h-[min(32vh,260px)]">
+          {/* Top band — ~1/3 of the visible app height (.guest-home-hero in globals.css) */}
+          <div className="guest-home-hero relative flex w-full min-w-0 shrink-0 flex-col overflow-hidden">
             <Image
               src={heroSrc}
               alt=""
