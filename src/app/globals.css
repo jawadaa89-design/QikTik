@@ -122,20 +122,6 @@ body > *:not([data-portal]) {
   @apply mx-auto w-full max-w-md;
 }
 
-/* Guest home top photo — ~1/3 screen. Plain CSS so iOS Safari applies it
-   (Tailwind arbitrary calc/var fallbacks are unreliable there). */
-.guest-home-hero {
-  height: 33svh;
-  height: 33dvh;
-  height: calc(var(--app-height, 100svh) * 0.33);
-}
-
-@media (min-width: 768px) {
-  .guest-home-hero {
-    height: min(32vh, 260px);
-  }
-}
-
 /* Language / logo pinned to a page — keep below status bar when parent isn’t padded */
 .safe-top {
   top: max(0.75rem, env(safe-area-inset-top, 0px));
