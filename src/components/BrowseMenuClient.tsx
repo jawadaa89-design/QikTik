@@ -118,6 +118,9 @@ export function BrowseMenuClient({
   const [orderDetailsOpen, setOrderDetailsOpen] = useState(false);
   const [orderMinimized, setOrderMinimized] = useState(false);
   const menuSectionRef = useRef<HTMLDivElement | null>(null);
+  const homeHeaderRef = useRef<HTMLElement | null>(null);
+  const [homeBottomInset, setHomeBottomInset] = useState(0);
+  const [orderPanelMaxHeight, setOrderPanelMaxHeight] = useState<number | null>(null);
 
   const whatsappHref = useMemo(() => {
     if (!enableWhatsAppOrder || estimateCount <= 0) return null;
@@ -160,6 +163,7 @@ export function BrowseMenuClient({
           });
         }, 80);
       } else {
+        if (enableWhatsAppOrder) setOrderMinimized(true);
         window.scrollTo({ top: 0, behavior: "smooth" });
         document
           .querySelector(".venue-theme")
@@ -171,6 +175,92 @@ export function BrowseMenuClient({
       return next;
     });
   }
+
+  // While the menu is closed, keep the home actions fully above the fixed order summary.
+  useEffect(() => {
+    if (menuOpen || !estimateOn || estimateCount <= 0) {
+      setHomeBottomInset(0);
+      setOrderPanelMaxHeight(null);
+      return;
+    }
+
+    let frame = 0;
+    const adjust = () => {
+      const panel = document.querySelector<HTMLElement>("[data-bill-estimate]");
+      const header = homeHeaderRef.current;
+      const scroller =
+        document.querySelector<HTMLElement>("[data-qiktik-scroll]") ??
+        document.querySelector<HTMLElement>(".venue-theme");
+      if (!panel || !header || !scroller) return;
+
+      const panelRect = panel.getBoundingClientRect();
+      const scrollerBottom = scroller.getBoundingClientRect().bottom;
+      const inset = Math.max(0, Math.ceil(scrollerBottom - panelRect.top + 8));
+      setHomeBottomInset((current) => (Math.abs(current - inset) > 1 ? inset : current));
+
+      const menuButton = header.querySelector<HTMLElement>("button[aria-expanded]");
+      const actions = menuButton?.parentElement;
+      if (!actions) return;
+
+      // A tall order panel, such as open delivery details, cannot fit under the
+      // home actions. Keep it shorter and let its contents scroll inside.
+      const actionsBottom = Math.max(
+        actions.getBoundingClientRect().bottom,
+        ...[...actions.querySelectorAll("button, a")].map(
+          (el) => el.getBoundingClientRect().bottom
+        )
+      );
+      const overlap = actionsBottom + 8 - panelRect.top;
+      const viewportHeight = window.innerHeight;
+      const naturalTooTall = panel.scrollHeight > viewportHeight * 0.36;
+      if (overlap > 1 || (naturalTooTall && orderPanelMaxHeight != null)) {
+        const limit = naturalTooTall
+          ? Math.floor(viewportHeight * 0.34)
+          : Math.floor(panelRect.height - Math.max(overlap, 0));
+        const nextMax = Math.max(120, limit);
+        setOrderPanelMaxHeight((current) =>
+          current != null && Math.abs(current - nextMax) <= 1 ? current : nextMax
+        );
+      } else if (!naturalTooTall && orderPanelMaxHeight != null && overlap <= 1) {
+        setOrderPanelMaxHeight(null);
+      }
+    };
+
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(adjust);
+    };
+
+    schedule();
+    const observer = new ResizeObserver(schedule);
+    const observePanel = () => {
+      const panel = document.querySelector<HTMLElement>("[data-bill-estimate]");
+      if (panel) observer.observe(panel);
+    };
+    observePanel();
+    if (homeHeaderRef.current) observer.observe(homeHeaderRef.current);
+    const mutations = new MutationObserver(() => {
+      observePanel();
+      schedule();
+    });
+    mutations.observe(document.body, { childList: true });
+    window.addEventListener("resize", schedule);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      mutations.disconnect();
+      window.removeEventListener("resize", schedule);
+    };
+  }, [
+    menuOpen,
+    estimateOn,
+    estimateCount,
+    orderMinimized,
+    orderDetailsOpen,
+    homeBottomInset,
+    orderPanelMaxHeight,
+  ]);
 
   // Count unique guest visits to the restaurant home / digital menu (once per browser per day).
   useEffect(() => {
@@ -501,12 +591,18 @@ export function BrowseMenuClient({
           Closed stage is locked to the viewport height so CTAs stay on-screen
           without page scroll; branding/logo scale down on short phones. */}
       <header
+        ref={homeHeaderRef}
         className={`relative isolate w-full min-w-0 animate-rise ${
           menuOpen
             ? "min-h-[var(--app-height,100svh)] overflow-hidden md:min-h-0"
             : "flex h-full min-h-0 w-full min-w-0 flex-1 flex-col overflow-hidden md:h-auto md:flex-none md:overflow-visible"
         }`}
-        style={{ backgroundColor: lowerColor }}
+        style={{
+          backgroundColor: lowerColor,
+          ...(!menuOpen && homeBottomInset > 0
+            ? { paddingBottom: homeBottomInset }
+            : {}),
+        }}
       >
         <div
           className={`relative z-10 flex w-full min-w-0 flex-col ${
@@ -791,9 +887,11 @@ export function BrowseMenuClient({
           count={estimateCount}
           onClear={clearEstimate}
           onSetQuantity={setEstimateQuantity}
+          maxHeightPx={menuOpen ? null : orderPanelMaxHeight}
           whatsappOrder={
             enableWhatsAppOrder
               ? {
+                  minimized: orderMinimized,
                   href: whatsappHref,
                   fullName: orderFullName,
                   phoneNumber: orderPhone,

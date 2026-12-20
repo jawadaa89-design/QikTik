@@ -25,7 +25,11 @@ type Props = {
     onAddressChange: (value: string) => void;
     onDetailsOpenChange?: (open: boolean) => void;
     onMinimizedChange?: (minimized: boolean) => void;
+    /** When set, the parent controls whether the order list is minimized. */
+    minimized?: boolean;
   };
+  /** Limits the panel while the menu is closed so View menu stays visible. */
+  maxHeightPx?: number | null;
 };
 
 /** Sticky guest bill estimate — selected menu items + running total + clear all. */
@@ -37,13 +41,21 @@ export function BillEstimateBar({
   onSetQuantity,
   bottomOffsetPx = 0,
   whatsappOrder,
+  maxHeightPx = null,
 }: Props) {
   const t = useTranslations("menu");
   const tCommon = useTranslations("common");
   const [mounted, setMounted] = useState(false);
   const [detailsError, setDetailsError] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
-  const [minimized, setMinimized] = useState(false);
+  const [internalMinimized, setInternalMinimized] = useState(false);
+  const minimized = whatsappOrder?.minimized ?? internalMinimized;
+  const onMinimizedChange = whatsappOrder?.onMinimizedChange;
+  const setMinimized = (value: boolean | ((current: boolean) => boolean)) => {
+    const next = typeof value === "function" ? value(minimized) : value;
+    if (whatsappOrder?.minimized === undefined) setInternalMinimized(next);
+    onMinimizedChange?.(next);
+  };
   const nameRef = useRef<HTMLInputElement | null>(null);
   const phoneRef = useRef<HTMLInputElement | null>(null);
   const addressRef = useRef<HTMLInputElement | null>(null);
@@ -70,10 +82,9 @@ export function BillEstimateBar({
     onDetailsOpenChange?.(detailsOpen);
   }, [detailsOpen, onDetailsOpenChange]);
 
-  const onMinimizedChange = whatsappOrder?.onMinimizedChange;
   useEffect(() => {
-    onMinimizedChange?.(minimized);
-  }, [minimized, onMinimizedChange]);
+    if (whatsappOrder?.minimized === undefined) onMinimizedChange?.(minimized);
+  }, [minimized, onMinimizedChange, whatsappOrder?.minimized]);
 
   const listMinimized = Boolean(whatsappOrder) && minimized;
 
@@ -178,6 +189,7 @@ export function BillEstimateBar({
       style={{
         bottom: bottomOffsetPx,
         paddingBottom: "max(0.75rem, env(safe-area-inset-bottom, 0px))",
+        ...(maxHeightPx != null ? { maxHeight: maxHeightPx } : {}),
       }}
     >
       <div className="mx-auto flex w-full max-w-lg flex-col">
