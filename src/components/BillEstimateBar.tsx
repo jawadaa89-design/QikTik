@@ -47,6 +47,7 @@ export function BillEstimateBar({
   const nameRef = useRef<HTMLInputElement | null>(null);
   const phoneRef = useRef<HTMLInputElement | null>(null);
   const addressRef = useRef<HTMLInputElement | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -76,6 +77,89 @@ export function BillEstimateBar({
 
   const listMinimized = Boolean(whatsappOrder) && minimized;
 
+  // The order panel is portaled outside the menu scroller, so wheel and touch
+  // gestures on it would otherwise never scroll the menu behind it.
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel || !mounted || count <= 0) return;
+
+    const menuScroller = () =>
+      document.querySelector<HTMLElement>("[data-qiktik-scroll]") ??
+      document.querySelector<HTMLElement>(".venue-theme");
+
+    const canScroll = (el: HTMLElement, delta: number) => {
+      const overflowY = getComputedStyle(el).overflowY;
+      if (overflowY !== "auto" && overflowY !== "scroll") return false;
+      if (el.scrollHeight <= el.clientHeight + 1) return false;
+      if (delta < 0) return el.scrollTop > 0;
+      if (delta > 0) return el.scrollTop + el.clientHeight < el.scrollHeight - 1;
+      return false;
+    };
+
+    const nestedConsumes = (target: EventTarget | null, delta: number) => {
+      let el = target instanceof Element ? target : null;
+      while (el && el !== panel.parentElement) {
+        if (el instanceof HTMLElement && canScroll(el, delta)) return true;
+        el = el.parentElement;
+      }
+      return false;
+    };
+
+    const scrollMenu = (delta: number) => {
+      const scroller = menuScroller();
+      if (!scroller || delta === 0) return;
+      if (scroller.scrollHeight > scroller.clientHeight + 1) {
+        scroller.scrollTop += delta;
+        return;
+      }
+      window.scrollBy(0, delta);
+    };
+
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || event.deltaY === 0) return;
+      const delta =
+        event.deltaMode === 1
+          ? event.deltaY * 16
+          : event.deltaMode === 2
+            ? event.deltaY * window.innerHeight
+            : event.deltaY;
+      if (nestedConsumes(event.target, delta)) return;
+      scrollMenu(delta);
+      event.preventDefault();
+    };
+
+    let lastTouchY: number | null = null;
+    const onTouchStart = (event: TouchEvent) => {
+      lastTouchY = event.touches.length === 1 ? event.touches[0].clientY : null;
+    };
+    const onTouchMove = (event: TouchEvent) => {
+      if (lastTouchY === null || event.touches.length !== 1) return;
+      const y = event.touches[0].clientY;
+      const delta = lastTouchY - y;
+      lastTouchY = y;
+      if (delta === 0 || nestedConsumes(event.target, delta)) return;
+      scrollMenu(delta);
+      if (event.cancelable) event.preventDefault();
+    };
+    const onTouchEnd = () => {
+      lastTouchY = null;
+    };
+
+    panel.addEventListener("wheel", onWheel, { passive: false });
+    panel.addEventListener("touchstart", onTouchStart, { passive: true });
+    panel.addEventListener("touchmove", onTouchMove, { passive: false });
+    panel.addEventListener("touchend", onTouchEnd, { passive: true });
+    panel.addEventListener("touchcancel", onTouchEnd, { passive: true });
+
+    return () => {
+      panel.removeEventListener("wheel", onWheel);
+      panel.removeEventListener("touchstart", onTouchStart);
+      panel.removeEventListener("touchmove", onTouchMove);
+      panel.removeEventListener("touchend", onTouchEnd);
+      panel.removeEventListener("touchcancel", onTouchEnd);
+    };
+  }, [mounted, count]);
+
   const fullName = whatsappOrder?.fullName.trim() || "";
   const phoneNumber = whatsappOrder?.phoneNumber.trim() || "";
   const phoneDigits = phoneNumber.replace(/\D/g, "");
@@ -87,6 +171,7 @@ export function BillEstimateBar({
 
   return createPortal(
     <div
+      ref={panelRef}
       data-bill-estimate
       data-portal
       className="fixed inset-x-0 z-[180] max-h-[var(--app-height,100dvh)] overflow-y-auto border-t border-brass/25 bg-[#0c110f]/98 px-4 pt-3 shadow-[0_-12px_40px_rgba(0,0,0,0.45)] backdrop-blur-md"
@@ -149,8 +234,6 @@ export function BillEstimateBar({
               ? "max-h-[min(22dvh,9rem)]"
               : "max-h-[min(38dvh,14rem)]"
           }`}
-          onWheel={(e) => e.stopPropagation()}
-          onTouchMove={(e) => e.stopPropagation()}
         >
           {lines.map((line) => (
             <li
