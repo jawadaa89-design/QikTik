@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { QikTikLogo } from "@/components/QikTikLogo";
 import { LinkQrActions } from "@/components/LinkQrActions";
@@ -39,6 +40,7 @@ const PACKAGES: { id: PackageId; label: string }[] = [
 ];
 
 export default function PlatformNewVenuePage() {
+  const router = useRouter();
   const [password, setPassword] = useState("");
   const [unlocked, setUnlocked] = useState(false);
   const [unlockBusy, setUnlockBusy] = useState(false);
@@ -159,11 +161,12 @@ export default function PlatformNewVenuePage() {
         }
       }
 
-      setCreated(venue);
       setName("");
       setSlug("");
       setStaffPassword("");
       setLogoFile(null);
+      router.push("/platform");
+      router.refresh();
     } catch {
       setError("Network error");
     } finally {
