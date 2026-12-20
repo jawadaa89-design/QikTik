@@ -3,7 +3,12 @@ import { apiError } from "@/lib/validation";
 import { resolveVenue as resolveVenueRecord } from "@/lib/venue";
 
 /** Product features. Digital menu is always included in every package. */
-export type FeatureKey = "digitalMenu" | "alerts" | "ordering" | "pickup";
+export type FeatureKey =
+  | "digitalMenu"
+  | "alerts"
+  | "ordering"
+  | "pickup"
+  | "whatsappOrdering";
 
 /**
  * Packages (admin):
@@ -12,6 +17,7 @@ export type FeatureKey = "digitalMenu" | "alerts" | "ordering" | "pickup";
  * - Menu + pickup → menu + pickup register CTA (no waiter alerts)
  * - Menu + alerts + pickup → menu + pickup + alerts
  * - Menu + ordering + alerts + pickup → table ordering + alerts + pickup (one staff board)
+ * - Menu + WhatsApp ordering → guest selects items and sends a delivery order on WhatsApp
  *
  * Guest entry is always the /main home. Pickup is not a separate guest link.
  */
@@ -20,13 +26,15 @@ export type PackageId =
   | "menu_alerts"
   | "menu_pickup"
   | "menu_alerts_pickup"
-  | "menu_ordering";
+  | "menu_ordering"
+  | "menu_whatsapp";
 
 export type FeatureFlags = {
   digitalMenu: true;
   alerts: boolean;
   ordering: boolean;
   pickup: boolean;
+  whatsappOrdering: boolean;
 };
 
 export type ActivePackage = {
@@ -46,6 +54,7 @@ export const PACKAGE_PRESETS: Record<
       alerts: false,
       ordering: false,
       pickup: false,
+      whatsappOrdering: false,
     },
   },
   menu_alerts: {
@@ -55,6 +64,7 @@ export const PACKAGE_PRESETS: Record<
       alerts: true,
       ordering: false,
       pickup: false,
+      whatsappOrdering: false,
     },
   },
   menu_pickup: {
@@ -64,6 +74,7 @@ export const PACKAGE_PRESETS: Record<
       alerts: false,
       ordering: false,
       pickup: true,
+      whatsappOrdering: false,
     },
   },
   menu_alerts_pickup: {
@@ -73,6 +84,7 @@ export const PACKAGE_PRESETS: Record<
       alerts: true,
       ordering: false,
       pickup: true,
+      whatsappOrdering: false,
     },
   },
   menu_ordering: {
@@ -82,6 +94,17 @@ export const PACKAGE_PRESETS: Record<
       alerts: true,
       ordering: true,
       pickup: true,
+      whatsappOrdering: false,
+    },
+  },
+  menu_whatsapp: {
+    labelKey: "packageMenuWhatsapp",
+    features: {
+      digitalMenu: true,
+      alerts: false,
+      ordering: false,
+      pickup: false,
+      whatsappOrdering: true,
     },
   },
 };
@@ -92,13 +115,24 @@ export const DEFAULT_FEATURES: FeatureFlags = {
   alerts: true,
   ordering: true,
   pickup: true,
+  whatsappOrdering: false,
 };
 
 export function featuresFromFlags(
   alertsEnabled: boolean,
   orderingEnabled: boolean,
-  pickupEnabled: boolean
+  pickupEnabled: boolean,
+  whatsappOrderingEnabled = false
 ): FeatureFlags {
+  if (whatsappOrderingEnabled && !orderingEnabled) {
+    return {
+      digitalMenu: true,
+      alerts: false,
+      ordering: false,
+      pickup: false,
+      whatsappOrdering: true,
+    };
+  }
   return {
     digitalMenu: true,
     // Full ordering package always includes waiter alerts.
@@ -106,10 +140,12 @@ export function featuresFromFlags(
     ordering: orderingEnabled,
     // Full package (ordering) always includes pickup.
     pickup: pickupEnabled || orderingEnabled,
+    whatsappOrdering: false,
   };
 }
 
 export function packageIdFromFeatures(features: FeatureFlags): PackageId {
+  if (features.whatsappOrdering && !features.ordering) return "menu_whatsapp";
   if (features.ordering) return "menu_ordering";
   if (features.pickup && features.alerts) return "menu_alerts_pickup";
   if (features.pickup) return "menu_pickup";
@@ -136,7 +172,8 @@ export async function getActivePackage(
   const features = featuresFromFlags(
     venue.alertsEnabled,
     venue.orderingEnabled,
-    venue.pickupEnabled
+    venue.pickupEnabled,
+    venue.whatsappOrderingEnabled
   );
   return {
     id: packageIdFromFeatures(features),
@@ -181,7 +218,12 @@ export async function requireFeature(
 export async function setVenueFeatures(
   input:
     | { packageId: PackageId }
-    | { alerts: boolean; ordering: boolean; pickup: boolean },
+    | {
+        alerts: boolean;
+        ordering: boolean;
+        pickup: boolean;
+        whatsappOrdering?: boolean;
+      },
   venueId?: string
 ): Promise<ActivePackage> {
   const venue = await resolveVenueRecord({ id: venueId });
@@ -192,7 +234,12 @@ export async function setVenueFeatures(
   const features =
     "packageId" in input
       ? featuresFromPackageId(input.packageId)
-      : featuresFromFlags(input.alerts, input.ordering, input.pickup);
+      : featuresFromFlags(
+          input.alerts,
+          input.ordering,
+          input.pickup,
+          input.whatsappOrdering
+        );
 
   const updated = await prisma.venue.update({
     where: { id: venue.id },
@@ -200,13 +247,15 @@ export async function setVenueFeatures(
       alertsEnabled: features.alerts,
       orderingEnabled: features.ordering,
       pickupEnabled: features.pickup,
+      whatsappOrderingEnabled: features.whatsappOrdering,
     },
   });
 
   const next = featuresFromFlags(
     updated.alertsEnabled,
     updated.orderingEnabled,
-    updated.pickupEnabled
+    updated.pickupEnabled,
+    updated.whatsappOrderingEnabled
   );
   return {
     id: packageIdFromFeatures(next),

@@ -131,6 +131,8 @@ model Venue {
   orderingEnabled   Boolean  @default(true) @map("ordering_enabled")
   /** Guest pickup registration + staff pickup queue. */
   pickupEnabled     Boolean  @default(true) @map("pickup_enabled")
+  /** Menu + WhatsApp ordering: guest builds a delivery order and sends it on WhatsApp. */
+  whatsappOrderingEnabled Boolean @default(false) @map("whatsapp_ordering_enabled")
   /** Restaurant logo — Blob URL or /uploads/venues/… path */
   logoUrl           String?  @map("logo_url")
   /** Guest home hero / atmosphere photo — Blob URL or /uploads path */

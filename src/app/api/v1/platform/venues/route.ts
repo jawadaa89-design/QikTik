@@ -46,6 +46,7 @@ const createVenueSchema = z.object({
       "menu_pickup",
       "menu_alerts_pickup",
       "menu_ordering",
+      "menu_whatsapp",
     ])
     .default("menu_only"),
   password: z.string().min(1),
@@ -101,6 +102,7 @@ export async function POST(req: NextRequest) {
       alertsEnabled: features.alerts,
       orderingEnabled: features.ordering,
       pickupEnabled: features.pickup,
+      whatsappOrderingEnabled: features.whatsappOrdering,
       accentColor: withHash(
         parsed.data.accentColor,
         DEFAULT_VENUE_BRAND.accentColor
@@ -172,6 +174,7 @@ export async function GET(req: NextRequest) {
       alertsEnabled: true,
       orderingEnabled: true,
       pickupEnabled: true,
+      whatsappOrderingEnabled: true,
       logoUrl: true,
       accentColor: true,
       backgroundColor: true,
@@ -186,7 +189,12 @@ export async function GET(req: NextRequest) {
   return Response.json({
     venues: venues.map((v) => {
       const packageId = packageIdFromFeatures(
-        featuresFromFlags(v.alertsEnabled, v.orderingEnabled, v.pickupEnabled)
+        featuresFromFlags(
+          v.alertsEnabled,
+          v.orderingEnabled,
+          v.pickupEnabled,
+          v.whatsappOrderingEnabled
+        )
       );
       return {
         id: v.id,

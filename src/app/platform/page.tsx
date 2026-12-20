@@ -42,6 +42,7 @@ const PACKAGES: { id: PackageId; label: string }[] = [
   { id: "menu_pickup", label: "Menu + pickup" },
   { id: "menu_alerts_pickup", label: "Menu + alerts + pickup" },
   { id: "menu_ordering", label: "Menu + ordering + alerts + pickup" },
+  { id: "menu_whatsapp", label: "Menu + WhatsApp ordering" },
 ];
 
 const PACKAGE_LABEL: Record<PackageId, string> = Object.fromEntries(

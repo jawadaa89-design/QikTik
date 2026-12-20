@@ -14,6 +14,10 @@ type Props = {
   onSetQuantity: (itemId: string, quantity: number) => void;
   /** Extra bottom offset in px when another fixed footer sits below (e.g. call waiter). */
   bottomOffsetPx?: number;
+  /** WhatsApp delivery order: summary + Place order link that opens the chat. */
+  whatsappOrder?: {
+    href: string | null;
+  };
 };
 
 /** Sticky guest bill estimate — selected menu items + running total + clear all. */
@@ -24,6 +28,7 @@ export function BillEstimateBar({
   onClear,
   onSetQuantity,
   bottomOffsetPx = 0,
+  whatsappOrder,
 }: Props) {
   const t = useTranslations("menu");
   const tCommon = useTranslations("common");
@@ -49,7 +54,7 @@ export function BillEstimateBar({
         <div className="flex shrink-0 items-center justify-between gap-3">
           <div className="min-w-0 flex-1 rounded-2xl border border-brass/50 bg-brass px-3.5 py-2.5 shadow-[0_8px_24px_rgba(196,163,90,0.35)]">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-[#0c100e]/75">
-              {t("estimatedBill")}
+              {whatsappOrder ? t("orderSummary") : t("estimatedBill")}
             </p>
             <p className="font-display text-xl font-bold text-[#0c100e]">
               {formatPrice(total)}
@@ -107,9 +112,34 @@ export function BillEstimateBar({
             </li>
           ))}
         </ul>
-        <p className="mt-1.5 shrink-0 text-[10px] font-semibold text-brass">
-          {t("calculationHint")}
-        </p>
+        {whatsappOrder ? (
+          whatsappOrder.href ? (
+            <>
+              <a
+                href={whatsappOrder.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2.5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-4 py-3 text-base font-bold text-[#0c100e] shadow-[0_8px_24px_rgba(37,211,102,0.28)]"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                  <path d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.33 4.94L2 22l5.39-1.41a9.9 9.9 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.84C21.94 6.4 17.5 2 12.04 2Zm5.77 13.95c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.29-.12.57.17.29.74 1.22 1.59 1.98 1.1.97 2.02 1.28 2.31 1.42.29.14.45.12.62-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.37Z" />
+                </svg>
+                {t("placeOrder")}
+              </a>
+              <p className="mt-1.5 shrink-0 text-[10px] font-semibold text-brass">
+                {t("whatsappOrderHint")}
+              </p>
+            </>
+          ) : (
+            <p className="mt-2 shrink-0 text-xs font-semibold text-alert">
+              {t("whatsappMissingNumber")}
+            </p>
+          )
+        ) : (
+          <p className="mt-1.5 shrink-0 text-[10px] font-semibold text-brass">
+            {t("calculationHint")}
+          </p>
+        )}
         <span className="sr-only">{tCommon("total")}</span>
       </div>
     </div>,

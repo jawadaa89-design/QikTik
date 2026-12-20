@@ -25,6 +25,10 @@ import {
 } from "@/components/VenueThemeProvider";
 import { externalHref } from "@/lib/venue-brand";
 import {
+  buildWhatsAppOrderMessage,
+  whatsappOrderHref,
+} from "@/lib/whatsapp-order";
+import {
   venueAskBillPath,
   venueCallWaiterPath,
   venueOrderTablePath,
@@ -60,6 +64,8 @@ type Props = {
   enableOrderAtTable?: boolean;
   /** Menu+pickup: register for pickup notifications from the menu. */
   enablePickup?: boolean;
+  /** Menu + WhatsApp ordering: select items and send a delivery order on WhatsApp. */
+  enableWhatsAppOrder?: boolean;
   /** Hide items and show a coming-soon placeholder. */
   comingSoon?: boolean;
 };
@@ -71,6 +77,7 @@ export function BrowseMenuClient({
   enableCallWaiter = false,
   enableOrderAtTable = false,
   enablePickup = false,
+  enableWhatsAppOrder = false,
   comingSoon = false,
 }: Props) {
   const t = useTranslations("common");
@@ -85,10 +92,11 @@ export function BrowseMenuClient({
     tagline,
     lowerBackgroundColor,
     membersClubUrl,
+    phone,
   } = useVenueBrand();
   const membersClubHref = externalHref(membersClubUrl);
   const lowerColor = lowerBackgroundColor || "#141414";
-  const estimateOn = billEstimateEnabled !== false;
+  const estimateOn = enableWhatsAppOrder || billEstimateEnabled !== false;
   const {
     lines: estimateLines,
     total: estimateTotal,
@@ -105,6 +113,26 @@ export function BrowseMenuClient({
   const [menuOpen, setMenuOpen] = useState(false);
   const [detailItem, setDetailItem] = useState<MenuItem | null>(null);
   const menuSectionRef = useRef<HTMLDivElement | null>(null);
+
+  const whatsappHref = useMemo(() => {
+    if (!enableWhatsAppOrder || estimateCount <= 0) return null;
+    const message = buildWhatsAppOrderMessage({
+      lines: estimateLines,
+      total: estimateTotal,
+      intro: tMenu("whatsappOrderIntro", { venue: venueName }),
+      totalLabel: tMenu("whatsappTotal"),
+      deliveryLabel: tMenu("whatsappDelivery"),
+    });
+    return whatsappOrderHref(phone, message);
+  }, [
+    enableWhatsAppOrder,
+    estimateCount,
+    estimateLines,
+    estimateTotal,
+    phone,
+    tMenu,
+    venueName,
+  ]);
 
   function toggleMenu() {
     setMenuOpen((open) => {
@@ -706,7 +734,9 @@ export function BrowseMenuClient({
                                 >
                                   {selected
                                     ? tMenu("removeFromCalculation")
-                                    : tMenu("addToCalculation")}
+                                    : enableWhatsAppOrder
+                                      ? tMenu("addToOrder")
+                                      : tMenu("addToCalculation")}
                                 </button>
                               ) : null}
                             </div>
@@ -722,7 +752,10 @@ export function BrowseMenuClient({
                 )}
               </section>
               {estimateOn && estimateCount > 0 ? (
-                <div className="h-64" aria-hidden />
+                <div
+                  className={enableWhatsAppOrder ? "h-80" : "h-64"}
+                  aria-hidden
+                />
               ) : null}
             </>
           )}
@@ -736,6 +769,9 @@ export function BrowseMenuClient({
           count={estimateCount}
           onClear={clearEstimate}
           onSetQuantity={setEstimateQuantity}
+          whatsappOrder={
+            enableWhatsAppOrder ? { href: whatsappHref } : undefined
+          }
         />
       ) : null}
 
@@ -747,6 +783,7 @@ export function BrowseMenuClient({
             estimateOn ? isEstimateSelected(detailItem.id) : false
           }
           onToggleCalculation={estimateOn ? toggleEstimate : undefined}
+          orderMode={enableWhatsAppOrder}
         />
       ) : null}
     </div>

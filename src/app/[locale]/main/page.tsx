@@ -35,6 +35,9 @@ export default async function VenueMainPage({ params }: Props) {
   const enableCallWaiter = venue
     ? await hasFeature("alerts", venue.id)
     : false;
+  const enableWhatsAppOrder = venue
+    ? await hasFeature("whatsappOrdering", venue.id)
+    : false;
 
   return (
     <BrowseMenuClient
@@ -44,6 +47,7 @@ export default async function VenueMainPage({ params }: Props) {
       enableOrderAtTable={enableOrderAtTable}
       enableCallWaiter={enableCallWaiter}
       enablePickup={enablePickup}
+      enableWhatsAppOrder={enableWhatsAppOrder}
     />
   );
 }

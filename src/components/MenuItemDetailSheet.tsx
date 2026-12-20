@@ -13,6 +13,8 @@ type Props = {
   /** When set, show add/remove for the guest bill estimate. */
   calculationSelected?: boolean;
   onToggleCalculation?: (item: MenuItem) => void;
+  /** WhatsApp ordering uses “Add to order” instead of “Add to bill”. */
+  orderMode?: boolean;
 };
 
 /** View-only item detail — large photo, full description, allergens, extras. */
@@ -21,6 +23,7 @@ export function MenuItemDetailSheet({
   onClose,
   calculationSelected = false,
   onToggleCalculation,
+  orderMode = false,
 }: Props) {
   const t = useTranslations("menu");
   const tCommon = useTranslations("common");
@@ -165,7 +168,9 @@ export function MenuItemDetailSheet({
               >
                 {calculationSelected
                   ? t("removeFromCalculation")
-                  : t("addToCalculation")}
+                  : orderMode
+                    ? t("addToOrder")
+                    : t("addToCalculation")}
               </button>
             ) : null}
 

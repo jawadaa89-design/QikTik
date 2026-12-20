@@ -886,6 +886,9 @@ export type AdminMessages = {
   packageMenuPickupDesc: string;
   packageMenuAlertsPickupDesc: string;
   packageMenuOrderingDesc: string;
+  packageMenuWhatsapp: string;
+  packageMenuWhatsappDesc: string;
+  featureWhatsappOrdering: string;
   featureDigitalMenu: string;
   featureAlerts: string;
   featureOrdering: string;
@@ -1129,6 +1132,10 @@ const adminEn: AdminMessages = {
     "Guest menu home with pickup registration + waiter alerts",
   packageMenuOrderingDesc:
     "Table ordering, pickup, one alerts + pickup board, kitchen and waiter",
+  packageMenuWhatsapp: "Menu + WhatsApp ordering",
+  packageMenuWhatsappDesc:
+    "Guests select items from the menu and send the delivery order to the restaurant on WhatsApp",
+  featureWhatsappOrdering: "WhatsApp delivery ordering",
   featureDigitalMenu: "Digital Menu",
   featureAlerts: "Waiter alerts / call waiter",
   featureOrdering: "Table ordering",
@@ -1372,6 +1379,10 @@ const adminAr: AdminMessages = {
     "الصفحة الرئيسية للقائمة مع تسجيل الاستلام + تنبيهات النادل",
   packageMenuOrderingDesc:
     "طلب الطاولات، الاستلام، لوحة تنبيهات واستلام واحدة، مطبخ ونادل",
+  packageMenuWhatsapp: "القائمة + الطلب عبر واتساب",
+  packageMenuWhatsappDesc:
+    "يختار الضيوف أصنافًا من القائمة ويرسلون طلب التوصيل إلى المطعم عبر واتساب",
+  featureWhatsappOrdering: "طلب التوصيل عبر واتساب",
   featureDigitalMenu: "القائمة الرقمية",
   featureAlerts: "تنبيهات النادل / استدعاء النادل",
   featureOrdering: "طلب الطاولات",
@@ -1615,6 +1626,10 @@ const adminHe: AdminMessages = {
     "דף בית התפריט עם הרשמה לאיסוף + התראות מלצר",
   packageMenuOrderingDesc:
     "הזמנות שולחן, איסוף, לוח התראות+איסוף אחד, מטבח ומלצר",
+  packageMenuWhatsapp: "תפריט + הזמנה בוואטסאפ",
+  packageMenuWhatsappDesc:
+    "האורחים בוחרים פריטים מהתפריט ושולחים את הזמנת המשלוח למסעדה בוואטסאפ",
+  featureWhatsappOrdering: "הזמנת משלוח בוואטסאפ",
   featureDigitalMenu: "תפריט דיגיטלי",
   featureAlerts: "התראות מלצר / קריאה למלצר",
   featureOrdering: "הזמנות משולחן",
@@ -1859,6 +1874,10 @@ const adminRu: AdminMessages = {
     "Главная страница меню с регистрацией на самовывоз + оповещения",
   packageMenuOrderingDesc:
     "Заказы со стола, самовывоз, одна доска оповещений+самовывоза, кухня и официант",
+  packageMenuWhatsapp: "Меню + заказ в WhatsApp",
+  packageMenuWhatsappDesc:
+    "Гости выбирают блюда из меню и отправляют заказ на доставку ресторану в WhatsApp",
+  featureWhatsappOrdering: "Заказ доставки в WhatsApp",
   featureDigitalMenu: "Цифровое меню",
   featureAlerts: "Оповещения / вызов официанта",
   featureOrdering: "Заказ со стола",

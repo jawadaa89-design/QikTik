@@ -34,6 +34,7 @@ const PACKAGE_OPTIONS: PackageId[] = [
   "menu_pickup",
   "menu_alerts_pickup",
   "menu_ordering",
+  "menu_whatsapp",
 ];
 
 type Dashboard = {
@@ -468,6 +469,8 @@ export default function AdminPage() {
         return t.packageMenuAlertsPickup;
       case "menu_ordering":
         return t.packageMenuOrdering;
+      case "menu_whatsapp":
+        return t.packageMenuWhatsapp;
     }
   }
 
@@ -483,6 +486,8 @@ export default function AdminPage() {
         return t.packageMenuAlertsPickupDesc;
       case "menu_ordering":
         return t.packageMenuOrderingDesc;
+      case "menu_whatsapp":
+        return t.packageMenuWhatsappDesc;
     }
   }
 
@@ -3141,6 +3146,7 @@ export default function AdminPage() {
                     [t.featureAlerts, features.alerts] as const,
                     [t.featureOrdering, features.ordering] as const,
                     [t.featurePickup, features.pickup] as const,
+                    [t.featureWhatsappOrdering, features.whatsappOrdering] as const,
                   ] as const
                 ).map(([label, on]) => (
                   <div
