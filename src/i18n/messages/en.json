@@ -57,6 +57,8 @@
     "estimatedBill": "Estimated bill",
     "calculationCount": "{count} items",
     "clearCalculation": "Clear all",
+    "minimizeOrder": "Minimize order",
+    "expandOrder": "Show order",
     "calculationHint": "Estimate only — not an order.",
     "addToOrder": "Add to order",
     "orderSummary": "Order summary",

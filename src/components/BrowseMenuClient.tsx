@@ -115,6 +115,8 @@ export function BrowseMenuClient({
   const [orderFullName, setOrderFullName] = useState("");
   const [orderAddress, setOrderAddress] = useState("");
   const [orderPhone, setOrderPhone] = useState("");
+  const [orderDetailsOpen, setOrderDetailsOpen] = useState(false);
+  const [orderMinimized, setOrderMinimized] = useState(false);
   const menuSectionRef = useRef<HTMLDivElement | null>(null);
 
   const whatsappHref = useMemo(() => {
@@ -765,7 +767,15 @@ export function BrowseMenuClient({
               </section>
               {estimateOn && estimateCount > 0 ? (
                 <div
-                  className={enableWhatsAppOrder ? "h-[35rem]" : "h-64"}
+                  className={
+                    enableWhatsAppOrder
+                      ? orderMinimized
+                        ? "h-28"
+                        : orderDetailsOpen
+                          ? "h-[35rem]"
+                          : "h-80"
+                      : "h-64"
+                  }
                   aria-hidden
                 />
               ) : null}
@@ -791,6 +801,8 @@ export function BrowseMenuClient({
                   onFullNameChange: setOrderFullName,
                   onPhoneNumberChange: setOrderPhone,
                   onAddressChange: setOrderAddress,
+                  onDetailsOpenChange: setOrderDetailsOpen,
+                  onMinimizedChange: setOrderMinimized,
                 }
               : undefined
           }

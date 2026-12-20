@@ -57,6 +57,8 @@
     "estimatedBill": "חשבון משוער",
     "calculationCount": "{count} פריטים",
     "clearCalculation": "נקה הכל",
+    "minimizeOrder": "מזעור ההזמנה",
+    "expandOrder": "הצגת ההזמנה",
     "calculationHint": "הערכה בלבד — לא הזמנה.",
     "addToOrder": "הוסף להזמנה",
     "orderSummary": "סיכום ההזמנה",

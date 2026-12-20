@@ -57,6 +57,8 @@
     "estimatedBill": "الفاتورة المتوقعة",
     "calculationCount": "{count} أصناف",
     "clearCalculation": "حذف الكل",
+    "minimizeOrder": "تصغير الطلب",
+    "expandOrder": "عرض الطلب",
     "calculationHint": "تقدير فقط — ليس طلباً.",
     "addToOrder": "أضف للطلب",
     "orderSummary": "ملخص الطلب",

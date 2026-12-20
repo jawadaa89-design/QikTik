@@ -23,6 +23,8 @@ type Props = {
     onFullNameChange: (value: string) => void;
     onPhoneNumberChange: (value: string) => void;
     onAddressChange: (value: string) => void;
+    onDetailsOpenChange?: (open: boolean) => void;
+    onMinimizedChange?: (minimized: boolean) => void;
   };
 };
 
@@ -40,6 +42,8 @@ export function BillEstimateBar({
   const tCommon = useTranslations("common");
   const [mounted, setMounted] = useState(false);
   const [detailsError, setDetailsError] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const [minimized, setMinimized] = useState(false);
   const nameRef = useRef<HTMLInputElement | null>(null);
   const phoneRef = useRef<HTMLInputElement | null>(null);
   const addressRef = useRef<HTMLInputElement | null>(null);
@@ -47,6 +51,30 @@ export function BillEstimateBar({
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (count <= 0) {
+      setDetailsOpen(false);
+      setDetailsError(false);
+      setMinimized(false);
+    }
+  }, [count]);
+
+  useEffect(() => {
+    if (detailsOpen) nameRef.current?.focus();
+  }, [detailsOpen]);
+
+  const onDetailsOpenChange = whatsappOrder?.onDetailsOpenChange;
+  useEffect(() => {
+    onDetailsOpenChange?.(detailsOpen);
+  }, [detailsOpen, onDetailsOpenChange]);
+
+  const onMinimizedChange = whatsappOrder?.onMinimizedChange;
+  useEffect(() => {
+    onMinimizedChange?.(minimized);
+  }, [minimized, onMinimizedChange]);
+
+  const listMinimized = Boolean(whatsappOrder) && minimized;
 
   const fullName = whatsappOrder?.fullName.trim() || "";
   const phoneNumber = whatsappOrder?.phoneNumber.trim() || "";
@@ -80,6 +108,31 @@ export function BillEstimateBar({
               </span>
             </p>
           </div>
+          {whatsappOrder ? (
+            <button
+              type="button"
+              onClick={() => setMinimized((value) => !value)}
+              aria-expanded={!minimized}
+              aria-label={minimized ? t("expandOrder") : t("minimizeOrder")}
+              title={minimized ? t("expandOrder") : t("minimizeOrder")}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-ink-soft"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden
+                className={minimized ? "rotate-180" : ""}
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          ) : null}
           <button
             type="button"
             onClick={onClear}
@@ -89,9 +142,12 @@ export function BillEstimateBar({
           </button>
         </div>
 
+        {listMinimized ? null : (
         <ul
           className={`mt-2 min-h-0 space-y-1.5 overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch] [touch-action:pan-y] ${
-            whatsappOrder ? "max-h-[min(22dvh,9rem)]" : "max-h-[min(38dvh,14rem)]"
+            whatsappOrder && detailsOpen
+              ? "max-h-[min(22dvh,9rem)]"
+              : "max-h-[min(38dvh,14rem)]"
           }`}
           onWheel={(e) => e.stopPropagation()}
           onTouchMove={(e) => e.stopPropagation()}
@@ -131,9 +187,11 @@ export function BillEstimateBar({
             </li>
           ))}
         </ul>
-        {whatsappOrder ? (
+        )}
+        {listMinimized ? null : whatsappOrder ? (
           whatsappOrder.href ? (
             <>
+              {detailsOpen ? (
               <div className="mt-2.5 grid shrink-0 gap-2">
                 <label className="block">
                   <span className="text-[11px] font-semibold text-ink-soft">
@@ -198,11 +256,24 @@ export function BillEstimateBar({
                   />
                 </label>
               </div>
-              {detailsError ? (
+              ) : null}
+              {detailsOpen && detailsError ? (
                 <p role="alert" className="mt-1.5 shrink-0 text-xs font-semibold text-alert">
                   {t("whatsappDetailsRequired")}
                 </p>
               ) : null}
+              {!detailsOpen ? (
+                <button
+                  type="button"
+                  onClick={() => setDetailsOpen(true)}
+                  className="mt-2.5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-4 py-3 text-base font-bold text-[#0c100e] shadow-[0_8px_24px_rgba(37,211,102,0.28)]"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                    <path d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.33 4.94L2 22l5.39-1.41a9.9 9.9 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.84C21.94 6.4 17.5 2 12.04 2Zm5.77 13.95c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.29-.12.57.17.29.74 1.22 1.59 1.98 1.1.97 2.02 1.28 2.31 1.42.29.14.45.12.62-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.37Z" />
+                  </svg>
+                  {t("placeOrder")}
+                </button>
+              ) : (
               <a
                 href={whatsappOrder.href}
                 target="_blank"
@@ -222,9 +293,12 @@ export function BillEstimateBar({
                 </svg>
                 {t("placeOrder")}
               </a>
+              )}
+              {detailsOpen ? (
               <p className="mt-1.5 shrink-0 text-[10px] font-semibold text-brass">
                 {t("whatsappOrderHint")}
               </p>
+              ) : null}
             </>
           ) : (
             <p className="mt-2 shrink-0 text-xs font-semibold text-alert">

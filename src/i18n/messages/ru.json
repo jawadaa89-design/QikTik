@@ -57,6 +57,8 @@
     "estimatedBill": "Ориентировочный счёт",
     "calculationCount": "{count} поз.",
     "clearCalculation": "Очистить всё",
+    "minimizeOrder": "Свернуть заказ",
+    "expandOrder": "Показать заказ",
     "calculationHint": "Только оценка — не заказ.",
     "addToOrder": "В заказ",
     "orderSummary": "Состав заказа",
