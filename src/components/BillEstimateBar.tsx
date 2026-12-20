@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import { formatPrice } from "@/lib/utils";
@@ -17,6 +17,12 @@ type Props = {
   /** WhatsApp delivery order: summary + Place order link that opens the chat. */
   whatsappOrder?: {
     href: string | null;
+    fullName: string;
+    phoneNumber: string;
+    address: string;
+    onFullNameChange: (value: string) => void;
+    onPhoneNumberChange: (value: string) => void;
+    onAddressChange: (value: string) => void;
   };
 };
 
@@ -33,10 +39,21 @@ export function BillEstimateBar({
   const t = useTranslations("menu");
   const tCommon = useTranslations("common");
   const [mounted, setMounted] = useState(false);
+  const [detailsError, setDetailsError] = useState(false);
+  const nameRef = useRef<HTMLInputElement | null>(null);
+  const phoneRef = useRef<HTMLInputElement | null>(null);
+  const addressRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  const fullName = whatsappOrder?.fullName.trim() || "";
+  const phoneNumber = whatsappOrder?.phoneNumber.trim() || "";
+  const phoneDigits = phoneNumber.replace(/\D/g, "");
+  const phoneValid = phoneDigits.length >= 8 && phoneDigits.length <= 15;
+  const address = whatsappOrder?.address.trim() || "";
+  const detailsComplete = Boolean(fullName && phoneValid && address);
 
   if (count <= 0 || !mounted) return null;
 
@@ -44,7 +61,7 @@ export function BillEstimateBar({
     <div
       data-bill-estimate
       data-portal
-      className="fixed inset-x-0 z-[180] border-t border-brass/25 bg-[#0c110f]/98 px-4 pt-3 shadow-[0_-12px_40px_rgba(0,0,0,0.45)] backdrop-blur-md"
+      className="fixed inset-x-0 z-[180] max-h-[var(--app-height,100dvh)] overflow-y-auto border-t border-brass/25 bg-[#0c110f]/98 px-4 pt-3 shadow-[0_-12px_40px_rgba(0,0,0,0.45)] backdrop-blur-md"
       style={{
         bottom: bottomOffsetPx,
         paddingBottom: "max(0.75rem, env(safe-area-inset-bottom, 0px))",
@@ -73,7 +90,9 @@ export function BillEstimateBar({
         </div>
 
         <ul
-          className="mt-2 max-h-[min(38dvh,14rem)] min-h-0 space-y-1.5 overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch] [touch-action:pan-y]"
+          className={`mt-2 min-h-0 space-y-1.5 overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch] [touch-action:pan-y] ${
+            whatsappOrder ? "max-h-[min(22dvh,9rem)]" : "max-h-[min(38dvh,14rem)]"
+          }`}
           onWheel={(e) => e.stopPropagation()}
           onTouchMove={(e) => e.stopPropagation()}
         >
@@ -115,10 +134,87 @@ export function BillEstimateBar({
         {whatsappOrder ? (
           whatsappOrder.href ? (
             <>
+              <div className="mt-2.5 grid shrink-0 gap-2">
+                <label className="block">
+                  <span className="text-[11px] font-semibold text-ink-soft">
+                    {t("whatsappFullName")} <span className="text-alert">*</span>
+                  </span>
+                  <input
+                    ref={nameRef}
+                    type="text"
+                    value={whatsappOrder.fullName}
+                    onChange={(e) => {
+                      whatsappOrder.onFullNameChange(e.target.value);
+                      if (detailsError) setDetailsError(false);
+                    }}
+                    autoComplete="name"
+                    maxLength={80}
+                    required
+                    aria-invalid={detailsError && !fullName}
+                    placeholder={t("whatsappFullNamePlaceholder")}
+                    className="mt-1 w-full rounded-xl border border-white/15 bg-white/[0.05] px-3 py-2 text-base text-ink outline-none placeholder:text-ink-soft/45 focus:border-brass/60"
+                  />
+                </label>
+                <label className="block">
+                  <span className="text-[11px] font-semibold text-ink-soft">
+                    {t("whatsappPhone")} <span className="text-alert">*</span>
+                  </span>
+                  <input
+                    ref={phoneRef}
+                    type="tel"
+                    inputMode="tel"
+                    value={whatsappOrder.phoneNumber}
+                    onChange={(e) => {
+                      whatsappOrder.onPhoneNumberChange(e.target.value);
+                      if (detailsError) setDetailsError(false);
+                    }}
+                    autoComplete="tel"
+                    maxLength={24}
+                    required
+                    dir="ltr"
+                    aria-invalid={detailsError && !phoneValid}
+                    placeholder={t("whatsappPhonePlaceholder")}
+                    className="mt-1 w-full rounded-xl border border-white/15 bg-white/[0.05] px-3 py-2 text-base text-ink outline-none placeholder:text-ink-soft/45 focus:border-brass/60 rtl:text-right"
+                  />
+                </label>
+                <label className="block">
+                  <span className="text-[11px] font-semibold text-ink-soft">
+                    {t("whatsappAddress")} <span className="text-alert">*</span>
+                  </span>
+                  <input
+                    ref={addressRef}
+                    type="text"
+                    value={whatsappOrder.address}
+                    onChange={(e) => {
+                      whatsappOrder.onAddressChange(e.target.value);
+                      if (detailsError) setDetailsError(false);
+                    }}
+                    autoComplete="street-address"
+                    maxLength={200}
+                    required
+                    aria-invalid={detailsError && !address}
+                    placeholder={t("whatsappAddressPlaceholder")}
+                    className="mt-1 w-full rounded-xl border border-white/15 bg-white/[0.05] px-3 py-2 text-base text-ink outline-none placeholder:text-ink-soft/45 focus:border-brass/60"
+                  />
+                </label>
+              </div>
+              {detailsError ? (
+                <p role="alert" className="mt-1.5 shrink-0 text-xs font-semibold text-alert">
+                  {t("whatsappDetailsRequired")}
+                </p>
+              ) : null}
               <a
                 href={whatsappOrder.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e) => {
+                  if (detailsComplete) return;
+                  e.preventDefault();
+                  setDetailsError(true);
+                  if (!fullName) nameRef.current?.focus();
+                  else if (!phoneValid) phoneRef.current?.focus();
+                  else addressRef.current?.focus();
+                }}
                 className="mt-2.5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-4 py-3 text-base font-bold text-[#0c100e] shadow-[0_8px_24px_rgba(37,211,102,0.28)]"
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden>

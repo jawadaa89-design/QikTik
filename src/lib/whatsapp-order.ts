@@ -18,11 +18,32 @@ export function buildWhatsAppOrderMessage(input: {
   intro: string;
   totalLabel: string;
   deliveryLabel: string;
+  fullName?: string;
+  phoneNumber?: string;
+  address?: string;
+  fullNameLabel?: string;
+  phoneNumberLabel?: string;
+  addressLabel?: string;
 }): string {
   const itemLines = input.lines.map((line) => {
     const unit = parseFloat(line.item.price || "0");
     return `${line.quantity} × ${line.item.name} — ${formatPrice(unit * line.quantity)}`;
   });
+
+  const fullName = input.fullName?.trim() || "";
+  const phoneNumber = input.phoneNumber?.trim() || "";
+  const address = input.address?.trim() || "";
+  const customerLines =
+    fullName || phoneNumber || address
+      ? [
+          "",
+          ...(fullName ? [`${input.fullNameLabel || "Full name"}: ${fullName}`] : []),
+          ...(phoneNumber
+            ? [`${input.phoneNumberLabel || "Phone number"}: ${phoneNumber}`]
+            : []),
+          ...(address ? [`${input.addressLabel || "Address"}: ${address}`] : []),
+        ]
+      : [];
 
   return [
     input.intro,
@@ -31,6 +52,7 @@ export function buildWhatsAppOrderMessage(input: {
     "",
     `${input.totalLabel}: ${formatPrice(input.total)}`,
     input.deliveryLabel,
+    ...customerLines,
   ].join("\n");
 }
 

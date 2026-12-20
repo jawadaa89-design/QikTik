@@ -112,6 +112,9 @@ export function BrowseMenuClient({
   /** Landing first — menu items expand below Call waiter after guest taps Menu. */
   const [menuOpen, setMenuOpen] = useState(false);
   const [detailItem, setDetailItem] = useState<MenuItem | null>(null);
+  const [orderFullName, setOrderFullName] = useState("");
+  const [orderAddress, setOrderAddress] = useState("");
+  const [orderPhone, setOrderPhone] = useState("");
   const menuSectionRef = useRef<HTMLDivElement | null>(null);
 
   const whatsappHref = useMemo(() => {
@@ -122,6 +125,12 @@ export function BrowseMenuClient({
       intro: tMenu("whatsappOrderIntro", { venue: venueName }),
       totalLabel: tMenu("whatsappTotal"),
       deliveryLabel: tMenu("whatsappDelivery"),
+      fullName: orderFullName,
+      phoneNumber: orderPhone,
+      address: orderAddress,
+      fullNameLabel: tMenu("whatsappFullName"),
+      phoneNumberLabel: tMenu("whatsappPhone"),
+      addressLabel: tMenu("whatsappAddress"),
     });
     return whatsappOrderHref(phone, message);
   }, [
@@ -129,6 +138,9 @@ export function BrowseMenuClient({
     estimateCount,
     estimateLines,
     estimateTotal,
+    orderAddress,
+    orderFullName,
+    orderPhone,
     phone,
     tMenu,
     venueName,
@@ -753,7 +765,7 @@ export function BrowseMenuClient({
               </section>
               {estimateOn && estimateCount > 0 ? (
                 <div
-                  className={enableWhatsAppOrder ? "h-80" : "h-64"}
+                  className={enableWhatsAppOrder ? "h-[35rem]" : "h-64"}
                   aria-hidden
                 />
               ) : null}
@@ -770,7 +782,17 @@ export function BrowseMenuClient({
           onClear={clearEstimate}
           onSetQuantity={setEstimateQuantity}
           whatsappOrder={
-            enableWhatsAppOrder ? { href: whatsappHref } : undefined
+            enableWhatsAppOrder
+              ? {
+                  href: whatsappHref,
+                  fullName: orderFullName,
+                  phoneNumber: orderPhone,
+                  address: orderAddress,
+                  onFullNameChange: setOrderFullName,
+                  onPhoneNumberChange: setOrderPhone,
+                  onAddressChange: setOrderAddress,
+                }
+              : undefined
           }
         />
       ) : null}
