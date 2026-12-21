@@ -322,13 +322,21 @@ export function BrowseMenuClient({
     "inline-flex w-full min-h-[2.35rem] min-w-0 flex-1 items-center justify-center gap-2 overflow-hidden rounded-2xl px-3 text-[0.95rem] font-semibold transition disabled:opacity-55 md:min-h-[3.25rem] md:gap-2.5 md:px-4 md:py-3.5 md:text-base";
   const stageOutlineBtn = `${stageBtn} border border-white/20 bg-transparent text-ink hover:bg-white/[0.04]`;
 
+  // Menu only and Menu + WhatsApp ordering have no other package actions,
+  // so the menu button stays compact and centered in the button area.
+  const compactMenuButton =
+    !enableOrderAtTable && !enablePickup && !enableCallWaiter;
+
   function guestActions(variant: "stage" | "compact") {
     const stage = variant === "stage";
+    const compactStageMenu = stage && compactMenuButton;
     return (
       <div
         className={
           stage
-            ? "flex h-full min-h-0 w-full min-w-0 flex-1 flex-col gap-1 md:h-auto md:flex-none md:gap-2.5"
+            ? compactMenuButton
+              ? "flex h-full min-h-0 w-full min-w-0 flex-1 flex-col items-center justify-center gap-1 md:h-auto md:flex-none md:gap-2.5"
+              : "flex h-full min-h-0 w-full min-w-0 flex-1 flex-col gap-1 md:h-auto md:flex-none md:gap-2.5"
             : "space-y-2.5"
         }
       >
@@ -337,7 +345,9 @@ export function BrowseMenuClient({
           onClick={toggleMenu}
           aria-expanded={menuOpen}
           className={
-            stage
+            compactStageMenu
+              ? "inline-flex min-h-[3rem] w-auto min-w-[11.5rem] max-w-full shrink-0 items-center justify-center gap-2 overflow-hidden rounded-2xl bg-brass px-6 py-2.5 text-[0.95rem] font-bold text-[#0c100e] shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition hover:brightness-105 md:min-h-[3.25rem] md:min-w-[13rem] md:gap-2.5 md:px-8 md:text-base"
+              : stage
               ? `${stageBtn} bg-brass font-bold text-[#0c100e] shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:brightness-105`
               : `guest-panel inline-flex w-full items-center justify-center rounded-2xl px-4 py-3.5 text-center transition ${
                   menuOpen ? "border-brass/45 bg-brass/15" : "hover:border-brass/35"
