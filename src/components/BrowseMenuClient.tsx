@@ -346,7 +346,7 @@ export function BrowseMenuClient({
           aria-expanded={menuOpen}
           className={
             compactStageMenu
-              ? "inline-flex min-h-[3rem] w-auto min-w-[11.5rem] max-w-full shrink-0 items-center justify-center gap-2 overflow-hidden rounded-2xl bg-brass px-6 py-2.5 text-[0.95rem] font-bold text-[#0c100e] shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition hover:brightness-105 md:min-h-[3.25rem] md:min-w-[13rem] md:gap-2.5 md:px-8 md:text-base"
+              ? "inline-flex min-h-[3.75rem] w-auto min-w-[15rem] max-w-full shrink-0 items-center justify-center gap-2.5 overflow-hidden rounded-2xl bg-brass px-8 py-3 text-base font-bold text-[#0c100e] shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition hover:brightness-105 md:min-h-[3.25rem] md:min-w-[13rem] md:gap-2.5 md:px-8 md:py-2.5 md:text-base"
               : stage
               ? `${stageBtn} bg-brass font-bold text-[#0c100e] shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:brightness-105`
               : `guest-panel inline-flex w-full items-center justify-center rounded-2xl px-4 py-3.5 text-center transition ${
