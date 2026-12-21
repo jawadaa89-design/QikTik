@@ -2352,15 +2352,22 @@ export default function AdminPage() {
                   <div className="mt-2 flex flex-wrap items-center gap-4">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={
-                        brandLowerFile
+                      src={(() => {
+                        const src = brandLowerFile
                           ? URL.createObjectURL(brandLowerFile)
                           : brandLowerPreview ||
                             brand.lowerBackgroundImageUrl ||
                             brandHeroPreview ||
                             brand.heroImageUrl ||
-                            DEFAULT_VENUE_HERO
-                      }
+                            DEFAULT_VENUE_HERO;
+                        if (
+                          !brandLowerFile &&
+                          /^https:\/\/[^/]+\.blob\.vercel-storage\.com\//i.test(src)
+                        ) {
+                          return `/_next/image?url=${encodeURIComponent(src)}&w=128&q=75`;
+                        }
+                        return src;
+                      })()}
                       alt=""
                       width={64}
                       height={64}

@@ -10,7 +10,12 @@ export function GuestLowerBackdrop({ className = "" }: { className?: string }) {
   const brand = useVenueBrand();
   const lowerSrc = useVenueLowerBackgroundSrc();
   const color = brand.lowerBackgroundColor || "#141414";
-  const safeSrc = lowerSrc.replace(/["\\]/g, "");
+  // Load Vercel Blob photos through the app's image optimizer. Browsers can
+  // fail to fetch the Blob host directly, which left the lower photo unchanged.
+  const displaySrc = /^https:\/\/[^/]+\.blob\.vercel-storage\.com\//i.test(lowerSrc)
+    ? `/_next/image?url=${encodeURIComponent(lowerSrc)}&w=1920&q=75`
+    : lowerSrc;
+  const safeSrc = displaySrc.replace(/["\\]/g, "");
 
   return (
     <div
