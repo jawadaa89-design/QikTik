@@ -252,7 +252,13 @@ export function BillEstimateBar({
               key={line.item.id}
               className="flex items-center justify-between gap-2 rounded-xl border border-white/8 bg-white/[0.03] px-2.5 py-1.5"
             >
-              <span className="min-w-0 truncate text-xs font-medium text-ink">
+              <span
+                className={`min-w-0 text-xs font-medium text-ink ${
+                  line.item.id.startsWith("noodle-builder:")
+                    ? "whitespace-normal break-words"
+                    : "truncate"
+                }`}
+              >
                 {line.item.name}
               </span>
               <div className="flex shrink-0 items-center gap-1.5">

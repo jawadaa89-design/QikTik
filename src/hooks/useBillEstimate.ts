@@ -71,6 +71,21 @@ export function useBillEstimate(venueSlug: string) {
     });
   }, []);
 
+  const add = useCallback((item: MenuItem) => {
+    if (!item.available) return;
+    setLines((prev) => {
+      const existing = prev.find((l) => l.item.id === item.id);
+      if (existing) {
+        return prev.map((l) =>
+          l.item.id === item.id
+            ? { ...l, quantity: Math.min(99, l.quantity + 1) }
+            : l
+        );
+      }
+      return [...prev, { item, quantity: 1 }];
+    });
+  }, []);
+
   const setQuantity = useCallback((itemId: string, quantity: number) => {
     const next = Math.floor(quantity);
     setLines((prev) => {
@@ -104,6 +119,7 @@ export function useBillEstimate(venueSlug: string) {
     count,
     isSelected,
     toggle,
+    add,
     setQuantity,
     clear,
   };

@@ -8,6 +8,10 @@ import { BillEstimateBar } from "@/components/BillEstimateBar";
 import { CallWaiterBellIcon } from "@/components/CallWaiterBellIcon";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { MenuItemDetailSheet } from "@/components/MenuItemDetailSheet";
+import {
+  NoodleBuilder,
+  isNoodleBuilderCategory,
+} from "@/components/NoodleBuilder";
 import { QikTikLogo } from "@/components/QikTikLogo";
 import { VenueLogo } from "@/components/VenueLogo";
 import { VenueContactIcons } from "@/components/VenueContactIcons";
@@ -103,6 +107,7 @@ export function BrowseMenuClient({
     count: estimateCount,
     isSelected: isEstimateSelected,
     toggle: toggleEstimate,
+    add: addEstimate,
     setQuantity: setEstimateQuantity,
     clear: clearEstimate,
   } = useBillEstimate(venueSlug);
@@ -277,7 +282,8 @@ export function BrowseMenuClient({
   }, [venueSlug]);
 
   const current = categories.find((c) => c.id === activeCategory) ?? categories[0];
-  const children = current?.children ?? [];
+  const noodleBuilder = isNoodleBuilderCategory(venueSlug, current);
+  const children = noodleBuilder ? [] : (current?.children ?? []);
 
   const sections = useMemo(() => {
     if (!current) return [] as { id: string; name: string; items: MenuItem[] }[];
@@ -775,7 +781,15 @@ export function BrowseMenuClient({
               ) : null}
 
               <section className="flex flex-col gap-2.5 px-4 py-5">
-                {sections.map((section) => (
+                {noodleBuilder && current ? (
+                  <NoodleBuilder
+                    category={current}
+                    canOrder={estimateOn}
+                    onAdd={addEstimate}
+                    search={search}
+                  />
+                ) : (
+                sections.map((section) => (
                   <div key={section.id} className="space-y-2.5">
                     <h2 className="pt-1 font-display text-xl font-semibold text-ink animate-rise">
                       {section.name}
@@ -865,8 +879,9 @@ export function BrowseMenuClient({
                       );
                     })}
                   </div>
-                ))}
-                {(categories.length === 0 ||
+                ))
+                )}
+                {!noodleBuilder && (categories.length === 0 ||
                   sections.every((s) => s.items.length === 0)) && (
                   <p className="py-10 text-center text-sm text-ink-soft/50">—</p>
                 )}
