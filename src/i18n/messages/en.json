@@ -13,6 +13,8 @@
     "subtotal": "Subtotal",
     "offlineBanner": "Card payments unavailable. You can still order — pay cash to your waiter.",
     "viewMenu": "View menu",
+    "openPositions": "Open positions",
+    "openPositionsMissing": "The open positions photo has not been uploaded yet.",
     "closeMenu": "Close menu",
     "homeTagline": "Cafe & Coffee House",
     "tapOrScan": "Tap NFC or scan QR on the stand"

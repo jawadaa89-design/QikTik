@@ -102,6 +102,21 @@ export async function storeVenueLowerBackgroundImage(
   );
 }
 
+/** Store the photo shown by the guest Open positions button. */
+export async function storeVenueOpenPositionsImage(
+  venueId: string,
+  file: File
+): Promise<string> {
+  const ext = extForType(file.type);
+  const filename = `open-positions-${Date.now()}.${ext}`;
+  return storePublicImage(
+    `venues/${venueId}/${filename}`,
+    path.join("uploads", "venues", venueId),
+    filename,
+    file
+  );
+}
+
 /**
  * Store menu item photo per venue (survives redeploy when Blob token is set).
  */

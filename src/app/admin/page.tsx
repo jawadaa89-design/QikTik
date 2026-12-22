@@ -126,6 +126,8 @@ export default function AdminPage() {
   const [brandHeroPreview, setBrandHeroPreview] = useState<string | null>(null);
   const [brandLowerFile, setBrandLowerFile] = useState<File | null>(null);
   const [brandLowerPreview, setBrandLowerPreview] = useState<string | null>(null);
+  const [brandPositionsFile, setBrandPositionsFile] = useState<File | null>(null);
+  const [brandPositionsPreview, setBrandPositionsPreview] = useState<string | null>(null);
   const [brandBusy, setBrandBusy] = useState(false);
   const [brandMsg, setBrandMsg] = useState<string | null>(null);
   const [googleBusy, setGoogleBusy] = useState(false);
@@ -252,6 +254,8 @@ export default function AdminPage() {
         setBrandHeroFile(null);
         setBrandLowerPreview(next.lowerBackgroundImageUrl || null);
         setBrandLowerFile(null);
+        setBrandPositionsPreview(next.openPositionsImageUrl || null);
+        setBrandPositionsFile(null);
       }
     } catch {
       /* transient */
@@ -325,6 +329,28 @@ export default function AdminPage() {
         }
       }
 
+      if (brandPositionsFile) {
+        const form = new FormData();
+        form.set("file", brandPositionsFile);
+        const positionsRes = await fetch("/api/v1/admin/venue/open-positions", {
+          method: "POST",
+          body: form,
+        });
+        if (!positionsRes.ok) {
+          setBrandMsg(t.brandingOpenPositionsUploadError);
+          return;
+        }
+        const positionsData = await positionsRes.json();
+        if (positionsData.openPositionsImageUrl) {
+          setBrand((prev) => ({
+            ...prev,
+            openPositionsImageUrl: positionsData.openPositionsImageUrl,
+          }));
+          setBrandPositionsPreview(positionsData.openPositionsImageUrl);
+          setBrandPositionsFile(null);
+        }
+      }
+
       const res = await fetch("/api/v1/admin/venue/branding", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -335,6 +361,7 @@ export default function AdminPage() {
           surfaceColor: brand.surfaceColor,
           textColor: brand.textColor,
           billEstimateEnabled: brand.billEstimateEnabled !== false,
+          openPositionsEnabled: brand.openPositionsEnabled === true,
           tagline: brand.tagline?.trim() || "",
           phone: brand.phone?.trim() || null,
           wazeUrl: brand.wazeUrl?.trim() || null,
@@ -3005,6 +3032,122 @@ export default function AdminPage() {
                       ) : null}
                     </div>
                   </div>
+                </div>
+
+                <div className="guest-panel space-y-4 rounded-2xl p-5">
+                  <label className="flex items-start justify-between gap-4">
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-ink">
+                        {t.brandingOpenPositions}
+                      </p>
+                      <p className="mt-0.5 text-xs text-ink-soft/50">
+                        {t.brandingOpenPositionsHint}
+                      </p>
+                    </div>
+                    <input
+                      type="checkbox"
+                      className="mt-1 h-5 w-5 shrink-0 accent-[var(--brand-accent,#c4a35a)]"
+                      checked={brand.openPositionsEnabled === true}
+                      onChange={(e) =>
+                        setBrand((prev) => ({
+                          ...prev,
+                          openPositionsEnabled: e.target.checked,
+                        }))
+                      }
+                    />
+                  </label>
+
+                  <label className="block">
+                    <span className="text-xs font-semibold text-ink-soft">
+                      {t.brandingOpenPositionsPhoto}
+                    </span>
+                    <p className="mt-0.5 text-xs text-ink-soft/50">
+                      {t.brandingOpenPositionsPhotoHint}
+                    </p>
+                    <div className="mt-2 flex flex-wrap items-center gap-4">
+                      {brandPositionsFile ||
+                      brandPositionsPreview ||
+                      brand.openPositionsImageUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={(() => {
+                            const src = brandPositionsFile
+                              ? URL.createObjectURL(brandPositionsFile)
+                              : brandPositionsPreview ||
+                                brand.openPositionsImageUrl ||
+                                "";
+                            if (
+                              !brandPositionsFile &&
+                              /^https:\/\/[^/]+\.blob\.vercel-storage\.com\//i.test(src)
+                            ) {
+                              return `/_next/image?url=${encodeURIComponent(src)}&w=256&q=75`;
+                            }
+                            return src;
+                          })()}
+                          alt=""
+                          width={96}
+                          height={96}
+                          className="h-24 w-24 rounded-xl object-contain"
+                          style={{ border: `2px solid ${brand.accentColor}` }}
+                        />
+                      ) : (
+                        <div className="flex h-24 w-24 items-center justify-center rounded-xl border border-dashed border-white/20 text-xs text-ink-soft/50">
+                          —
+                        </div>
+                      )}
+                      <div className="flex flex-wrap items-center gap-2">
+                        <input
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp,image/gif"
+                          className="text-sm text-ink-soft file:me-3 file:rounded-lg file:border-0 file:bg-brass/20 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-brass"
+                          onChange={(e) => {
+                            const file = e.target.files?.[0] ?? null;
+                            setBrandPositionsFile(file);
+                          }}
+                        />
+                        {(brandPositionsPreview ||
+                          brand.openPositionsImageUrl ||
+                          brandPositionsFile) && (
+                          <button
+                            type="button"
+                            disabled={brandBusy}
+                            onClick={() => {
+                              void (async () => {
+                                setBrandBusy(true);
+                                setBrandMsg(null);
+                                try {
+                                  if (brandPositionsFile) {
+                                    setBrandPositionsFile(null);
+                                    return;
+                                  }
+                                  const res = await fetch(
+                                    "/api/v1/admin/venue/open-positions",
+                                    { method: "DELETE" }
+                                  );
+                                  if (!res.ok) {
+                                    setBrandMsg(t.brandingOpenPositionsUploadError);
+                                    return;
+                                  }
+                                  setBrand((prev) => ({
+                                    ...prev,
+                                    openPositionsImageUrl: null,
+                                  }));
+                                  setBrandPositionsPreview(null);
+                                } catch {
+                                  setBrandMsg(t.brandingOpenPositionsUploadError);
+                                } finally {
+                                  setBrandBusy(false);
+                                }
+                              })();
+                            }}
+                            className="rounded-lg border border-white/15 px-3 py-1.5 text-xs font-semibold text-ink-soft"
+                          >
+                            {t.brandingHeroClear}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </label>
                 </div>
 
                 <button

@@ -6,6 +6,10 @@ export type VenueBrand = {
   heroImageUrl: string | null;
   /** Separate lower-area photo. Empty uses the guest home photo. */
   lowerBackgroundImageUrl: string | null;
+  /** Guest home "Open positions" button. */
+  openPositionsEnabled: boolean;
+  /** Photo opened by the Open positions button. */
+  openPositionsImageUrl: string | null;
   /** Guest menu bill-estimate (“add to bill”) controls */
   billEstimateEnabled: boolean;
   /** Guest home line under the restaurant name. Empty = default translation. */
@@ -45,6 +49,8 @@ export const DEFAULT_VENUE_BRAND: VenueBrand = {
   logoUrl: null,
   heroImageUrl: null,
   lowerBackgroundImageUrl: null,
+  openPositionsEnabled: false,
+  openPositionsImageUrl: null,
   billEstimateEnabled: true,
   tagline: "",
   accentColor: "#c4a35a",
@@ -256,6 +262,8 @@ export function brandFromVenue(
     tagline?: string | null;
     lowerBackgroundColor?: string | null;
     lowerBackgroundImageUrl?: string | null;
+    openPositionsEnabled?: boolean;
+    openPositionsImageUrl?: string | null;
     membersClubUrl?: string | null;
     wifiSsid?: string | null;
     wifiPassword?: string | null;
@@ -276,6 +284,8 @@ export function brandFromVenue(
     logoUrl: venue.logoUrl?.trim() || null,
     heroImageUrl: venue.heroImageUrl?.trim() || null,
     lowerBackgroundImageUrl: venue.lowerBackgroundImageUrl?.trim() || null,
+    openPositionsEnabled: venue.openPositionsEnabled === true,
+    openPositionsImageUrl: venue.openPositionsImageUrl?.trim() || null,
     billEstimateEnabled: venue.billEstimateEnabled !== false,
     tagline: venue.tagline?.trim() || "",
     accentColor: normalizeHexColor(

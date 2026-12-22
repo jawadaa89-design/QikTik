@@ -147,6 +147,10 @@ model Venue {
   lowerBackgroundColor String @default("#141414") @map("lower_background_color")
   /** Separate lower-area photo. Empty falls back to the guest home photo. */
   lowerBackgroundImageUrl String? @map("lower_background_image_url")
+  /** Show the guest "Open positions" button, last among the home buttons. */
+  openPositionsEnabled Boolean @default(false) @map("open_positions_enabled")
+  /** Photo shown when a guest taps Open positions. */
+  openPositionsImageUrl String? @map("open_positions_image_url")
   /** Cards / panels */
   surfaceColor      String   @default("#141a17") @map("surface_color")
   /** Primary text */

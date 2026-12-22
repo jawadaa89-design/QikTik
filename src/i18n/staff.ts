@@ -713,6 +713,11 @@ export type AdminMessages = {
   brandingGuestLinksHint: string;
   brandingBillEstimate: string;
   brandingBillEstimateHint: string;
+  brandingOpenPositions: string;
+  brandingOpenPositionsHint: string;
+  brandingOpenPositionsPhoto: string;
+  brandingOpenPositionsPhotoHint: string;
+  brandingOpenPositionsUploadError: string;
   brandingPhone: string;
   brandingPhonePlaceholder: string;
   brandingWaze: string;
@@ -935,6 +940,13 @@ const adminEn: AdminMessages = {
   brandingBillEstimate: "Add to bill (estimate)",
   brandingBillEstimateHint:
     "Let guests tap items to build an estimated total on the menu (not an order).",
+  brandingOpenPositions: "Open positions",
+  brandingOpenPositionsHint:
+    "Show an Open positions button as the last button on the guest home page.",
+  brandingOpenPositionsPhoto: "Open positions photo",
+  brandingOpenPositionsPhotoHint:
+    "Guests see this photo when they tap Open positions.",
+  brandingOpenPositionsUploadError: "Could not upload the open positions photo.",
   brandingPhone: "Venue phone number",
   brandingPhonePlaceholder: "+972 …",
   brandingWaze: "Waze location",
@@ -1182,6 +1194,13 @@ const adminAr: AdminMessages = {
   brandingBillEstimate: "أضف للحساب (تقدير)",
   brandingBillEstimateHint:
     "يسمح للضيوف باختيار أصناف لرؤية مجموع تقديري في القائمة (ليس طلباً).",
+  brandingOpenPositions: "الوظائف المتاحة",
+  brandingOpenPositionsHint:
+    "إظهار زر الوظائف المتاحة كآخر زر في الصفحة الرئيسية للضيوف.",
+  brandingOpenPositionsPhoto: "صورة الوظائف المتاحة",
+  brandingOpenPositionsPhotoHint:
+    "يرى الضيوف هذه الصورة عند الضغط على الوظائف المتاحة.",
+  brandingOpenPositionsUploadError: "تعذر رفع صورة الوظائف المتاحة.",
   brandingPhone: "رقم هاتف المطعم",
   brandingPhonePlaceholder: "+972 …",
   brandingWaze: "موقع Waze",
@@ -1429,6 +1448,13 @@ const adminHe: AdminMessages = {
   brandingBillEstimate: "הוסף לחשבון (הערכה)",
   brandingBillEstimateHint:
     "מאפשר לאורחים לבחור פריטים ולראות סכום משוער בתפריט (לא הזמנה).",
+  brandingOpenPositions: "משרות פנויות",
+  brandingOpenPositionsHint:
+    "הצגת כפתור משרות פנויות ככפתור האחרון בדף הבית של האורחים.",
+  brandingOpenPositionsPhoto: "תמונת משרות פנויות",
+  brandingOpenPositionsPhotoHint:
+    "האורחים רואים את התמונה הזו כשהם לוחצים על משרות פנויות.",
+  brandingOpenPositionsUploadError: "לא ניתן להעלות את תמונת המשרות הפנויות.",
   brandingPhone: "טלפון המקום",
   brandingPhonePlaceholder: "+972 …",
   brandingWaze: "מיקום Waze",
@@ -1676,6 +1702,13 @@ const adminRu: AdminMessages = {
   brandingBillEstimate: "В расчёт (оценка)",
   brandingBillEstimateHint:
     "Гости могут отмечать позиции и видеть ориентировочную сумму в меню (это не заказ).",
+  brandingOpenPositions: "Открытые вакансии",
+  brandingOpenPositionsHint:
+    "Показывать кнопку «Открытые вакансии» последней на главной странице гостей.",
+  brandingOpenPositionsPhoto: "Фото открытых вакансий",
+  brandingOpenPositionsPhotoHint:
+    "Гости видят это фото, когда нажимают «Открытые вакансии».",
+  brandingOpenPositionsUploadError: "Не удалось загрузить фото открытых вакансий.",
   brandingPhone: "Телефон заведения",
   brandingPhonePlaceholder: "+972 …",
   brandingWaze: "Локация Waze",

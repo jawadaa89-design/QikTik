@@ -8,6 +8,7 @@ import { BillEstimateBar } from "@/components/BillEstimateBar";
 import { CallWaiterBellIcon } from "@/components/CallWaiterBellIcon";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { MenuItemDetailSheet } from "@/components/MenuItemDetailSheet";
+import { OpenPositionsDialog } from "@/components/OpenPositionsDialog";
 import {
   NoodleBuilder,
   isNoodleBuilderCategory,
@@ -97,7 +98,10 @@ export function BrowseMenuClient({
     lowerBackgroundColor,
     membersClubUrl,
     phone,
+    openPositionsEnabled,
+    openPositionsImageUrl,
   } = useVenueBrand();
+  const [openPositionsOpen, setOpenPositionsOpen] = useState(false);
   const membersClubHref = externalHref(membersClubUrl);
   const lowerColor = lowerBackgroundColor || "#141414";
   const estimateOn = enableWhatsAppOrder || billEstimateEnabled !== false;
@@ -591,6 +595,50 @@ export function BrowseMenuClient({
             </Link>
           </div>
         ) : null}
+
+        {openPositionsEnabled ? (
+          <button
+            type="button"
+            onClick={() => setOpenPositionsOpen(true)}
+            className={
+              compactStageMenu
+                ? "inline-flex min-h-[3.25rem] w-auto min-w-[15rem] max-w-full shrink-0 items-center justify-center gap-2.5 overflow-hidden rounded-2xl border border-brass/55 bg-brass/10 px-8 py-2.5 text-base font-bold text-brass transition hover:bg-brass/18 md:min-w-[13rem]"
+                : stage
+                ? `${stageOutlineBtn} border-brass/55 font-bold text-brass hover:bg-brass/10`
+                : "inline-flex w-full items-center justify-center gap-2.5 rounded-2xl border border-brass/55 bg-brass/10 px-4 py-3.5 text-center text-base font-bold text-brass transition hover:bg-brass/18"
+            }
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden
+              className="shrink-0 text-brass"
+            >
+              <rect
+                x="3"
+                y="7"
+                width="18"
+                height="13"
+                rx="2"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              />
+              <path
+                d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              />
+              <path
+                d="M3 12h18"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              />
+            </svg>
+            <span className="min-w-0 leading-tight">{t("openPositions")}</span>
+          </button>
+        ) : null}
       </div>
     );
   }
@@ -929,6 +977,13 @@ export function BrowseMenuClient({
                 }
               : undefined
           }
+        />
+      ) : null}
+
+      {openPositionsOpen && openPositionsEnabled ? (
+        <OpenPositionsDialog
+          imageUrl={openPositionsImageUrl}
+          onClose={() => setOpenPositionsOpen(false)}
         />
       ) : null}
 

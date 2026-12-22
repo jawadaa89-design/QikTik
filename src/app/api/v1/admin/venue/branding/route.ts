@@ -38,6 +38,7 @@ const brandingSchema = z.object({
   surfaceColor: hex.optional(),
   textColor: hex.optional(),
   billEstimateEnabled: z.boolean().optional(),
+  openPositionsEnabled: z.boolean().optional(),
   tagline: z.string().trim().max(80).optional(),
   phone: z
     .string()
@@ -163,6 +164,7 @@ export async function PATCH(req: NextRequest) {
     surfaceColor?: string;
     textColor?: string;
     billEstimateEnabled?: boolean;
+    openPositionsEnabled?: boolean;
     tagline?: string;
     phone?: string | null;
     wazeUrl?: string | null;
@@ -310,6 +312,9 @@ export async function PATCH(req: NextRequest) {
   }
   if (parsed.data.billEstimateEnabled !== undefined) {
     data.billEstimateEnabled = parsed.data.billEstimateEnabled;
+  }
+  if (parsed.data.openPositionsEnabled !== undefined) {
+    data.openPositionsEnabled = parsed.data.openPositionsEnabled;
   }
   if (parsed.data.tagline !== undefined) {
     data.tagline = parsed.data.tagline;
