@@ -369,6 +369,7 @@ export default function AdminPage() {
           facebookUrl: brand.facebookUrl?.trim() || null,
           tiktokUrl: brand.tiktokUrl?.trim() || null,
           googleUrl: brand.googleUrl?.trim() || null,
+          workingHours: brand.workingHours?.trim() || null,
           membersClubUrl: brand.membersClubUrl?.trim() || null,
           wifiSsid: brand.wifiSsid?.trim() || null,
           wifiPassword: brand.wifiPassword?.trim() || null,
@@ -2592,6 +2593,28 @@ export default function AdminPage() {
                       />
                     </label>
                   ))}
+
+                  <label className="block">
+                    <span className="text-xs text-ink-soft/70">
+                      {t.brandingWorkingHours}
+                    </span>
+                    <p className="mt-0.5 text-xs text-ink-soft/50">
+                      {t.brandingWorkingHoursHint}
+                    </p>
+                    <textarea
+                      rows={5}
+                      maxLength={1000}
+                      placeholder={t.brandingWorkingHoursPlaceholder}
+                      value={brand.workingHours ?? ""}
+                      onChange={(e) =>
+                        setBrand((prev) => ({
+                          ...prev,
+                          workingHours: e.target.value || null,
+                        }))
+                      }
+                      className="mt-1.5 w-full resize-y rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-ink outline-none focus:border-brass/40"
+                    />
+                  </label>
 
                   <div className="border-t border-white/8 pt-3">
                     <p className="text-sm font-semibold text-ink">

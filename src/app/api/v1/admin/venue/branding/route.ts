@@ -52,6 +52,13 @@ const brandingSchema = z.object({
   facebookUrl: optionalContact,
   tiktokUrl: optionalContact,
   googleUrl: optionalContact,
+  workingHours: z
+    .string()
+    .trim()
+    .max(1000)
+    .nullable()
+    .optional()
+    .transform((v) => (v == null ? v : v === "" ? null : v)),
   membersClubUrl: optionalContact,
   wifiSsid: z.string().trim().max(64).nullable().optional(),
   wifiPassword: z.string().trim().max(64).nullable().optional(),
@@ -172,6 +179,7 @@ export async function PATCH(req: NextRequest) {
     facebookUrl?: string | null;
     tiktokUrl?: string | null;
     googleUrl?: string | null;
+    workingHours?: string | null;
     membersClubUrl?: string | null;
     wifiSsid?: string | null;
     wifiPassword?: string | null;
@@ -256,6 +264,9 @@ export async function PATCH(req: NextRequest) {
   }
   if (parsed.data.googleUrl !== undefined) {
     data.googleUrl = parsed.data.googleUrl;
+  }
+  if (parsed.data.workingHours !== undefined) {
+    data.workingHours = parsed.data.workingHours;
   }
   if (parsed.data.membersClubUrl !== undefined) {
     data.membersClubUrl = parsed.data.membersClubUrl;

@@ -720,6 +720,9 @@ export type AdminMessages = {
   brandingOpenPositionsUploadError: string;
   brandingPhone: string;
   brandingPhonePlaceholder: string;
+  brandingWorkingHours: string;
+  brandingWorkingHoursHint: string;
+  brandingWorkingHoursPlaceholder: string;
   brandingWaze: string;
   brandingWazePlaceholder: string;
   brandingInstagram: string;
@@ -949,6 +952,10 @@ const adminEn: AdminMessages = {
   brandingOpenPositionsUploadError: "Could not upload the open positions photo.",
   brandingPhone: "Venue phone number",
   brandingPhonePlaceholder: "+972 …",
+  brandingWorkingHours: "Working hours",
+  brandingWorkingHoursHint:
+    "Write the opening hours here. Guests see a clock icon that opens these hours. Leave blank to hide the icon.",
+  brandingWorkingHoursPlaceholder: "Sunday–Thursday: 12:00–23:00\nFriday: 12:00–15:00\nSaturday: closed",
   brandingWaze: "Waze location",
   brandingWazePlaceholder: "https://waze.com/ul/…",
   brandingInstagram: "Instagram page",
@@ -1203,6 +1210,10 @@ const adminAr: AdminMessages = {
   brandingOpenPositionsUploadError: "تعذر رفع صورة الوظائف المتاحة.",
   brandingPhone: "رقم هاتف المطعم",
   brandingPhonePlaceholder: "+972 …",
+  brandingWorkingHours: "ساعات العمل",
+  brandingWorkingHoursHint:
+    "اكتب ساعات العمل هنا. يرى الضيوف أيقونة ساعة تفتح هذه الساعات. اترك الحقل فارغًا لإخفاء الأيقونة.",
+  brandingWorkingHoursPlaceholder: "الأحد–الخميس: 12:00–23:00\nالجمعة: 12:00–15:00\nالسبت: مغلق",
   brandingWaze: "موقع Waze",
   brandingWazePlaceholder: "https://waze.com/ul/…",
   brandingInstagram: "صفحة إنستغرام",
@@ -1457,6 +1468,10 @@ const adminHe: AdminMessages = {
   brandingOpenPositionsUploadError: "לא ניתן להעלות את תמונת המשרות הפנויות.",
   brandingPhone: "טלפון המקום",
   brandingPhonePlaceholder: "+972 …",
+  brandingWorkingHours: "שעות פעילות",
+  brandingWorkingHoursHint:
+    "כתבו כאן את שעות הפעילות. האורחים רואים אייקון שעון שפותח את השעות האלה. השאירו ריק כדי להסתיר את האייקון.",
+  brandingWorkingHoursPlaceholder: "ראשון–חמישי: 12:00–23:00\nשישי: 12:00–15:00\nשבת: סגור",
   brandingWaze: "מיקום Waze",
   brandingWazePlaceholder: "https://waze.com/ul/…",
   brandingInstagram: "עמוד אינסטגרם",
@@ -1711,6 +1726,10 @@ const adminRu: AdminMessages = {
   brandingOpenPositionsUploadError: "Не удалось загрузить фото открытых вакансий.",
   brandingPhone: "Телефон заведения",
   brandingPhonePlaceholder: "+972 …",
+  brandingWorkingHours: "Часы работы",
+  brandingWorkingHoursHint:
+    "Укажите здесь часы работы. Гости видят значок часов, который открывает эти часы. Оставьте поле пустым, чтобы скрыть значок.",
+  brandingWorkingHoursPlaceholder: "Воскресенье–четверг: 12:00–23:00\nПятница: 12:00–15:00\nСуббота: закрыто",
   brandingWaze: "Локация Waze",
   brandingWazePlaceholder: "https://waze.com/ul/…",
   brandingInstagram: "Страница Instagram",

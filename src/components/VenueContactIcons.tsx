@@ -15,6 +15,7 @@ import {
   WifiJoinSheet,
   joinWifiNetwork,
 } from "@/components/WifiJoinSheet";
+import { WorkingHoursDialog } from "@/components/WorkingHoursDialog";
 
 type Props = {
   /** Override brand (e.g. from SSR); defaults to VenueThemeProvider */
@@ -36,7 +37,9 @@ export function VenueContactIcons({ brand: brandProp, className = "" }: Props) {
   const themeBrand = useVenueBrand();
   const brand = brandProp ?? themeBrand;
   const t = useTranslations("wifi");
+  const tCommon = useTranslations("common");
   const [wifiOpen, setWifiOpen] = useState(false);
+  const [hoursOpen, setHoursOpen] = useState(false);
 
   const networks = guestWifiNetworks(brand);
   const showWifi = networks.length > 0;
@@ -115,7 +118,10 @@ export function VenueContactIcons({ brand: brandProp, className = "" }: Props) {
     });
   }
 
-  if (links.length === 0 && !showWifi) return null;
+  const workingHours = brand.workingHours?.trim() || "";
+  const showHours = workingHours.length > 0;
+
+  if (links.length === 0 && !showWifi && !showHours) return null;
 
   return (
     <>
@@ -143,9 +149,29 @@ export function VenueContactIcons({ brand: brandProp, className = "" }: Props) {
           </a>
         </div>
       ))}
-      {showWifi ? (
+      {showHours ? (
         <div className="flex items-center">
           {links.length > 0 ? (
+            <span
+              aria-hidden
+              className="mx-0.5 h-3.5 w-px shrink-0 bg-white/30"
+            />
+          ) : null}
+          <button
+            type="button"
+            aria-label={tCommon("workingHours")}
+            title={tCommon("workingHours")}
+            onClick={() => setHoursOpen(true)}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-white/10"
+          >
+            <ClockIcon />
+            <span className="sr-only">{tCommon("workingHours")}</span>
+          </button>
+        </div>
+      ) : null}
+      {showWifi ? (
+        <div className="flex items-center">
+          {links.length > 0 || showHours ? (
             <span
               aria-hidden
               className="mx-0.5 h-3.5 w-px shrink-0 bg-white/30"
@@ -174,7 +200,28 @@ export function VenueContactIcons({ brand: brandProp, className = "" }: Props) {
       open={wifiOpen}
       onClose={() => setWifiOpen(false)}
     />
+    {hoursOpen && showHours ? (
+      <WorkingHoursDialog
+        hours={workingHours}
+        onClose={() => setHoursOpen(false)}
+      />
+    ) : null}
     </>
+  );
+}
+
+function ClockIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <circle cx="12" cy="12" r="9" stroke="#E4C57A" strokeWidth="1.8" />
+      <path
+        d="M12 7v5l3.2 2"
+        stroke="#E4C57A"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 

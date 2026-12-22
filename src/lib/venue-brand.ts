@@ -27,6 +27,8 @@ export type VenueBrand = {
   facebookUrl: string | null;
   tiktokUrl: string | null;
   googleUrl: string | null;
+  /** Working hours shown when a guest taps the clock icon. Empty hides the icon. */
+  workingHours: string | null;
   /** Members club page — guest CTA after View menu when set */
   membersClubUrl: string | null;
   wifiSsid: string | null;
@@ -64,6 +66,7 @@ export const DEFAULT_VENUE_BRAND: VenueBrand = {
   facebookUrl: null,
   tiktokUrl: null,
   googleUrl: null,
+  workingHours: null,
   membersClubUrl: null,
   wifiSsid: null,
   wifiPassword: null,
@@ -265,6 +268,7 @@ export function brandFromVenue(
     openPositionsEnabled?: boolean;
     openPositionsImageUrl?: string | null;
     membersClubUrl?: string | null;
+    workingHours?: string | null;
     wifiSsid?: string | null;
     wifiPassword?: string | null;
     wifiNetworks?: unknown;
@@ -311,6 +315,7 @@ export function brandFromVenue(
     facebookUrl: trimOrNull(venue.facebookUrl),
     tiktokUrl: trimOrNull(venue.tiktokUrl),
     googleUrl: trimOrNull(venue.googleUrl),
+    workingHours: trimOrNull(venue.workingHours),
     membersClubUrl: trimOrNull(venue.membersClubUrl),
     wifiSsid: trimOrNull(venue.wifiSsid),
     wifiPassword: trimOrNull(venue.wifiPassword),
