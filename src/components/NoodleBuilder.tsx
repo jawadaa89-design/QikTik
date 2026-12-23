@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import { useLocale } from "next-intl";
 import { formatPrice } from "@/lib/utils";
 import type { MenuCategory, MenuItem } from "@/lib/demo-data";
@@ -298,6 +299,17 @@ export function NoodleBuilder({
               >
                 ✓
               </span>
+              {item.imageUrl ? (
+                <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-white/5">
+                  <Image
+                    src={item.imageUrl}
+                    alt=""
+                    fill
+                    sizes="56px"
+                    className="object-cover"
+                  />
+                </span>
+              ) : null}
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold text-ink">{item.name}</span>
                 {item.description ? (
