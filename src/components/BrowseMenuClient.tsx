@@ -14,6 +14,7 @@ import {
   isNoodleBuilderCategory,
 } from "@/components/NoodleBuilder";
 import { QikTikLogo } from "@/components/QikTikLogo";
+import { LogoSparkles } from "@/components/LogoSparkles";
 import { VenueLogo } from "@/components/VenueLogo";
 import { VenueContactIcons } from "@/components/VenueContactIcons";
 import { GoogleRatingBadge } from "@/components/GoogleRatingBadge";
@@ -740,14 +741,17 @@ export function BrowseMenuClient({
               }`}
             >
               <div className="guest-home-brand flex shrink-0 flex-col items-center px-2 text-center">
-                <VenueLogo
-                  alt={venueName}
-                  width={176}
-                  height={176}
-                  className="guest-home-logo relative z-20 rounded-full object-cover shadow-[0_16px_40px_rgba(0,0,0,0.55)] ring-[3px] ring-brass/85 ring-offset-2"
-                  style={{ ["--tw-ring-offset-color" as string]: lowerColor }}
-                  priority
-                />
+                <span className="guest-home-logo-wrap">
+                  <LogoSparkles />
+                  <VenueLogo
+                    alt={venueName}
+                    width={176}
+                    height={176}
+                    className="guest-home-logo relative z-20 rounded-full object-cover shadow-[0_16px_40px_rgba(0,0,0,0.55)] ring-[3px] ring-brass/85 ring-offset-2"
+                    style={{ ["--tw-ring-offset-color" as string]: lowerColor }}
+                    priority
+                  />
+                </span>
                 <h1 className="mt-1.5 font-display text-[1.5rem] font-semibold leading-tight tracking-tight text-ink md:mt-2 md:text-[1.6rem]">
                   {venueName}
                 </h1>
