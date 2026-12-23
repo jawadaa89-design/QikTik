@@ -28,6 +28,10 @@ import {
   useVenueBrand,
   useVenueHeroSrc,
 } from "@/components/VenueThemeProvider";
+import {
+  DEFAULT_HOME_HERO_PERCENT,
+  normalizeHomeHeroPercent,
+} from "@/lib/venue-brand";
 import { externalHref } from "@/lib/venue-brand";
 import {
   buildWhatsAppOrderMessage,
@@ -100,7 +104,11 @@ export function BrowseMenuClient({
     phone,
     openPositionsEnabled,
     openPositionsImageUrl,
+    homeHeroPercent,
   } = useVenueBrand();
+  const upperPercent = normalizeHomeHeroPercent(homeHeroPercent);
+  const lowerPercent = 100 - upperPercent;
+  const customHomeSplit = upperPercent !== DEFAULT_HOME_HERO_PERCENT;
   const [openPositionsOpen, setOpenPositionsOpen] = useState(false);
   const membersClubHref = externalHref(membersClubUrl);
   const lowerColor = lowerBackgroundColor || "#141414";
@@ -648,7 +656,9 @@ export function BrowseMenuClient({
       className={`guest-shell ${
         menuOpen
           ? "pb-4"
-          : "flex min-h-0 w-full min-w-0 flex-1 flex-col pb-0 md:min-h-0 md:flex-none"
+          : `flex min-h-0 w-full min-w-0 flex-1 flex-col pb-0 ${
+              customHomeSplit ? "" : "md:min-h-0 md:flex-none"
+            }`
       }`}
     >
       {/* Stage landing always stays; menu opens below Call waiter.
@@ -659,7 +669,9 @@ export function BrowseMenuClient({
         className={`relative isolate w-full min-w-0 animate-rise ${
           menuOpen
             ? "min-h-[var(--app-height,100svh)] overflow-hidden md:min-h-0"
-            : "flex h-full min-h-0 w-full min-w-0 flex-1 flex-col overflow-hidden md:h-auto md:flex-none md:overflow-visible"
+            : `flex h-full min-h-0 w-full min-w-0 flex-1 flex-col overflow-hidden ${
+                customHomeSplit ? "" : "md:h-auto md:flex-none md:overflow-visible"
+              }`
         }`}
         style={{
           backgroundColor: lowerColor,
@@ -672,11 +684,24 @@ export function BrowseMenuClient({
           className={`relative z-10 flex w-full min-w-0 flex-col ${
             menuOpen
               ? "min-h-[var(--app-height,100svh)] md:min-h-0"
-              : "h-full min-h-0 w-full min-w-0 flex-1 md:h-auto md:min-h-0 md:flex-none"
+              : `h-full min-h-0 w-full min-w-0 flex-1 ${
+                  customHomeSplit ? "" : "md:h-auto md:min-h-0 md:flex-none"
+                }`
           }`}
         >
-          {/* Top ~30% — cafe photo; lower sheet keeps enough room for all CTAs */}
-          <div className="relative flex min-h-0 w-full min-w-0 basis-0 flex-[3] flex-col overflow-hidden md:h-[min(32vh,260px)] md:flex-none md:basis-auto">
+          {/* Cafe photo. Branding sets the upper share; 30 keeps the previous home split. */}
+          <div
+            className={`relative flex min-h-0 w-full min-w-0 basis-0 flex-col overflow-hidden ${
+              customHomeSplit
+                ? ""
+                : "flex-[3] md:h-[min(32vh,260px)] md:flex-none md:basis-auto"
+            }`}
+            style={
+              customHomeSplit
+                ? { flexGrow: upperPercent, flexBasis: 0 }
+                : undefined
+            }
+          >
             <Image
               src={heroSrc}
               alt=""
@@ -692,15 +717,28 @@ export function BrowseMenuClient({
             </div>
           </div>
 
-          {/* Bottom ~70% — dark sheet; logo half overlaps the photo */}
+          {/* Dark sheet; logo half overlaps the photo. */}
           <div
-            className={`relative z-10 -mt-4 flex min-h-0 w-full min-w-0 basis-0 flex-[7] flex-col rounded-t-[1.75rem] px-3 pb-1.5 pt-0 shadow-[0_-20px_40px_rgba(0,0,0,0.45)] md:flex-none md:basis-auto md:px-5 md:pb-4 ${guestLowerPageClass}`}
-            style={{ backgroundColor: lowerColor }}
+            className={`relative z-10 -mt-4 flex min-h-0 w-full min-w-0 basis-0 flex-col rounded-t-[1.75rem] px-3 pb-1.5 pt-0 shadow-[0_-20px_40px_rgba(0,0,0,0.45)] md:px-5 md:pb-4 ${
+              customHomeSplit
+                ? ""
+                : "flex-[7] md:flex-none md:basis-auto"
+            } ${guestLowerPageClass}`}
+            style={{
+              backgroundColor: lowerColor,
+              ...(customHomeSplit
+                ? { flexGrow: lowerPercent, flexBasis: 0 }
+                : {}),
+            }}
           >
             <GuestLowerBackdrop className="rounded-t-[1.75rem]" />
             <div className="relative z-10 mx-auto mt-1.5 h-1 w-10 shrink-0 rounded-full bg-white/25" />
 
-            <div className="relative z-10 flex min-h-0 w-full min-w-0 flex-1 flex-col md:flex-none">
+            <div
+              className={`relative z-10 flex min-h-0 w-full min-w-0 flex-1 flex-col ${
+                customHomeSplit ? "" : "md:flex-none"
+              }`}
+            >
               <div className="guest-home-brand flex shrink-0 flex-col items-center px-2 text-center">
                 <VenueLogo
                   alt={venueName}

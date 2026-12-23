@@ -11,6 +11,8 @@ export type VenueBrand = {
   logoUrl: string | null;
   /** Full-bleed guest home atmosphere photo */
   heroImageUrl: string | null;
+  /** Upper photo share of the guest home. The lower section uses the rest. */
+  homeHeroPercent: number;
   /** Separate lower-area photo. Empty uses the guest home photo. */
   lowerBackgroundImageUrl: string | null;
   /** Guest home "Open positions" button. */
@@ -57,6 +59,7 @@ export type VenueBrand = {
 export const DEFAULT_VENUE_BRAND: VenueBrand = {
   logoUrl: null,
   heroImageUrl: null,
+  homeHeroPercent: 30,
   lowerBackgroundImageUrl: null,
   openPositionsEnabled: false,
   openPositionsImageUrl: null,
@@ -252,6 +255,20 @@ function trimOrNull(value: string | null | undefined): string | null {
   return v || null;
 }
 
+export const DEFAULT_HOME_HERO_PERCENT = 30;
+export const MIN_HOME_HERO_PERCENT = 20;
+export const MAX_HOME_HERO_PERCENT = 60;
+
+/** Clamp the guest-home upper photo share. Invalid values fall back to 30. */
+export function normalizeHomeHeroPercent(value: unknown): number {
+  const n = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(n)) return DEFAULT_HOME_HERO_PERCENT;
+  return Math.min(
+    MAX_HOME_HERO_PERCENT,
+    Math.max(MIN_HOME_HERO_PERCENT, Math.round(n))
+  );
+}
+
 export function brandFromVenue(
   venue: Pick<
     Venue,
@@ -272,6 +289,7 @@ export function brandFromVenue(
     tagline?: string | null;
     lowerBackgroundColor?: string | null;
     lowerBackgroundImageUrl?: string | null;
+    homeHeroPercent?: number | null;
     openPositionsEnabled?: boolean;
     openPositionsImageUrl?: string | null;
     membersClubUrl?: string | null;
@@ -294,6 +312,9 @@ export function brandFromVenue(
   return {
     logoUrl: venue.logoUrl?.trim() || null,
     heroImageUrl: venue.heroImageUrl?.trim() || null,
+    homeHeroPercent: normalizeHomeHeroPercent(
+      venue.homeHeroPercent ?? DEFAULT_HOME_HERO_PERCENT
+    ),
     lowerBackgroundImageUrl: venue.lowerBackgroundImageUrl?.trim() || null,
     openPositionsEnabled: venue.openPositionsEnabled === true,
     openPositionsImageUrl: venue.openPositionsImageUrl?.trim() || null,

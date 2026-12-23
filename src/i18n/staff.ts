@@ -700,6 +700,10 @@ export type AdminMessages = {
   brandingHeroHint: string;
   brandingHeroClear: string;
   brandingHeroUploadError: string;
+  brandingHomeSplit: string;
+  brandingHomeSplitHint: string;
+  brandingHomeSplitUpper: string;
+  brandingHomeSplitLower: string;
   brandingAccent: string;
   brandingBackground: string;
   brandingLowerBackground: string;
@@ -934,6 +938,11 @@ const adminEn: AdminMessages = {
     "Full-bleed cafe / venue photo at the top of the guest main page. Wide landscape works best.",
   brandingHeroClear: "Remove photo",
   brandingHeroUploadError: "Could not upload the guest home photo.",
+  brandingHomeSplit: "Home page split",
+  brandingHomeSplitHint:
+    "How much of the guest main page is the upper photo. The lower section uses the rest.",
+  brandingHomeSplitUpper: "Upper",
+  brandingHomeSplitLower: "Lower",
   brandingAccent: "Accent",
   brandingBackground: "Background",
   brandingLowerBackground: "Lower background",
@@ -1200,6 +1209,11 @@ const adminAr: AdminMessages = {
     "صورة واسعة للمطعم تظهر أعلى الصفحة الرئيسية للضيوف. يُفضّل منظر أفقي.",
   brandingHeroClear: "إزالة الصورة",
   brandingHeroUploadError: "تعذر رفع صورة الصفحة الرئيسية.",
+  brandingHomeSplit: "تقسيم الصفحة الرئيسية",
+  brandingHomeSplitHint:
+    "حصة صورة الخلفية العلوية من الصفحة الرئيسية للضيوف. الجزء السفلي يأخذ الباقي.",
+  brandingHomeSplitUpper: "علوي",
+  brandingHomeSplitLower: "سفلي",
   brandingAccent: "لون التمييز",
   brandingBackground: "الخلفية",
   brandingLowerBackground: "خلفية الجزء السفلي",
@@ -1466,6 +1480,11 @@ const adminHe: AdminMessages = {
     "תמונת אווירה רחבה של המקום בראש דף הבית לאורחים. לרוחב עובד הכי טוב.",
   brandingHeroClear: "הסרת תמונה",
   brandingHeroUploadError: "לא ניתן להעלות את תמונת דף הבית.",
+  brandingHomeSplit: "חלוקת דף הבית",
+  brandingHomeSplitHint:
+    "חלק תמונת הרקע העליון מדף הבית לאורחים. החלק התחתון מקבל את היתרה.",
+  brandingHomeSplitUpper: "עליון",
+  brandingHomeSplitLower: "תחתון",
   brandingAccent: "הדגשה",
   brandingBackground: "רקע",
   brandingLowerBackground: "רקע החלק התחתון",
@@ -1732,6 +1751,11 @@ const adminRu: AdminMessages = {
     "Широкое атмосферное фото заведения в верхней части главной страницы гостей. Лучше горизонтальный кадр.",
   brandingHeroClear: "Удалить фото",
   brandingHeroUploadError: "Не удалось загрузить фото главной.",
+  brandingHomeSplit: "Разделение главной страницы",
+  brandingHomeSplitHint:
+    "Доля верхнего фото на главной странице гостей. Нижняя часть занимает остальное.",
+  brandingHomeSplitUpper: "Верх",
+  brandingHomeSplitLower: "Низ",
   brandingAccent: "Акцент",
   brandingBackground: "Фон",
   brandingLowerBackground: "Нижний фон",

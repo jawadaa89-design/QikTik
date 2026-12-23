@@ -362,6 +362,7 @@ export default function AdminPage() {
           accentColor: brand.accentColor,
           backgroundColor: brand.backgroundColor,
           lowerBackgroundColor: brand.lowerBackgroundColor || "#141414",
+          homeHeroPercent: brand.homeHeroPercent ?? 30,
           surfaceColor: brand.surfaceColor,
           textColor: brand.textColor,
           billEstimateEnabled: brand.billEstimateEnabled !== false,
@@ -2334,6 +2335,41 @@ export default function AdminPage() {
                       )}
                     </div>
                   </div>
+                </label>
+
+                <label className="block">
+                  <span className="text-xs font-semibold text-ink-soft">
+                    {t.brandingHomeSplit}
+                  </span>
+                  <p className="mt-0.5 text-xs text-ink-soft/50">
+                    {t.brandingHomeSplitHint}
+                  </p>
+                  <div className="mt-3 flex items-center gap-3">
+                    <input
+                      type="range"
+                      min={20}
+                      max={60}
+                      step={1}
+                      value={brand.homeHeroPercent ?? 30}
+                      onChange={(e) =>
+                        setBrand((prev) => ({
+                          ...prev,
+                          homeHeroPercent: Number(e.target.value),
+                        }))
+                      }
+                      className="min-w-0 flex-1 accent-[#c4a35a]"
+                    />
+                    <span className="shrink-0 text-xs font-semibold text-ink">
+                      {brand.homeHeroPercent ?? 30}% /{" "}
+                      {100 - (brand.homeHeroPercent ?? 30)}%
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs text-ink-soft/50">
+                    {t.brandingHomeSplitUpper} {brand.homeHeroPercent ?? 30}%
+                    {" · "}
+                    {t.brandingHomeSplitLower}{" "}
+                    {100 - (brand.homeHeroPercent ?? 30)}%
+                  </p>
                 </label>
 
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">

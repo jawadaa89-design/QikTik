@@ -11,6 +11,7 @@ import { resolveVenue } from "@/lib/venue";
 import {
   brandFromVenue,
   normalizeHexColor,
+  normalizeHomeHeroPercent,
   normalizeWifiAreas,
   DEFAULT_VENUE_BRAND,
 } from "@/lib/venue-brand";
@@ -36,6 +37,7 @@ const brandingSchema = z.object({
   accentColor: hex.optional(),
   backgroundColor: hex.optional(),
   lowerBackgroundColor: hex.optional(),
+  homeHeroPercent: z.number().int().min(20).max(60).optional(),
   surfaceColor: hex.optional(),
   textColor: hex.optional(),
   billEstimateEnabled: z.boolean().optional(),
@@ -182,6 +184,7 @@ export async function PATCH(req: NextRequest) {
     accentColor?: string;
     backgroundColor?: string;
     lowerBackgroundColor?: string;
+    homeHeroPercent?: number;
     surfaceColor?: string;
     textColor?: string;
     billEstimateEnabled?: boolean;
@@ -227,6 +230,9 @@ export async function PATCH(req: NextRequest) {
         : `#${parsed.data.backgroundColor}`,
       DEFAULT_VENUE_BRAND.backgroundColor
     );
+  }
+  if (parsed.data.homeHeroPercent != null) {
+    data.homeHeroPercent = normalizeHomeHeroPercent(parsed.data.homeHeroPercent);
   }
   if (parsed.data.lowerBackgroundColor != null) {
     data.lowerBackgroundColor = normalizeHexColor(

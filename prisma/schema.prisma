@@ -137,6 +137,8 @@ model Venue {
   logoUrl           String?  @map("logo_url")
   /** Guest home hero / atmosphere photo — Blob URL or /uploads path */
   heroImageUrl      String?  @map("hero_image_url")
+  /** Upper photo share of the guest home, from 20 to 60. The lower section uses the rest. */
+  homeHeroPercent   Int      @default(30) @map("home_hero_percent")
   /** Guest menu “add to bill” estimate controls */
   billEstimateEnabled Boolean @default(true) @map("bill_estimate_enabled")
   /** Brand accent (buttons, highlights) */
