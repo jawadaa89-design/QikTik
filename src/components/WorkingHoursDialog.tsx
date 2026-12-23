@@ -3,12 +3,13 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
+import type { WorkingDayHours } from "@/lib/working-hours";
 
 export function WorkingHoursDialog({
   hours,
   onClose,
 }: {
-  hours: string;
+  hours: WorkingDayHours[];
   onClose: () => void;
 }) {
   const t = useTranslations("common");
@@ -78,9 +79,39 @@ export function WorkingHoursDialog({
             ×
           </button>
         </div>
-        <p className="mt-4 whitespace-pre-line text-base leading-relaxed text-white/90">
-          {hours}
-        </p>
+        <ul className="mt-4 space-y-1">
+          {hours.map((day) => (
+            <li
+              key={day.day}
+              className="flex items-center justify-between gap-3 rounded-xl px-1 py-2"
+            >
+              <span className="flex min-w-0 items-center gap-2">
+                <span
+                  aria-hidden
+                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
+                    day.open
+                      ? "bg-[#c4a35a] text-[#0c100e]"
+                      : "border border-white/20 text-transparent"
+                  }`}
+                >
+                  ✓
+                </span>
+                <span className="truncate text-sm font-semibold">
+                  {t(`weekdays.${day.day}`)}
+                </span>
+              </span>
+              {day.open ? (
+                <span dir="ltr" className="shrink-0 text-sm text-white/90">
+                  {day.from}–{day.to}
+                </span>
+              ) : (
+                <span className="shrink-0 text-sm text-white/45">
+                  {t("hoursClosed")}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>,
     document.body

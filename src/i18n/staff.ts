@@ -722,7 +722,15 @@ export type AdminMessages = {
   brandingPhonePlaceholder: string;
   brandingWorkingHours: string;
   brandingWorkingHoursHint: string;
-  brandingWorkingHoursPlaceholder: string;
+  brandingDaySunday: string;
+  brandingDayMonday: string;
+  brandingDayTuesday: string;
+  brandingDayWednesday: string;
+  brandingDayThursday: string;
+  brandingDayFriday: string;
+  brandingDaySaturday: string;
+  brandingHoursFrom: string;
+  brandingHoursTo: string;
   brandingWaze: string;
   brandingWazePlaceholder: string;
   brandingInstagram: string;
@@ -954,8 +962,16 @@ const adminEn: AdminMessages = {
   brandingPhonePlaceholder: "+972 …",
   brandingWorkingHours: "Working hours",
   brandingWorkingHoursHint:
-    "Write the opening hours here. Guests see a clock icon that opens these hours. Leave blank to hide the icon.",
-  brandingWorkingHoursPlaceholder: "Sunday–Thursday: 12:00–23:00\nFriday: 12:00–15:00\nSaturday: closed",
+    "Check each day the venue is open, then set the hours for that day. Guests see a clock icon that opens these hours.",
+  brandingDaySunday: "Sunday",
+  brandingDayMonday: "Monday",
+  brandingDayTuesday: "Tuesday",
+  brandingDayWednesday: "Wednesday",
+  brandingDayThursday: "Thursday",
+  brandingDayFriday: "Friday",
+  brandingDaySaturday: "Saturday",
+  brandingHoursFrom: "From",
+  brandingHoursTo: "To",
   brandingWaze: "Waze location",
   brandingWazePlaceholder: "https://waze.com/ul/…",
   brandingInstagram: "Instagram page",
@@ -1212,8 +1228,16 @@ const adminAr: AdminMessages = {
   brandingPhonePlaceholder: "+972 …",
   brandingWorkingHours: "ساعات العمل",
   brandingWorkingHoursHint:
-    "اكتب ساعات العمل هنا. يرى الضيوف أيقونة ساعة تفتح هذه الساعات. اترك الحقل فارغًا لإخفاء الأيقونة.",
-  brandingWorkingHoursPlaceholder: "الأحد–الخميس: 12:00–23:00\nالجمعة: 12:00–15:00\nالسبت: مغلق",
+    "حدّد كل يوم يكون فيه المطعم مفتوحًا، ثم عيّن ساعات ذلك اليوم. يرى الضيوف أيقونة ساعة تفتح هذه الساعات.",
+  brandingDaySunday: "الأحد",
+  brandingDayMonday: "الإثنين",
+  brandingDayTuesday: "الثلاثاء",
+  brandingDayWednesday: "الأربعاء",
+  brandingDayThursday: "الخميس",
+  brandingDayFriday: "الجمعة",
+  brandingDaySaturday: "السبت",
+  brandingHoursFrom: "من",
+  brandingHoursTo: "إلى",
   brandingWaze: "موقع Waze",
   brandingWazePlaceholder: "https://waze.com/ul/…",
   brandingInstagram: "صفحة إنستغرام",
@@ -1470,8 +1494,16 @@ const adminHe: AdminMessages = {
   brandingPhonePlaceholder: "+972 …",
   brandingWorkingHours: "שעות פעילות",
   brandingWorkingHoursHint:
-    "כתבו כאן את שעות הפעילות. האורחים רואים אייקון שעון שפותח את השעות האלה. השאירו ריק כדי להסתיר את האייקון.",
-  brandingWorkingHoursPlaceholder: "ראשון–חמישי: 12:00–23:00\nשישי: 12:00–15:00\nשבת: סגור",
+    "סמנו כל יום שבו המקום פתוח, ואז הגדירו את השעות של אותו יום. האורחים רואים אייקון שעון שפותח את השעות האלה.",
+  brandingDaySunday: "ראשון",
+  brandingDayMonday: "שני",
+  brandingDayTuesday: "שלישי",
+  brandingDayWednesday: "רביעי",
+  brandingDayThursday: "חמישי",
+  brandingDayFriday: "שישי",
+  brandingDaySaturday: "שבת",
+  brandingHoursFrom: "מ־",
+  brandingHoursTo: "עד",
   brandingWaze: "מיקום Waze",
   brandingWazePlaceholder: "https://waze.com/ul/…",
   brandingInstagram: "עמוד אינסטגרם",
@@ -1728,8 +1760,16 @@ const adminRu: AdminMessages = {
   brandingPhonePlaceholder: "+972 …",
   brandingWorkingHours: "Часы работы",
   brandingWorkingHoursHint:
-    "Укажите здесь часы работы. Гости видят значок часов, который открывает эти часы. Оставьте поле пустым, чтобы скрыть значок.",
-  brandingWorkingHoursPlaceholder: "Воскресенье–четверг: 12:00–23:00\nПятница: 12:00–15:00\nСуббота: закрыто",
+    "Отметьте каждый день, когда заведение открыто, и укажите часы этого дня. Гости видят значок часов, который открывает эти часы.",
+  brandingDaySunday: "Воскресенье",
+  brandingDayMonday: "Понедельник",
+  brandingDayTuesday: "Вторник",
+  brandingDayWednesday: "Среда",
+  brandingDayThursday: "Четверг",
+  brandingDayFriday: "Пятница",
+  brandingDaySaturday: "Суббота",
+  brandingHoursFrom: "С",
+  brandingHoursTo: "До",
   brandingWaze: "Локация Waze",
   brandingWazePlaceholder: "https://waze.com/ul/…",
   brandingInstagram: "Страница Instagram",

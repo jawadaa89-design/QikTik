@@ -15,6 +15,7 @@ import {
   DEFAULT_VENUE_BRAND,
 } from "@/lib/venue-brand";
 import type { Prisma } from "@prisma/client";
+import { workingHoursForSave } from "@/lib/working-hours";
 
 export const dynamic = "force-dynamic";
 
@@ -53,12 +54,25 @@ const brandingSchema = z.object({
   tiktokUrl: optionalContact,
   googleUrl: optionalContact,
   workingHours: z
-    .string()
-    .trim()
-    .max(1000)
+    .array(
+      z.object({
+        day: z.enum([
+          "sunday",
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+        ]),
+        open: z.boolean(),
+        from: z.string().trim().max(5),
+        to: z.string().trim().max(5),
+      })
+    )
+    .max(7)
     .nullable()
-    .optional()
-    .transform((v) => (v == null ? v : v === "" ? null : v)),
+    .optional(),
   membersClubUrl: optionalContact,
   wifiSsid: z.string().trim().max(64).nullable().optional(),
   wifiPassword: z.string().trim().max(64).nullable().optional(),
@@ -266,7 +280,8 @@ export async function PATCH(req: NextRequest) {
     data.googleUrl = parsed.data.googleUrl;
   }
   if (parsed.data.workingHours !== undefined) {
-    data.workingHours = parsed.data.workingHours;
+    const hours = workingHoursForSave(parsed.data.workingHours);
+    data.workingHours = hours ? JSON.stringify(hours) : null;
   }
   if (parsed.data.membersClubUrl !== undefined) {
     data.membersClubUrl = parsed.data.membersClubUrl;

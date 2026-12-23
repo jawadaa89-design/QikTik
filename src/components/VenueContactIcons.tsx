@@ -16,6 +16,10 @@ import {
   joinWifiNetwork,
 } from "@/components/WifiJoinSheet";
 import { WorkingHoursDialog } from "@/components/WorkingHoursDialog";
+import {
+  hasOpenWorkingDay,
+  normalizeWorkingHours,
+} from "@/lib/working-hours";
 
 type Props = {
   /** Override brand (e.g. from SSR); defaults to VenueThemeProvider */
@@ -118,8 +122,8 @@ export function VenueContactIcons({ brand: brandProp, className = "" }: Props) {
     });
   }
 
-  const workingHours = brand.workingHours?.trim() || "";
-  const showHours = workingHours.length > 0;
+  const workingHours = normalizeWorkingHours(brand.workingHours);
+  const showHours = hasOpenWorkingDay(workingHours);
 
   if (links.length === 0 && !showWifi && !showHours) return null;
 

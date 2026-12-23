@@ -16,6 +16,16 @@
     "openPositions": "Open positions",
     "openPositionsMissing": "The open positions photo has not been uploaded yet.",
     "workingHours": "Working hours",
+    "hoursClosed": "Closed",
+    "weekdays": {
+      "sunday": "Sunday",
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday"
+    },
     "closeMenu": "Close menu",
     "homeTagline": "Cafe & Coffee House",
     "tapOrScan": "Tap NFC or scan QR on the stand"

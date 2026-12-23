@@ -167,7 +167,7 @@ model Venue {
   tiktokUrl         String?  @map("tiktok_url")
   /** Google Maps / Business profile URL — guest menu icon when set */
   googleUrl         String?  @map("google_url")
-  /** Working hours text — guest clock icon opens this when set */
+  /** Per-day open flag and hours as JSON — guest clock icon opens this when any day is open */
   workingHours      String?  @map("working_hours")
   /** Members club signup / login URL — guest menu icon when set */
   membersClubUrl    String?  @map("members_club_url")

@@ -16,6 +16,16 @@
     "openPositions": "Открытые вакансии",
     "openPositionsMissing": "Фото открытых вакансий ещё не загружено.",
     "workingHours": "Часы работы",
+    "hoursClosed": "Закрыто",
+    "weekdays": {
+      "sunday": "Воскресенье",
+      "monday": "Понедельник",
+      "tuesday": "Вторник",
+      "wednesday": "Среда",
+      "thursday": "Четверг",
+      "friday": "Пятница",
+      "saturday": "Суббота"
+    },
     "closeMenu": "Закрыть меню",
     "homeTagline": "Кафе и кофейня",
     "tapOrScan": "Приложите NFC или отсканируйте QR на подставке"

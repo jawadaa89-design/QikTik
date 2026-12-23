@@ -16,6 +16,16 @@
     "openPositions": "משרות פנויות",
     "openPositionsMissing": "תמונת המשרות הפנויות עדיין לא הועלתה.",
     "workingHours": "שעות פעילות",
+    "hoursClosed": "סגור",
+    "weekdays": {
+      "sunday": "ראשון",
+      "monday": "שני",
+      "tuesday": "שלישי",
+      "wednesday": "רביעי",
+      "thursday": "חמישי",
+      "friday": "שישי",
+      "saturday": "שבת"
+    },
     "closeMenu": "סגור תפריט",
     "homeTagline": "בית קפה",
     "tapOrScan": "הצמד NFC או סרוק QR על המעמד"

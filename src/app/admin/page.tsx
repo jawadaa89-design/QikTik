@@ -22,6 +22,10 @@ import {
   type VenueBrand,
 } from "@/lib/venue-brand";
 import {
+  normalizeWorkingHours,
+  type Weekday,
+} from "@/lib/working-hours";
+import {
   MenuVisitorWeekChart,
   type MenuVisitorWeekView,
 } from "@/components/MenuVisitorWeekChart";
@@ -369,7 +373,7 @@ export default function AdminPage() {
           facebookUrl: brand.facebookUrl?.trim() || null,
           tiktokUrl: brand.tiktokUrl?.trim() || null,
           googleUrl: brand.googleUrl?.trim() || null,
-          workingHours: brand.workingHours?.trim() || null,
+          workingHours: brand.workingHours,
           membersClubUrl: brand.membersClubUrl?.trim() || null,
           wifiSsid: brand.wifiSsid?.trim() || null,
           wifiPassword: brand.wifiPassword?.trim() || null,
@@ -2594,27 +2598,107 @@ export default function AdminPage() {
                     </label>
                   ))}
 
-                  <label className="block">
+                  <div className="block">
                     <span className="text-xs text-ink-soft/70">
                       {t.brandingWorkingHours}
                     </span>
                     <p className="mt-0.5 text-xs text-ink-soft/50">
                       {t.brandingWorkingHoursHint}
                     </p>
-                    <textarea
-                      rows={5}
-                      maxLength={1000}
-                      placeholder={t.brandingWorkingHoursPlaceholder}
-                      value={brand.workingHours ?? ""}
-                      onChange={(e) =>
-                        setBrand((prev) => ({
-                          ...prev,
-                          workingHours: e.target.value || null,
-                        }))
-                      }
-                      className="mt-1.5 w-full resize-y rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-ink outline-none focus:border-brass/40"
-                    />
-                  </label>
+                    <div className="mt-2 space-y-2">
+                      {normalizeWorkingHours(brand.workingHours).map((day) => {
+                        const dayLabel: Record<Weekday, string> = {
+                          sunday: t.brandingDaySunday,
+                          monday: t.brandingDayMonday,
+                          tuesday: t.brandingDayTuesday,
+                          wednesday: t.brandingDayWednesday,
+                          thursday: t.brandingDayThursday,
+                          friday: t.brandingDayFriday,
+                          saturday: t.brandingDaySaturday,
+                        };
+                        return (
+                          <div
+                            key={day.day}
+                            className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5"
+                          >
+                            <label className="flex items-center justify-between gap-3">
+                              <span className="text-sm font-semibold text-ink">
+                                {dayLabel[day.day]}
+                              </span>
+                              <input
+                                type="checkbox"
+                                className="h-5 w-5 shrink-0 accent-[var(--brand-accent,#c4a35a)]"
+                                checked={day.open}
+                                onChange={(e) => {
+                                  const open = e.target.checked;
+                                  setBrand((prev) => ({
+                                    ...prev,
+                                    workingHours: normalizeWorkingHours(
+                                      prev.workingHours
+                                    ).map((item) =>
+                                      item.day === day.day
+                                        ? { ...item, open }
+                                        : item
+                                    ),
+                                  }));
+                                }}
+                              />
+                            </label>
+                            {day.open ? (
+                              <div className="mt-2 grid grid-cols-2 gap-2">
+                                <label className="block">
+                                  <span className="text-[11px] text-ink-soft/60">
+                                    {t.brandingHoursFrom}
+                                  </span>
+                                  <input
+                                    type="time"
+                                    value={day.from}
+                                    onChange={(e) => {
+                                      const from = e.target.value;
+                                      setBrand((prev) => ({
+                                        ...prev,
+                                        workingHours: normalizeWorkingHours(
+                                          prev.workingHours
+                                        ).map((item) =>
+                                          item.day === day.day
+                                            ? { ...item, from }
+                                            : item
+                                        ),
+                                      }));
+                                    }}
+                                    className="mt-1 w-full rounded-lg border border-white/10 bg-white/[0.04] px-2 py-2 text-ink outline-none focus:border-brass/40"
+                                  />
+                                </label>
+                                <label className="block">
+                                  <span className="text-[11px] text-ink-soft/60">
+                                    {t.brandingHoursTo}
+                                  </span>
+                                  <input
+                                    type="time"
+                                    value={day.to}
+                                    onChange={(e) => {
+                                      const to = e.target.value;
+                                      setBrand((prev) => ({
+                                        ...prev,
+                                        workingHours: normalizeWorkingHours(
+                                          prev.workingHours
+                                        ).map((item) =>
+                                          item.day === day.day
+                                            ? { ...item, to }
+                                            : item
+                                        ),
+                                      }));
+                                    }}
+                                    className="mt-1 w-full rounded-lg border border-white/10 bg-white/[0.04] px-2 py-2 text-ink outline-none focus:border-brass/40"
+                                  />
+                                </label>
+                              </div>
+                            ) : null}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
 
                   <div className="border-t border-white/8 pt-3">
                     <p className="text-sm font-semibold text-ink">

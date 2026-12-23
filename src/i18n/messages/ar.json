@@ -16,6 +16,16 @@
     "openPositions": "الوظائف المتاحة",
     "openPositionsMissing": "لم يتم رفع صورة الوظائف المتاحة بعد.",
     "workingHours": "ساعات العمل",
+    "hoursClosed": "مغلق",
+    "weekdays": {
+      "sunday": "الأحد",
+      "monday": "الإثنين",
+      "tuesday": "الثلاثاء",
+      "wednesday": "الأربعاء",
+      "thursday": "الخميس",
+      "friday": "الجمعة",
+      "saturday": "السبت"
+    },
     "closeMenu": "إغلاق القائمة",
     "homeTagline": "مقهى وبيت قهوة",
     "tapOrScan": "المس NFC أو امسح QR على الحامل"
