@@ -56,6 +56,7 @@ export default function PlatformPage() {
   const [listBusy, setListBusy] = useState(false);
   const [listError, setListError] = useState<string | null>(null);
 
+  const [openVenueId, setOpenVenueId] = useState<string | null>(null);
   const [resetPwById, setResetPwById] = useState<Record<string, string>>({});
   const [resetBusyId, setResetBusyId] = useState<string | null>(null);
   const [resetMsgById, setResetMsgById] = useState<Record<string, string>>({});
@@ -275,6 +276,7 @@ export default function PlatformPage() {
               onClick={() => {
                 setUnlocked(false);
                 setVenues([]);
+                setOpenVenueId(null);
                 setPassword("");
                 clearPlatformPassword();
               }}
@@ -284,8 +286,9 @@ export default function PlatformPage() {
             </button>
           </div>
 
-          <div className="mt-4 space-y-4">
+          <div className="guest-panel mt-4 overflow-hidden rounded-2xl">
             {venues.map((v) => {
+              const open = openVenueId === v.id;
               const logo = v.branding?.logoUrl || "/logo.png";
               const accent = v.branding?.accentColor || "#c4a35a";
               const pkg =
@@ -294,175 +297,196 @@ export default function PlatformPage() {
               const pkgDraft =
                 pkgDraftById[v.id] || v.packageId || ("menu_only" as PackageId);
               const pkgMsg = pkgMsgById[v.id];
+              const detailsId = `venue-details-${v.id}`;
               return (
                 <section
                   key={v.id}
-                  className="guest-panel rounded-2xl p-5"
+                  className="border-b border-white/8 last:border-b-0"
                 >
-                  <div className="flex items-start gap-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={logo}
-                      alt=""
-                      width={48}
-                      height={48}
-                      className="h-12 w-12 shrink-0 rounded-full object-cover bg-[#f6f3ee]"
-                      style={{ border: `2px solid ${accent}` }}
-                    />
-                    <div className="min-w-0 flex-1">
-                      <h2 className="truncate font-display text-xl font-semibold text-ink">
-                        {v.name}
-                      </h2>
-                      <p className="mt-0.5 text-xs text-ink-soft/55">
-                        <code className="text-brass">/r/{v.slug}</code>
-                        {" · "}
-                        {pkg}
-                      </p>
-                    </div>
-                  </div>
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    aria-controls={detailsId}
+                    onClick={() => setOpenVenueId(open ? null : v.id)}
+                    className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-start hover:bg-white/[0.04]"
+                  >
+                    <span className="min-w-0 truncate font-display text-lg font-semibold text-ink">
+                      {v.name}
+                    </span>
+                    <span
+                      aria-hidden
+                      className={`shrink-0 text-brass transition ${
+                        open ? "rotate-180" : ""
+                      }`}
+                    >
+                      ▾
+                    </span>
+                  </button>
+                  {open ? (
+                    <div id={detailsId} className="px-4 pb-5">
+                      <div className="flex items-start gap-3">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={logo}
+                          alt=""
+                          width={48}
+                          height={48}
+                          className="h-12 w-12 shrink-0 rounded-full object-cover bg-[#f6f3ee]"
+                          style={{ border: `2px solid ${accent}` }}
+                        />
+                        <div className="min-w-0 flex-1">
+                          <p className="mt-0.5 text-xs text-ink-soft/55">
+                            <code className="text-brass">/r/{v.slug}</code>
+                            {" · "}
+                            {pkg}
+                          </p>
+                        </div>
+                      </div>
 
-                  {v.menuVisitorsWeek ? (
-                    <MenuVisitorWeekChart
-                      stats={v.menuVisitorsWeek}
-                      locale="en"
-                      labels={{
-                        title: "Menu visitors this week",
-                        hint: "Unique menu visitors for each of the last 7 days.",
-                        total: "Visits this week",
-                        unique: "Unique visitors",
-                        today: "Today",
-                        average: "Daily average",
-                        peak: "Busiest day",
-                        peakNone: "No visits yet",
-                      }}
-                    />
+                      {v.menuVisitorsWeek ? (
+                        <MenuVisitorWeekChart
+                          stats={v.menuVisitorsWeek}
+                          locale="en"
+                          labels={{
+                            title: "Menu visitors this week",
+                            hint: "Unique menu visitors for each of the last 7 days.",
+                            total: "Visits this week",
+                            unique: "Unique visitors",
+                            today: "Today",
+                            average: "Daily average",
+                            peak: "Busiest day",
+                            peakNone: "No visits yet",
+                          }}
+                        />
+                      ) : null}
+
+                      <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                        {venueLinkLabelsForPackage(v.packageId).map(
+                          ({ key, label }) => {
+                            const href = v.urls?.[key];
+                            if (!href) return null;
+                            return (
+                              <div
+                                key={key}
+                                className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2"
+                              >
+                                <div className="flex items-start justify-between gap-2">
+                                  <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-soft/45">
+                                    {label}
+                                  </span>
+                                  <LinkQrActions
+                                    href={href}
+                                    label={`${v.name} · ${label}`}
+                                    compact
+                                  />
+                                </div>
+                                <a
+                                  href={href}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="mt-1 block break-all text-xs text-brass hover:underline"
+                                >
+                                  {href}
+                                </a>
+                              </div>
+                            );
+                          }
+                        )}
+                      </div>
+
+                      <div className="mt-4 border-t border-white/8 pt-4">
+                        <p className="text-xs font-semibold text-ink-soft">
+                          Activate package
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-ink-soft/45">
+                          Venue admins request upgrades by email; only platform can turn them on.
+                        </p>
+                        <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+                          <select
+                            value={pkgDraft}
+                            onChange={(e) =>
+                              setPkgDraftById((m) => ({
+                                ...m,
+                                [v.id]: e.target.value as PackageId,
+                              }))
+                            }
+                            className="min-w-0 flex-1 rounded-xl border border-white/10 bg-[#1a211c] px-3 py-2.5 text-sm text-[#f2efe8] outline-none focus:border-brass/40"
+                          >
+                            {PACKAGES.map((p) => (
+                              <option
+                                key={p.id}
+                                value={p.id}
+                                className="bg-white text-[#111111]"
+                                style={{ backgroundColor: "#ffffff", color: "#111111" }}
+                              >
+                                {p.label}
+                              </option>
+                            ))}
+                          </select>
+                          <button
+                            type="button"
+                            disabled={pkgBusyId === v.id || pkgDraft === v.packageId}
+                            onClick={() => void activatePackage(v)}
+                            className="rounded-xl bg-brass px-4 py-2.5 text-sm font-bold text-[#0c100e] disabled:opacity-55"
+                          >
+                            {pkgBusyId === v.id ? "Saving…" : "Activate"}
+                          </button>
+                        </div>
+                        {pkgMsg ? (
+                          <p
+                            className={`mt-2 text-xs ${
+                              pkgMsg.startsWith("Activated")
+                                ? "text-brass"
+                                : "text-alert"
+                            }`}
+                          >
+                            {pkgMsg}
+                          </p>
+                        ) : null}
+                      </div>
+
+                      <div className="mt-4 border-t border-white/8 pt-4">
+                        <p className="text-xs font-semibold text-ink-soft">
+                          Reset staff password
+                        </p>
+                        <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+                          <input
+                            type="password"
+                            value={resetPwById[v.id] || ""}
+                            onChange={(e) =>
+                              setResetPwById((m) => ({
+                                ...m,
+                                [v.id]: e.target.value,
+                              }))
+                            }
+                            placeholder="New staff password"
+                            minLength={4}
+                            autoComplete="new-password"
+                            className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-sm text-[#f2efe8] outline-none focus:border-brass/40"
+                          />
+                          <button
+                            type="button"
+                            disabled={resetBusyId === v.id}
+                            onClick={() => void resetStaffPassword(v)}
+                            className="rounded-xl bg-brass px-4 py-2.5 text-sm font-bold text-[#0c100e] disabled:opacity-55"
+                          >
+                            {resetBusyId === v.id ? "Saving…" : "Reset"}
+                          </button>
+                        </div>
+                        {resetMsg ? (
+                          <p
+                            className={`mt-2 text-xs ${
+                              resetMsg.includes("updated")
+                                ? "text-brass"
+                                : "text-alert"
+                            }`}
+                          >
+                            {resetMsg}
+                          </p>
+                        ) : null}
+                      </div>
+                    </div>
                   ) : null}
-
-                  <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                    {venueLinkLabelsForPackage(v.packageId).map(
-                      ({ key, label }) => {
-                        const href = v.urls?.[key];
-                        if (!href) return null;
-                        return (
-                          <div
-                            key={key}
-                            className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2"
-                          >
-                            <div className="flex items-start justify-between gap-2">
-                              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-soft/45">
-                                {label}
-                              </span>
-                              <LinkQrActions
-                                href={href}
-                                label={`${v.name} · ${label}`}
-                                compact
-                              />
-                            </div>
-                            <a
-                              href={href}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="mt-1 block break-all text-xs text-brass hover:underline"
-                            >
-                              {href}
-                            </a>
-                          </div>
-                        );
-                      }
-                    )}
-                  </div>
-
-                  <div className="mt-4 border-t border-white/8 pt-4">
-                    <p className="text-xs font-semibold text-ink-soft">
-                      Activate package
-                    </p>
-                    <p className="mt-0.5 text-[11px] text-ink-soft/45">
-                      Venue admins request upgrades by email; only platform can turn them on.
-                    </p>
-                    <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-                      <select
-                        value={pkgDraft}
-                        onChange={(e) =>
-                          setPkgDraftById((m) => ({
-                            ...m,
-                            [v.id]: e.target.value as PackageId,
-                          }))
-                        }
-                        className="min-w-0 flex-1 rounded-xl border border-white/10 bg-[#1a211c] px-3 py-2.5 text-sm text-[#f2efe8] outline-none focus:border-brass/40"
-                      >
-                        {PACKAGES.map((p) => (
-                          <option
-                            key={p.id}
-                            value={p.id}
-                            className="bg-white text-[#111111]"
-                            style={{ backgroundColor: "#ffffff", color: "#111111" }}
-                          >
-                            {p.label}
-                          </option>
-                        ))}
-                      </select>
-                      <button
-                        type="button"
-                        disabled={pkgBusyId === v.id || pkgDraft === v.packageId}
-                        onClick={() => void activatePackage(v)}
-                        className="rounded-xl bg-brass px-4 py-2.5 text-sm font-bold text-[#0c100e] disabled:opacity-55"
-                      >
-                        {pkgBusyId === v.id ? "Saving…" : "Activate"}
-                      </button>
-                    </div>
-                    {pkgMsg ? (
-                      <p
-                        className={`mt-2 text-xs ${
-                          pkgMsg.startsWith("Activated")
-                            ? "text-brass"
-                            : "text-alert"
-                        }`}
-                      >
-                        {pkgMsg}
-                      </p>
-                    ) : null}
-                  </div>
-
-                  <div className="mt-4 border-t border-white/8 pt-4">
-                    <p className="text-xs font-semibold text-ink-soft">
-                      Reset staff password
-                    </p>
-                    <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-                      <input
-                        type="password"
-                        value={resetPwById[v.id] || ""}
-                        onChange={(e) =>
-                          setResetPwById((m) => ({
-                            ...m,
-                            [v.id]: e.target.value,
-                          }))
-                        }
-                        placeholder="New staff password"
-                        minLength={4}
-                        autoComplete="new-password"
-                        className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-sm text-[#f2efe8] outline-none focus:border-brass/40"
-                      />
-                      <button
-                        type="button"
-                        disabled={resetBusyId === v.id}
-                        onClick={() => void resetStaffPassword(v)}
-                        className="rounded-xl bg-brass px-4 py-2.5 text-sm font-bold text-[#0c100e] disabled:opacity-55"
-                      >
-                        {resetBusyId === v.id ? "Saving…" : "Reset"}
-                      </button>
-                    </div>
-                    {resetMsg ? (
-                      <p
-                        className={`mt-2 text-xs ${
-                          resetMsg.includes("updated")
-                            ? "text-brass"
-                            : "text-alert"
-                        }`}
-                      >
-                        {resetMsg}
-                      </p>
-                    ) : null}
-                  </div>
                 </section>
               );
             })}
