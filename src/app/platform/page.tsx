@@ -310,8 +310,19 @@ export default function PlatformPage() {
                     onClick={() => setOpenVenueId(open ? null : v.id)}
                     className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-start hover:bg-white/[0.04]"
                   >
-                    <span className="min-w-0 truncate font-display text-lg font-semibold text-ink">
-                      {v.name}
+                    <span className="flex min-w-0 items-center gap-3">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={logo}
+                        alt=""
+                        width={40}
+                        height={40}
+                        className="h-10 w-10 shrink-0 rounded-full object-cover bg-[#f6f3ee]"
+                        style={{ border: `2px solid ${accent}` }}
+                      />
+                      <span className="min-w-0 truncate font-display text-lg font-semibold text-ink">
+                        {v.name}
+                      </span>
                     </span>
                     <span
                       aria-hidden
@@ -324,24 +335,11 @@ export default function PlatformPage() {
                   </button>
                   {open ? (
                     <div id={detailsId} className="px-4 pb-5">
-                      <div className="flex items-start gap-3">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={logo}
-                          alt=""
-                          width={48}
-                          height={48}
-                          className="h-12 w-12 shrink-0 rounded-full object-cover bg-[#f6f3ee]"
-                          style={{ border: `2px solid ${accent}` }}
-                        />
-                        <div className="min-w-0 flex-1">
-                          <p className="mt-0.5 text-xs text-ink-soft/55">
-                            <code className="text-brass">/r/{v.slug}</code>
-                            {" · "}
-                            {pkg}
-                          </p>
-                        </div>
-                      </div>
+                      <p className="text-xs text-ink-soft/55">
+                        <code className="text-brass">/r/{v.slug}</code>
+                        {" · "}
+                        {pkg}
+                      </p>
 
                       {v.menuVisitorsWeek ? (
                         <MenuVisitorWeekChart
