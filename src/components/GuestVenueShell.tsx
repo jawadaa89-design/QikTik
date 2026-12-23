@@ -16,6 +16,7 @@ import { resolveVenue } from "@/lib/venue";
 import { brandFromVenue } from "@/lib/venue-brand";
 import { MobilePullToRefresh } from "@/components/MobilePullToRefresh";
 import { PoweredByQikTik } from "@/components/PoweredByQikTik";
+import { GuestBootQueryCleanup } from "@/components/GuestBootQueryCleanup";
 import { VENUE_SLUG_HEADER } from "@/lib/venue-paths";
 
 export async function GuestVenueShell({
@@ -43,6 +44,7 @@ export async function GuestVenueShell({
       venueName={venue?.name ?? "Restaurant"}
     >
       <VenueThemeProvider brand={brand}>
+        <GuestBootQueryCleanup />
         <MobilePullToRefresh />
         <div className="flex min-h-0 flex-1 flex-col">
           {/* Scroll the page body above the footer so links never sit under Powered By */}

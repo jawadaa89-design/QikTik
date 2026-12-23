@@ -44,6 +44,7 @@ export default function middleware(request: NextRequest) {
 
   if (
     PASSTHROUGH_EXACT.has(pathOnly) ||
+    pathOnly === "/boot" ||
     pathOnly.startsWith("/sw.js") ||
     pathOnly.startsWith("/api/") ||
     pathOnly.startsWith("/_next/")
@@ -73,6 +74,31 @@ export default function middleware(request: NextRequest) {
     if (restParts[0] === "platform") {
       const dest = `/${restParts.join("/")}${request.nextUrl.search}`;
       return NextResponse.redirect(new URL(dest, request.url));
+    }
+
+    const guestHome =
+      restParts.length === 0 ||
+      (restParts.length === 1 && isLocale(restParts[0])) ||
+      (restParts.length === 2 &&
+        isLocale(restParts[0]) &&
+        restParts[1] === "main");
+    // First scan hit shows the QikTik loading screen before the home page waits on the server.
+    if (guestHome && request.nextUrl.searchParams.get("go") !== "1") {
+      const nextUrl = request.nextUrl.clone();
+      nextUrl.searchParams.set("go", "1");
+      const boot = request.nextUrl.clone();
+      boot.pathname = "/boot";
+      boot.search = "";
+      boot.searchParams.set(
+        "next",
+        `${nextUrl.pathname}${nextUrl.search}`
+      );
+      const requestHeaders = new Headers(request.headers);
+      requestHeaders.set(VENUE_SLUG_HEADER, slug);
+      const res = NextResponse.rewrite(boot, {
+        request: { headers: requestHeaders },
+      });
+      return withVenueCookie(res, slug);
     }
 
     // Staff board roots: keep /r/{slug}/pickup in the address bar (no bounce to /pickup/live)
@@ -141,6 +167,7 @@ export const config = {
   matcher: [
     "/",
     "/r/:path*",
+    "/boot",
     "/(ar|en|he|ru)/:path*",
     "/admin/:path*",
     "/admin",
