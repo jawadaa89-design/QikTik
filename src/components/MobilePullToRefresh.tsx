@@ -18,7 +18,10 @@ function pageScrollTop(): number {
     document.documentElement.scrollTop ||
     document.body.scrollTop ||
     0;
-  return Math.max(themeTop, colTop, winTop);
+  // The guest menu scrolls in [data-qiktik-scroll]. Prefer that position so a
+  // leftover offset on the outer shell cannot look like the page is at the top.
+  if (mainCol) return Math.max(colTop, winTop);
+  return Math.max(themeTop, winTop);
 }
 
 /** True if the touch started inside a nested scroll panel (e.g. bill estimate). */

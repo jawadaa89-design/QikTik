@@ -44,6 +44,18 @@
   -webkit-overflow-scrolling: touch;
 }
 
+/* Guest pages scroll inside [data-qiktik-scroll]. Leaving the shell itself
+   scrollable lets a bottom overscroll hand the gesture to the outer box,
+   and the menu then ignores the next swipe up. */
+.venue-theme:has([data-qiktik-scroll]) {
+  overflow: hidden;
+}
+
+[data-qiktik-scroll] {
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
 html {
   -webkit-tap-highlight-color: transparent;
   color-scheme: dark;

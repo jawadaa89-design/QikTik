@@ -786,7 +786,7 @@ export function BrowseMenuClient({
       {menuOpen ? (
         <div
           ref={menuSectionRef}
-          className={`relative isolate overflow-hidden border-t border-white/10 ${guestLowerPageClass}`}
+          className={`relative isolate overflow-x-clip border-t border-white/10 ${guestLowerPageClass}`}
           style={{ backgroundColor: lowerColor }}
         >
           <GuestLowerBackdrop />

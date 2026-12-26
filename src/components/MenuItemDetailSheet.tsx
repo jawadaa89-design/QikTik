@@ -80,7 +80,7 @@ function ItemSlide({
       <div
         className={cn(
           "px-5 pt-4",
-          fill && "min-h-0 flex-1 overflow-y-auto"
+          fill && "min-h-0 flex-1 overflow-y-auto overscroll-y-contain"
         )}
       >
         <div className="flex items-start justify-between gap-3">
@@ -354,6 +354,9 @@ export function MenuItemDetailSheet({
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const scroller = document.querySelector<HTMLElement>("[data-qiktik-scroll]");
+    const prevScrollerOverflow = scroller?.style.overflowY ?? "";
+    if (scroller) scroller.style.overflowY = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (!canBrowse) return;
@@ -363,6 +366,7 @@ export function MenuItemDetailSheet({
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
+      if (scroller) scroller.style.overflowY = prevScrollerOverflow;
       window.removeEventListener("keydown", onKey);
     };
     // slideBy closes over the current index and neighbors.
