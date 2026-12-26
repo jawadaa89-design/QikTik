@@ -90,6 +90,8 @@
     "whatsappDetailsRequired": "يرجى إدخال الاسم الكامل ورقم الهاتف والعنوان.",
     "extras": "إضافات",
     "extrasAvailable": "{count} إضافات متاحة",
+    "previousItem": "الطبق السابق",
+    "nextItem": "الطبق التالي",
     "takeaway": "سفري",
     "orderAtTable": "اطلب من طاولتك",
     "orderShort": "طلب",

@@ -250,6 +250,10 @@ export function GuestMenuClient({
                   estimateOn ? isEstimateSelected(item.id) : false
                 }
                 onToggleCalculation={estimateOn ? toggleEstimate : undefined}
+                siblings={section.items}
+                isCalculationSelected={
+                  estimateOn ? (entry) => isEstimateSelected(entry.id) : undefined
+                }
               />
             ))}
           </div>

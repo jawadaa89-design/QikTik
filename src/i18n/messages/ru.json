@@ -90,6 +90,8 @@
     "whatsappDetailsRequired": "Пожалуйста, укажите полное имя, номер телефона и адрес.",
     "extras": "Добавки",
     "extrasAvailable": "Доступно добавок: {count}",
+    "previousItem": "Предыдущее блюдо",
+    "nextItem": "Следующее блюдо",
     "takeaway": "С собой",
     "orderAtTable": "Заказать со своего стола",
     "orderShort": "Заказ",

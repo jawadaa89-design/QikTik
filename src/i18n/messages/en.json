@@ -90,6 +90,8 @@
     "whatsappDetailsRequired": "Please enter your full name, phone number, and address.",
     "extras": "Add-ons",
     "extrasAvailable": "{count} add-ons available",
+    "previousItem": "Previous item",
+    "nextItem": "Next item",
     "takeaway": "Takeaway",
     "orderAtTable": "Order at your table",
     "orderShort": "Order",

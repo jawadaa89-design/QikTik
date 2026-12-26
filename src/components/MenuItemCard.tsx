@@ -26,6 +26,9 @@ type Props = {
   /** Guest bill estimate (browse / non-ordering menus). */
   calculationSelected?: boolean;
   onToggleCalculation?: (item: MenuItem) => void;
+  /** Items in the same category, used to swipe between details. */
+  siblings?: MenuItem[];
+  isCalculationSelected?: (item: MenuItem) => boolean;
 };
 
 export function MenuItemCard({
@@ -34,6 +37,8 @@ export function MenuItemCard({
   index = 0,
   calculationSelected = false,
   onToggleCalculation,
+  siblings,
+  isCalculationSelected,
 }: Props) {
   const t = useTranslations("menu");
   const tCommon = useTranslations("common");
@@ -231,8 +236,10 @@ export function MenuItemCard({
       {browseOpen && !ordering ? (
         <MenuItemDetailSheet
           item={item}
+          siblings={siblings}
           onClose={() => setBrowseOpen(false)}
           calculationSelected={calculationSelected}
+          isCalculationSelected={isCalculationSelected}
           onToggleCalculation={onToggleCalculation}
         />
       ) : null}

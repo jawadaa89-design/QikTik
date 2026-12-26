@@ -332,6 +332,16 @@ export function BrowseMenuClient({
     return all.filter((s) => s.id === activeSubId);
   }, [current, children, search, activeSubId]);
 
+  const detailSiblings = useMemo(() => {
+    if (!detailItem) return [] as MenuItem[];
+    for (const section of sections) {
+      if (section.items.some((entry) => entry.id === detailItem.id)) {
+        return section.items;
+      }
+    }
+    return [detailItem];
+  }, [detailItem, sections]);
+
   function selectCategory(id: string) {
     setActiveCategory(id);
     setActiveSubId("all");
@@ -1032,9 +1042,14 @@ export function BrowseMenuClient({
       {detailItem ? (
         <MenuItemDetailSheet
           item={detailItem}
+          siblings={detailSiblings}
+          onItemChange={setDetailItem}
           onClose={() => setDetailItem(null)}
           calculationSelected={
             estimateOn ? isEstimateSelected(detailItem.id) : false
+          }
+          isCalculationSelected={
+            estimateOn ? (entry) => isEstimateSelected(entry.id) : undefined
           }
           onToggleCalculation={estimateOn ? toggleEstimate : undefined}
           orderMode={enableWhatsAppOrder}

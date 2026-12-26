@@ -90,6 +90,8 @@
     "whatsappDetailsRequired": "נא להזין שם מלא, מספר טלפון וכתובת.",
     "extras": "תוספות",
     "extrasAvailable": "{count} תוספות זמינות",
+    "previousItem": "המנה הקודמת",
+    "nextItem": "המנה הבאה",
     "takeaway": "לקחת",
     "orderAtTable": "הזמנה מהשולחן",
     "orderShort": "הזמנה",
