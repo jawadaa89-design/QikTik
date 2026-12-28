@@ -3,19 +3,9 @@ import { Suspense } from "react";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { locales, isRtl, type Locale } from "@/i18n/config";
-import { headers } from "next/headers";
-import { venueSlugFromCookies } from "@/lib/venue-cookie.server";
-import { DEFAULT_VENUE_SLUG } from "@/lib/venue-config";
-import { resolveVenue } from "@/lib/venue";
-import {
-  brandFromVenue,
-  venueHomeScreenName,
-  venueIconsMetadata,
-  venueLogoSrc,
-} from "@/lib/venue-brand";
+import { guestVenueMetadata, guestVenueSlug } from "@/lib/guest-metadata";
 import { GuestBootScreen } from "@/components/GuestBootScreen";
 import { GuestVenueShell } from "@/components/GuestVenueShell";
-import { VENUE_SLUG_HEADER } from "@/lib/venue-paths";
 
 type Props = {
   children: React.ReactNode;
@@ -31,30 +21,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const headerSlug = (await headers()).get(VENUE_SLUG_HEADER)?.trim();
-  const venueSlug =
-    headerSlug || (await venueSlugFromCookies()) || DEFAULT_VENUE_SLUG;
-  const venue = await resolveVenue({ slug: venueSlug });
-  const brand = brandFromVenue(venue);
-  const name = venue?.name?.trim() || "Restaurant";
-  const homeName = venueHomeScreenName(name);
-  const manifestHref = `/api/v1/manifest?venue=${encodeURIComponent(venueSlug)}&locale=${encodeURIComponent(locale || "ar")}`;
-  return {
-    title: name,
-    applicationName: homeName,
-    manifest: manifestHref,
-    appleWebApp: {
-      capable: true,
-      title: homeName,
-      statusBarStyle: "black-translucent",
-    },
-    icons: venueIconsMetadata(venueLogoSrc(brand), venueSlug),
-    other: {
-      "mobile-web-app-capable": "yes",
-      "apple-mobile-web-app-capable": "yes",
-      "apple-mobile-web-app-title": homeName,
-    },
-  };
+  return guestVenueMetadata(locale || "ar");
 }
 
 export default async function LocaleLayout({ children, params }: Props) {
@@ -63,9 +30,7 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   setRequestLocale(locale);
   const dir = isRtl(locale as Locale) ? "rtl" : "ltr";
-  const headerSlug = (await headers()).get(VENUE_SLUG_HEADER)?.trim();
-  const venueSlug =
-    headerSlug || (await venueSlugFromCookies()) || DEFAULT_VENUE_SLUG;
+  const venueSlug = await guestVenueSlug();
   const manifestHref = `/api/v1/manifest?venue=${encodeURIComponent(venueSlug)}&locale=${encodeURIComponent(locale)}`;
 
   return (
