@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { usePinnedMenuCategory } from "@/hooks/usePinnedMenuCategory";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
@@ -62,6 +63,8 @@ export function GuestMenuClient({
   const [activeCategory, setActiveCategory] = useState(categories[0]?.id ?? "");
   const [activeSubId, setActiveSubId] = useState<string | "all">("all");
   const [search, setSearch] = useState("");
+  const { barRef: categoryBarRef, listRef: menuListRef, keepBarPinned } =
+    usePinnedMenuCategory(true, `${activeCategory}:${activeSubId}:${search}`);
   const [callState, setCallState] = useState<"idle" | "sending" | "sent" | "error">(
     "idle"
   );
@@ -104,8 +107,14 @@ export function GuestMenuClient({
   }, [current, children, search, activeSubId]);
 
   function selectCategory(id: string) {
+    keepBarPinned();
     setActiveCategory(id);
     setActiveSubId("all");
+  }
+
+  function selectSubCategory(id: string | "all") {
+    keepBarPinned();
+    setActiveSubId(id);
   }
 
   async function callWaiter() {
@@ -165,13 +174,19 @@ export function GuestMenuClient({
             type="search"
             placeholder={t("search")}
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              keepBarPinned();
+              setSearch(e.target.value);
+            }}
             className="mt-5 w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-ink placeholder:text-ink-soft/50 outline-none focus:border-brass/40"
           />
         </div>
       </header>
 
-      <div className="sticky top-0 z-30 border-b border-white/5 bg-[#0c110f]/90 px-4 py-3 backdrop-blur-md">
+      <div
+        ref={categoryBarRef}
+        className="sticky top-0 z-30 border-b border-white/5 bg-[#0c110f]/90 px-4 py-3 backdrop-blur-md"
+      >
         <div className="flex gap-2 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {categories.map((cat) => {
             const on = activeCategory === cat.id;
@@ -194,7 +209,7 @@ export function GuestMenuClient({
           <div className="mt-2 flex gap-2 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <button
               type="button"
-              onClick={() => setActiveSubId("all")}
+              onClick={() => selectSubCategory("all")}
               className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                 activeSubId === "all"
                   ? "bg-white/15 text-ink"
@@ -206,7 +221,7 @@ export function GuestMenuClient({
             {current.items.length > 0 && (
               <button
                 type="button"
-                onClick={() => setActiveSubId(current.id)}
+                onClick={() => selectSubCategory(current.id)}
                 className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   activeSubId === current.id
                     ? "bg-white/15 text-ink"
@@ -220,7 +235,7 @@ export function GuestMenuClient({
               <button
                 key={sub.id}
                 type="button"
-                onClick={() => setActiveSubId(sub.id)}
+                onClick={() => selectSubCategory(sub.id)}
                 className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   activeSubId === sub.id
                     ? "bg-white/15 text-ink"
@@ -234,7 +249,7 @@ export function GuestMenuClient({
         )}
       </div>
 
-      <section className="flex flex-col gap-2.5 px-4 py-5">
+      <section ref={menuListRef} className="flex flex-col gap-2.5 px-4 py-5">
         {sections.map((section) => (
           <div key={section.id} className="space-y-2.5">
             <h2 className="pt-1 font-display text-xl font-semibold text-ink animate-rise">

@@ -23,6 +23,7 @@ import {
   guestLowerPageClass,
 } from "@/components/GuestLowerBackdrop";
 import { useBillEstimate } from "@/hooks/useBillEstimate";
+import { usePinnedMenuCategory } from "@/hooks/usePinnedMenuCategory";
 import { formatPrice } from "@/lib/utils";
 import { useVenueSlug } from "@/components/VenueProvider";
 import {
@@ -136,6 +137,11 @@ export function BrowseMenuClient({
   const [orderDetailsOpen, setOrderDetailsOpen] = useState(false);
   const [orderMinimized, setOrderMinimized] = useState(false);
   const menuSectionRef = useRef<HTMLDivElement | null>(null);
+  const { barRef: categoryBarRef, listRef: menuListRef, keepBarPinned } =
+    usePinnedMenuCategory(
+      menuOpen,
+      `${activeCategory}:${activeSubId}:${search}:${menuOpen ? "1" : "0"}`
+    );
   const homeHeaderRef = useRef<HTMLElement | null>(null);
   const [homeBottomInset, setHomeBottomInset] = useState(0);
   const [orderPanelMaxHeight, setOrderPanelMaxHeight] = useState<number | null>(null);
@@ -343,8 +349,14 @@ export function BrowseMenuClient({
   }, [detailItem, sections]);
 
   function selectCategory(id: string) {
+    keepBarPinned();
     setActiveCategory(id);
     setActiveSubId("all");
+  }
+
+  function selectSubCategory(id: string | "all") {
+    keepBarPinned();
+    setActiveSubId(id);
   }
 
   const stageBtn =
@@ -806,13 +818,17 @@ export function BrowseMenuClient({
                   type="search"
                   placeholder={t("search")}
                   value={search}
-                  onChange={(e) => setSearch(e.target.value)}
+                  onChange={(e) => {
+                    keepBarPinned();
+                    setSearch(e.target.value);
+                  }}
                   className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-ink placeholder:text-ink-soft/50 outline-none focus:border-brass/40"
                 />
               </div>
 
               {categories.length > 0 ? (
                 <div
+                  ref={categoryBarRef}
                   className="sticky top-0 z-30 border-b border-white/5 px-4 py-3 backdrop-blur-md"
                   style={{ backgroundColor: `${lowerColor}f2` }}
                 >
@@ -839,7 +855,7 @@ export function BrowseMenuClient({
                     <div className="mt-2 flex gap-2 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                       <button
                         type="button"
-                        onClick={() => setActiveSubId("all")}
+                        onClick={() => selectSubCategory("all")}
                         className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                           activeSubId === "all"
                             ? "bg-white/15 text-ink"
@@ -851,7 +867,7 @@ export function BrowseMenuClient({
                       {current && current.items.length > 0 && (
                         <button
                           type="button"
-                          onClick={() => setActiveSubId(current.id)}
+                          onClick={() => selectSubCategory(current.id)}
                           className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                             activeSubId === current.id
                               ? "bg-white/15 text-ink"
@@ -865,7 +881,7 @@ export function BrowseMenuClient({
                         <button
                           key={sub.id}
                           type="button"
-                          onClick={() => setActiveSubId(sub.id)}
+                          onClick={() => selectSubCategory(sub.id)}
                           className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                             activeSubId === sub.id
                               ? "bg-white/15 text-ink"
@@ -880,7 +896,7 @@ export function BrowseMenuClient({
                 </div>
               ) : null}
 
-              <section className="flex flex-col gap-2.5 px-4 py-5">
+              <section ref={menuListRef} className="flex flex-col gap-2.5 px-4 py-5">
                 {noodleBuilder && current ? (
                   <NoodleBuilder
                     category={current}
