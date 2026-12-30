@@ -250,7 +250,7 @@ export function MenuItemCard({
         createPortal(
           <div
             data-portal
-            className="fixed inset-0 z-[200] flex items-end justify-center sm:items-center"
+            className="fixed inset-0 z-[200] flex items-center justify-center px-3 py-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))]"
           >
             <button
               type="button"
@@ -258,19 +258,19 @@ export function MenuItemCard({
               className="absolute inset-0 bg-black/70 backdrop-blur-sm"
               onClick={() => setOpen(false)}
             />
-            <div className="relative flex max-h-[min(92dvh,var(--app-height,100svh))] w-full max-w-md flex-col overflow-hidden animate-rise rounded-t-3xl border border-white/10 bg-[#121816] sm:rounded-3xl">
-              <div className="absolute inset-x-0 top-0 z-20 flex justify-end px-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
+            <div className="relative flex max-h-[min(86dvh,calc(var(--app-height,100svh)-1.5rem))] w-full max-w-md flex-col overflow-hidden animate-rise rounded-3xl border border-white/10 bg-[#121816]">
+              <div className="absolute inset-x-0 top-0 z-20 flex justify-end px-1.5 pt-1.5">
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/70 text-2xl leading-none text-white shadow-lg backdrop-blur-md"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-black/70 text-lg leading-none text-white shadow-lg backdrop-blur-md"
                   aria-label={tCommon("close")}
                 >
                   ×
                 </button>
               </div>
 
-              <div className="min-h-0 flex-1 overflow-y-auto pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+              <div className="min-h-0 flex-1 overflow-y-auto pb-5">
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#1a2420]">
                   {item.imageUrl ? (
                     <Image

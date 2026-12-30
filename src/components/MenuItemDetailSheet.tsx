@@ -137,7 +137,7 @@ function ItemSlide({
         ) : null}
       </div>
 
-      <div className="shrink-0 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+      <div className="shrink-0 px-5 pb-5">
         {item.available && onToggleCalculation ? (
           <button
             type="button"
@@ -265,12 +265,25 @@ export function MenuItemDetailSheet({
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(root);
+    for (const child of Array.from(root.children)) observer.observe(child);
     window.addEventListener("resize", measure);
     return () => {
       observer.disconnect();
       window.removeEventListener("resize", measure);
     };
   }, [mounted, width, items, locale, orderMode, onToggleCalculation]);
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const lock = () => {
+      if (dialog.scrollTop) dialog.scrollTop = 0;
+      if (dialog.scrollLeft) dialog.scrollLeft = 0;
+    };
+    lock();
+    dialog.addEventListener("scroll", lock);
+    return () => dialog.removeEventListener("scroll", lock);
+  }, [mounted, frameHeight, current.id]);
 
   function showItem(nextItem: MenuItem) {
     if (nextItem.id === current.id) return;
@@ -380,7 +393,7 @@ export function MenuItemDetailSheet({
   return createPortal(
     <div
       data-portal
-      className="fixed inset-0 z-[200] flex items-end justify-center sm:items-center"
+      className="fixed inset-0 z-[200] flex items-center justify-center px-3 py-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))]"
     >
       <button
         type="button"
@@ -393,31 +406,39 @@ export function MenuItemDetailSheet({
         role="dialog"
         aria-modal="true"
         aria-labelledby="menu-item-detail-title"
-        className="relative flex max-h-[min(92dvh,var(--app-height,100svh))] w-full max-w-md flex-col overflow-hidden animate-rise rounded-t-3xl border border-white/10 bg-[#121816] sm:rounded-3xl"
+        className="relative flex max-h-[min(86dvh,calc(var(--app-height,100svh)-1.5rem))] w-full max-w-md flex-col overflow-hidden overscroll-none animate-rise rounded-3xl border border-white/10 bg-[#121816]"
         style={frameHeight ? { height: frameHeight } : undefined}
+        onScroll={(e) => {
+          e.currentTarget.scrollTop = 0;
+          e.currentTarget.scrollLeft = 0;
+        }}
       >
         {width > 0 ? (
           <div
-            ref={measureRef}
             aria-hidden
             inert
-            className="pointer-events-none invisible absolute left-0 top-0 -z-10"
-            style={{ width }}
+            className="pointer-events-none absolute left-0 top-0 h-0 w-full overflow-hidden"
           >
-            {items.map((entry) => (
-              <ItemSlide
-                key={entry.id}
-                item={entry}
-                active={false}
-                selected={false}
-                orderMode={orderMode}
-                onToggleCalculation={onToggleCalculation}
-                onClose={onClose}
-              />
-            ))}
+            <div
+              ref={measureRef}
+              className="invisible"
+              style={{ width }}
+            >
+              {items.map((entry) => (
+                <ItemSlide
+                  key={entry.id}
+                  item={entry}
+                  active={false}
+                  selected={false}
+                  orderMode={orderMode}
+                  onToggleCalculation={onToggleCalculation}
+                  onClose={onClose}
+                />
+              ))}
+            </div>
           </div>
         ) : null}
-        <div className="absolute inset-x-0 top-0 z-20 flex items-start justify-between px-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
+        <div className="absolute inset-x-0 top-0 z-20 flex items-start justify-between px-1.5 pt-1.5">
           {canBrowse ? (
             <span
               dir="ltr"
@@ -431,7 +452,7 @@ export function MenuItemDetailSheet({
           <button
             type="button"
             onClick={onClose}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/70 text-2xl leading-none text-white shadow-lg backdrop-blur-md"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-black/70 text-lg leading-none text-white shadow-lg backdrop-blur-md"
             aria-label={tCommon("close")}
           >
             ×
@@ -445,7 +466,7 @@ export function MenuItemDetailSheet({
               aria-label={t("previousItem")}
               disabled={!previous || sliding}
               onClick={() => slideBy(-1)}
-              className="absolute start-2 top-[min(28vw,7.5rem)] z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/55 text-xl text-white shadow-lg backdrop-blur-md disabled:opacity-30 sm:top-[7.5rem]"
+              className="absolute start-0.5 top-[min(28vw,7.5rem)] z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/55 text-xl text-white shadow-lg backdrop-blur-md disabled:opacity-30 sm:top-[7.5rem]"
             >
               {rtl ? "›" : "‹"}
             </button>
@@ -454,7 +475,7 @@ export function MenuItemDetailSheet({
               aria-label={t("nextItem")}
               disabled={!next || sliding}
               onClick={() => slideBy(1)}
-              className="absolute end-2 top-[min(28vw,7.5rem)] z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/55 text-xl text-white shadow-lg backdrop-blur-md disabled:opacity-30 sm:top-[7.5rem]"
+              className="absolute end-0.5 top-[min(28vw,7.5rem)] z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/55 text-xl text-white shadow-lg backdrop-blur-md disabled:opacity-30 sm:top-[7.5rem]"
             >
               {rtl ? "‹" : "›"}
             </button>
