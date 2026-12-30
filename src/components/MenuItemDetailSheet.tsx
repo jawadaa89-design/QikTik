@@ -50,7 +50,7 @@ function ItemSlide({
   const additionals = item.additionals ?? [];
 
   return (
-    <div className={cn("flex flex-col", fill ? "h-full" : "")}>
+    <div className={cn("flex flex-col select-none", fill ? "h-full" : "")}>
       <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-[#1a2420]">
         {item.imageUrl ? (
           <Image
@@ -80,7 +80,8 @@ function ItemSlide({
       <div
         className={cn(
           "px-5 pt-4",
-          fill && "min-h-0 flex-1 overflow-y-auto overscroll-y-contain"
+          fill &&
+            "min-h-0 flex-1 overflow-y-auto overscroll-y-contain [touch-action:pan-y]"
         )}
       >
         <div className="flex items-start justify-between gap-3">
@@ -515,6 +516,10 @@ export function MenuItemDetailSheet({
               start.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
               if (start.axis === "x") {
                 e.currentTarget.setPointerCapture(e.pointerId);
+                const scroller = e.currentTarget.querySelector<HTMLElement>(
+                  '[aria-hidden="false"] .overflow-y-auto'
+                );
+                if (scroller) scroller.style.overflowY = "hidden";
               }
             }
             if (start.axis !== "x") return;
@@ -534,14 +539,27 @@ export function MenuItemDetailSheet({
           onPointerUp={(e) => {
             const start = gesture.current;
             gesture.current = null;
+            const scroller = e.currentTarget.querySelector<HTMLElement>(
+              '[aria-hidden="false"] .overflow-y-auto'
+            );
+            if (scroller) scroller.style.overflowY = "";
             if (!start || start.axis !== "x") {
               if (dragXRef.current) settleDrag(0, 0);
               return;
             }
             settleDrag(e.clientX - start.x, start.velocity);
           }}
-          onPointerCancel={() => {
+          onPointerCancel={(e) => {
+            const start = gesture.current;
             gesture.current = null;
+            const scroller = e.currentTarget.querySelector<HTMLElement>(
+              '[aria-hidden="false"] .overflow-y-auto'
+            );
+            if (scroller) scroller.style.overflowY = "";
+            if (start?.axis === "x") {
+              settleDrag(dragXRef.current, start.velocity);
+              return;
+            }
             settleDrag(0, 0);
           }}
         >
